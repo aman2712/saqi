@@ -369,15 +369,17 @@ def render_md(res: dict, meta: dict) -> str:
         "",
         f"*{ATTRIBUTION}*",
         "",
-        "> **Satellite ET measures the water the crop consumed, not the water pumped.** This "
-        "checks Saqi's *need* estimate. It says nothing about over-irrigation.",
+        "> Satellite ET measures the water the crop used, not the water pumped. So this can "
+        "check Saqi's estimate of what the crop needs, but it says nothing about "
+        "over-irrigation.",
         "",
-        f"Period: {meta['start_year']}–{meta['end_year']} ({meta['n_dekads']} dekads). Actual ET: "
-        f"`{meta['level']}-AETI-D`; reference ET: `L1-RET-D`. Both are read from the public "
-        "Cloud-Optimised GeoTIFFs with windowed reads. Scale 0.1 and unit mm/day are taken "
-        "from the catalogue and checked against each file. Seven palm-dominated farm "
-        "rectangles (`eval/et_validation/farms.geojson`, `docs/et_validation_farms.md`), plus a "
-        "control box of Nile Delta cropland.",
+        f"This covers {meta['start_year']}–{meta['end_year']}, {meta['n_dekads']} dekads in "
+        f"all. Actual ET comes from `{meta['level']}-AETI-D` and reference ET from `L1-RET-D`, "
+        "both read in small windows from FAO's public Cloud-Optimised GeoTIFFs. The scale "
+        "(0.1) and unit (mm/day) come from FAO's catalogue, and the scale is checked against "
+        "each file. The sites are seven palm-dominated farm rectangles "
+        "(`eval/et_validation/farms.geojson`; reasons in `docs/et_validation_farms.md`) and "
+        "one control box of Nile Delta cropland.",
         "",
         "## Per site (means over all dekads)",
         "",
@@ -474,24 +476,26 @@ def main(argv: list[str] | None = None) -> int:
     interpretation = [
         "## What this shows",
         "",
-        f"- **Reference ET agrees closely.** Open-Meteo ET0 against WaPOR RET: bias "
-        f"{res['openmeteo_et0_vs_wapor_ret']['bias_mm_day']:+.2f} mm/day, r = "
-        f"{res['openmeteo_et0_vs_wapor_ret']['pearson_r']:.2f}, so the engine's ET0 input is "
-        "consistent with FAO's own reference ET.",
-        f"- **WaPOR actual ET over Liwa palm farms is implausibly low.** The mean monthly "
-        f"effective Kc is {liwa_kc:.2f}, against 0.95 in FAO-56. The same code on the Nile Delta "
-        f"control gives {statistics.fmean(ctrl):.2f}, so the reading and scaling are correct. "
-        "Irrigated date palms in a hyper-arid climate cannot survive on a few percent of "
-        "reference ET. At these farms WaPOR v3 does not resolve the irrigated canopy: the farms "
-        "are small blocks inside desert, and even the densest pixels (90th percentile column) "
-        "stay low.",
-        "- **Decision: no Liwa-calibrated Kc is added to `crops.yaml`.** The difference from "
-        "FAO-56 comes from the satellite product, not from the palms. Calibrating to it would "
-        "make Saqi advise far too little water. The engine keeps FAO-56 Kc = 0.95 (still to be "
-        "corrected for climate with FAO-56 eq. 62).",
-        "- What would validate the need estimate instead: higher-resolution ET (for example a "
-        "Landsat-based SEBAL/METRIC run at 30 m), or, better, metered pumping plus soil-moisture "
-        "checks on the pilot farms.",
+        "The engine's weather input holds up. Open-Meteo ET0 matches WaPOR's reference ET "
+        f"with a bias of {res['openmeteo_et0_vs_wapor_ret']['bias_mm_day']:+.2f} mm/day and "
+        f"r = {res['openmeteo_et0_vs_wapor_ret']['pearson_r']:.2f}.",
+        "",
+        "WaPOR's actual ET for the Liwa palm farms is far too low to believe. The average "
+        f"monthly effective Kc comes out at {liwa_kc:.2f}, against 0.95 in FAO-56. The same "
+        f"code gives {statistics.fmean(ctrl):.2f} on the Nile Delta control, so the files are "
+        "being read and scaled correctly. Irrigated date palms in a climate this dry can't "
+        "survive on a few percent of reference ET. WaPOR v3 simply doesn't resolve these "
+        "farms, which are small blocks surrounded by desert. Even the greenest pixels (the "
+        "90th-percentile column) stay low.",
+        "",
+        "So I didn't add a Liwa-calibrated Kc to `crops.yaml`. The gap from FAO-56 comes from "
+        "the satellite product, not the palms, and calibrating to it would have Saqi advise far "
+        "too little water. The engine keeps FAO-56's Kc of 0.95, which still needs the eq. 62 "
+        "climate correction.",
+        "",
+        "A real check of the need estimate would take higher-resolution ET, such as a "
+        "Landsat-based SEBAL or METRIC run at 30 m. Better still would be metered pumping and "
+        "soil-moisture checks on the pilot farms.",
         "",
     ]
     meta = {

@@ -1,38 +1,37 @@
 # AI tools used
 
-The hackathon rules allow AI tools if they are declared. This project uses two.
+The hackathon allows AI tools as long as they're declared. I used two.
 
 ## Claude Code (Anthropic), as a coding assistant
 
-Used during development to:
+I worked with Claude Code throughout development. Under my direction it:
 
-- write the first versions of the Python modules, tests, evaluation scripts, synthetic image
-  generator and documentation in this repository, under the author's direction;
-- check engine constants against the FAO-56 and FAO-29 web pages, and inspect the public
-  datasets' file and label formats;
-- run the tests, linter and evaluation;
-- extract the Liwa well coordinates from Barbulescu et al. (2020) and the EAD baseline table,
-  identify the EAD coordinate system, and build the salinity-map evaluation;
-- choose the date-palm farm polygons for the satellite ET check by viewing Esri World Imagery
-  (viewed only, not stored), and draft the Earth Engine script;
-- find sources for facts quoted in the README (web search), and check that the source links
-  resolve;
-- find the FAO WaPOR v3 files through FAO's catalogue API and write the satellite
+- wrote first drafts of the Python modules, tests, evaluation scripts, synthetic image
+  generator and documentation;
+- checked engine constants against the FAO-56 and FAO-29 web pages, and inspected the
+  public datasets' file and label formats;
+- ran the tests, the linter and the evaluations;
+- pulled the Liwa well coordinates out of Bărbulescu et al. (2020) and the EAD baseline
+  table, worked out the EAD coordinate system, and built the salinity-map test;
+- picked the date-palm farm polygons for the satellite check by looking at Esri World
+  Imagery (viewed, never saved) and drafted the Earth Engine script;
+- found sources for the facts in the README with web search, and checked that the links work;
+- found the FAO WaPOR v3 files through FAO's catalogue API and wrote the satellite
   water-use check;
-- add the first-reading confirmation and digit-count safeguards.
+- added the first-reading confirmation and the digit-count rule.
 
-The author reviews every change, and makes every commit.
+I review every change and make every commit myself.
 
-## Claude API (Anthropic), inside the product
+## Claude API (Anthropic), inside Saqi
 
-- `saqi/meter_reader.py` sends a meter photo to a vision-capable Claude model (default
-  `claude-opus-5-5`) and asks for the counter's digits as strict JSON. Images are stripped of
-  all metadata first.
-- The model only transcribes digits. The reading's value, the water-need figures and all
-  advice numbers are computed by deterministic code (`saqi/water_need.py`, `saqi/salinity.py`,
-  `saqi/validation.py`), not by the model.
-- Planned: the advisor agent (replies, farm memory, translation, voice) will also use the
-  Claude API, under the same rule that every number comes from the engine.
+`saqi/meter_reader.py` sends each meter photo, with its metadata stripped, to a
+vision-capable Claude model (`claude-opus-5-5` by default). It asks for the counter's digits
+as strict JSON. That's all the model does. The reading's value, the water-need figures and
+every number in the advice come from ordinary code (`saqi/water_need.py`,
+`saqi/salinity.py`, `saqi/validation.py`).
 
-The evaluation in `eval/` measures how well the meter reader works. Its results, including
-failures, are in `eval/results/`.
+The planned advisor agent will also use the Claude API for replies, farm memory, translation
+and voice, under the same rule: every number comes from the engine.
+
+How well the meter reader works, failures included, is measured in `eval/` and reported in
+`eval/results/`.

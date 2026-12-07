@@ -1,41 +1,47 @@
 # Saqi (ساقي)
 
-Saqi is a WhatsApp assistant for farms in Liwa and the wider Al Dhafra region of Abu Dhabi.
-Each day a farm worker sends a photo of the well's water meter. Saqi reads the number,
-subtracts yesterday's reading to get the water pumped, and compares it with what the crop
-needed that day. Crop need comes from the FAO-56 method and live weather. Saqi then
-replies with how long to run the pump tomorrow. A weekly photo of a low-cost EC meter tracks
-well salinity, and Saqi adds the extra water needed to flush salt below the roots (FAO-29).
-Replies will come as text and voice in Arabic, Hindi, Urdu, Bengali or Malayalam. The owner
-gets a weekly summary. One rule runs through the design: the language model never makes up
-numbers. Every figure comes from a deterministic engine that cites its sources.
+Saqi is a WhatsApp assistant for farms in Liwa and the rest of Al Dhafra. A farm worker
+sends a photo of the well's water meter each day. Saqi reads the number and subtracts
+yesterday's reading to get the water pumped. It then compares that with what the crop needed
+that day, worked out with the FAO-56 method and live weather. The reply says how long to run
+the pump tomorrow. Once a week the worker also photographs a cheap EC meter dipped in the
+well water. Saqi uses that salinity reading to add the extra water needed to flush salt below
+the roots (FAO-29). Replies will come as text and voice in Arabic, Hindi, Urdu, Bengali or
+Malayalam, and the owner gets a weekly summary.
 
-This repository is the first piece of work for Tatweer Hackathon Edition 2, Track 1:
-Environment (Check-in 2). It contains the water-need engine, the meter-photo reader and a
-first evaluation of the reader.
+The language model never makes up a number. It reads digits off photos and writes the
+replies. Every figure in a reply comes from a deterministic engine, and every constant in
+that engine has a source.
+
+This repo is my first piece of work for Tatweer Hackathon Edition 2, Track 1: Environment
+(Check-in 2). It holds the water-need engine, the meter-photo reader, and the tests I've run
+so far, including some on real Liwa data.
 
 ## The problem in Al Dhafra
 
-Groundwater under the Liwa Crescent fell by up to 14 m over 12 years
+Groundwater under the Liwa Crescent fell by up to 14 m in 12 years
 ([EAD Groundwater Atlas, reported by Khaleej Times, 2019](https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi)).
-The same atlas counts 118,183 water wells in the emirate of Abu Dhabi, 38,507 of them in
-Al Dhafra
+The same atlas counts 118,183 water wells in the emirate, 38,507 of them in Al Dhafra
 ([Khaleej Times, 2019](https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi)).
-The Environment Agency – Abu Dhabi (EAD) names saline groundwater and flood irrigation in
-Al Dhafra as drivers of soil salinity
+The Environment Agency – Abu Dhabi (EAD) says saline groundwater and flood irrigation in
+Al Dhafra are making the soil saltier
 ([Gulf News](https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606)).
-Research found that farms apply about 3 times the water their crops need
+Sap-flow studies on UAE date palms found farmers using nearly three times the water the trees
+need
 ([The National, 25 Feb 2022](https://www.thenationalnews.com/uae/environment/2022/02/25/software-could-help-to-save-up-to-80-per-cent-of-water-used-on-uae-farms/)).
-AI smart meters cover only about 80 farms, in Al Wathba, and need new hardware
+The AI smart meters that exist cover about 80 farms in Al Wathba, and each farm needs new
+hardware
 ([Abu Dhabi Department of Energy](https://www.doe.gov.ae/en/Media-Centre/News/Abu-Dhabi-Department-of-Energy-and-Abu-Dhabi-Agriculture-and-Food-Safety-Authority-Launch)).
-ADAFSA's Ghars platform offers AI chatbots and general irrigation calculators, not guidance
-for a specific farm
+ADAFSA's Ghars platform has AI chatbots and irrigation calculators, but they give general
+answers, not advice for a particular farm
 ([WAM, 21 Oct 2025](https://www.wam.ae/en/article/bmbeo36-adafsa-launches-ghars-educational-platform%E2%80%9D-global)).
-On most farms, nobody compares what the well pumped with what the crop needed.
+
+On most farms, nobody compares what the well pumped with what the crop needed. Saqi is
+built to make that comparison every day.
 
 ## How Saqi works
 
-Solid green boxes are built in this repository. Grey dashed boxes are planned.
+Green boxes exist in this repo. Grey dashed boxes are planned.
 
 ```mermaid
 flowchart LR
@@ -55,30 +61,30 @@ flowchart LR
     class W,H,ER,A,R,M planned
 ```
 
-## What's in this repo today
+## What's in the repo
 
 | Part | Files | Status |
 |---|---|---|
 | Water-need engine | `saqi/water_need.py`, `saqi/salinity.py`, `saqi/et0.py`, `saqi/units.py`, `saqi/data/*.yaml` | Built, unit-tested |
 | Command-line demo | `saqi/demo.py` | Built |
 | Meter reader | `saqi/meter_reader.py`, `saqi/image_prep.py`, `saqi/validation.py` | Built, evaluated |
-| Synthetic meter photos | `eval/synthetic/generate.py` | Built, deterministic |
-| Dataset adapters | `eval/datasets/` | Toloka and synthetic used. Hangzhou written but not yet run (see below) |
-| Evaluation | `eval/meter_reader_eval.py`, `eval/metrics.py`, `eval/results/` | Built, results below |
-| Salinity map | `saqi/salinity_map.py`, `eval/salinity_map_eval.py` | Built, evaluated on real Al Dhafra wells |
-| Liwa well data | `data_sources/liwa_wells/` (committed, CC BY), `data_sources/ead_baseline/` (parser only) | Built |
-| Satellite ET check | `eval/et_validation/wapor_cog.py` (public WaPOR v3 files) | Built and run, results below |
 | Farm meter state | `saqi/farm_state.py` (first-reading confirmation, digit-count rule) | Built, tested |
-| Constants and sources | `docs/assumptions.md` | Every number with its source |
+| Synthetic meter photos | `eval/synthetic/generate.py` | Built, deterministic |
+| Dataset adapters | `eval/datasets/` | Toloka and synthetic used; Hangzhou written but not run yet |
+| Meter-reader evaluation | `eval/meter_reader_eval.py`, `eval/metrics.py` | Built, results below |
+| Salinity map | `saqi/salinity_map.py`, `eval/salinity_map_eval.py` | Built, tested on real Al Dhafra wells |
+| Liwa well data | `data_sources/liwa_wells/` (committed, CC BY), `data_sources/ead_baseline/` (parser only) | Built |
+| Satellite water-use check | `eval/et_validation/wapor_cog.py` | Built and run, results below |
+| Constants and their sources | `docs/assumptions.md` | Every number has a source |
 
 ### Setup
 
-Python 3.11+ and [uv](https://docs.astral.sh/uv/) (or pip).
+You need Python 3.11+ and [uv](https://docs.astral.sh/uv/) (pip works too).
 
 ```bash
 uv sync --extra kaggle          # or: pip install -e ".[kaggle]" pytest ruff
-cp .env.example .env            # add ANTHROPIC_API_KEY (needed only for the meter reader)
-uv run pytest                   # 93 tests, no network needed
+cp .env.example .env            # add ANTHROPIC_API_KEY (only the meter reader needs it)
+uv run pytest                   # 94 tests, no network needed
 uv run ruff check .
 ```
 
@@ -90,11 +96,12 @@ uv run python -m saqi.demo --palms 200 --spacing 8 --crop date_palm --ecw 6 \
 # offline: add --et0 4.2 to skip the Open-Meteo call
 ```
 
-The demo prints every step. On 7 Dec 2026 at Mezaira'a, Open-Meteo gave ET0 = 3.42 mm/day,
-and 200 mature palms on 8 m spacing, with drip irrigation and well water at 6 dS/m, needed
-51.0 m³. If the meter showed 41 m³ pumped, that is 20 % **under**-irrigation, and the pump
-should run 3 h 24 min at 15 m³/h. Crops available: `date_palm`, `tomato`, `cucumber`,
-`rhodes_grass` (Rhodes grass values are proxies; see `docs/assumptions.md`).
+The demo prints every step of the calculation. On 7 Dec 2026, Open-Meteo gave an ET0 of
+3.42 mm/day at Mezaira'a. For 200 mature palms on 8 m spacing, drip-irrigated with 6 dS/m
+well water, the engine asks for 51.0 m³. If the meter showed 41 m³, the farm under-watered
+by 20 %, and the pump should run 3 h 24 min at 15 m³/h. The crops so far are `date_palm`,
+`tomato`, `cucumber` and `rhodes_grass`. The Rhodes grass numbers are stand-ins; see
+`docs/assumptions.md`.
 
 ### Run the meter reader
 
@@ -109,18 +116,19 @@ checked = validate_reading(reading, previous_value=1000.0, pump_flow_m3_per_h=15
 print(checked.reading, checked.pumped_m3)
 ```
 
-The model is `claude-opus-5-5` by default. Change it with `SAQI_READER_MODEL` and the effort
-with `SAQI_READER_EFFORT`. The model only transcribes the digit strings. The number is built
-from those strings in code, then checked by rules in `saqi/validation.py`:
-- the reading must not go backwards;
-- it must not rise faster than the pump can deliver;
-- the model's confidence must be at least 0.80;
-- a farm's **first** reading is never used until the farm confirms it ("I read 48,312 m³. Is
-  that correct? Reply YES or send a new photo");
-- after that, a reading whose count of whole or decimal digits differs from the confirmed
-  meter is sent back for a retake (`digit_count_mismatch`).
+The default model is `claude-opus-5-5`. You can change it with `SAQI_READER_MODEL`, and the
+effort with `SAQI_READER_EFFORT`. The model only copies down the digits it sees. Code turns
+them into a number, and `saqi/validation.py` checks it:
 
-### Run the evaluation
+- A reading can't be lower than the last one, because meters only count up.
+- It can't rise faster than the pump can deliver.
+- The model's confidence has to be at least 0.80.
+- A farm's first reading is held back until someone on the farm confirms it ("I read
+  48,312 m³. Is that correct? Reply YES or send a new photo").
+- After that, Saqi knows how many whole and decimal digits the meter has. A reading with a
+  different count is sent back for a retake (`digit_count_mismatch`).
+
+### Run the evaluations
 
 ```bash
 uv run python eval/synthetic/generate.py                     # 300 images -> data/synthetic/
@@ -138,13 +146,13 @@ uv sync --extra wapor
 uv run python eval/et_validation/wapor_cog.py --start-year 2023 --end-year 2025
 ```
 
-API responses are cached in `.cache/saqi/`, so a rerun of the same sample is free.
+API responses are cached in `.cache/saqi/`, so running the same sample again costs nothing.
 
-## First results
+## Meter reader results
 
-Meter reader: `claude-opus-5-5`, effort `low`, prompt `v1`, seed 42. Toloka is a seeded sample
-of 200 images; the synthetic set is all 300 images. Full tables, results per condition and
-the worst failures are in
+All runs use `claude-opus-5-5` at effort `low`, prompt `v1` and seed 42. Toloka is a seeded
+sample of 200 images. The synthetic set is all 300 images. The full tables, results per
+condition and the worst failures are in
 [`eval/results/meter_reader_results.md`](eval/results/meter_reader_results.md).
 
 | Dataset | Images | Exact match | Exact or ±1 in last digit | Accuracy of accepted numbers | Accepted (coverage) | Confidently wrong | …beyond ±1 last digit | Retake precision / recall | Cost per image |
@@ -152,60 +160,68 @@ the worst failures are in
 | Synthetic, all conditions | 300 | 93.3 % | 93.3 % | 98.5 % | 94.8 % | 3 (1.0 %) | 3 (1.0 %) | 89.1 % / 100 % | $0.0094 |
 | ↳ of which `farm_bulk` (Woltman bulk meter, dust / sun / sand) | 30 | 90.0 % | 90.0 % | 93.1 % | 96.7 % | 2 (6.7 %) | 2 (6.7 %) | n/a | $0.0093 |
 | Synthetic + digit-count rule (meters of known layout) | 270 | 93.3 % | 93.3 % | 99.5 % | 93.8 % | 1 (0.4 %) | 1 (0.4 %) | 82.2 % / 100 % | $0.0095 |
-| ↳ of which `farm_bulk` + digit-count rule | 30 | 90.0 % | 90.0 % | **100 %** | 90.0 % | **0** | **0** | n/a | $0.0093 |
+| ↳ of which `farm_bulk` + digit-count rule | 30 | 90.0 % | 90.0 % | 100 % | 90.0 % | 0 | 0 | n/a | $0.0093 |
 | Toloka (household meters) | 200 | 56.0 % | 62.5 % | 86.8 % | 64.5 % | 17 (8.5 %) | 4 (2.0 %) | n/a | $0.0157 |
 | Hangzhou (word-wheel) | – | not run yet | | | | | | | |
 
-What these numbers say:
+"Confidently wrong" is the failure I worry about most. It means Saqi accepted a number that
+was wrong, or accepted a number from a photo it should have rejected.
 
-- **Synthetic set.** Rolling digits were read correctly 29 of 30 times. Every photo that
-  needed a retake was flagged: 90 of 90 occluded, cropped or not-a-meter photos. Clocks and
-  pressure gauges were all rejected as "not a meter". Blur caused most of the unnecessary
-  retakes.
-- **Farm bulk meters (synthetic).** A new style added for farm wells: large Woltman-type
-  meters with 6–8 black wheels and red pointer dials (as distractors), outdoors, with a dust
-  film, harsh sun or sand on the glass. 27 of 30 were read exactly. Both dangerous errors
-  inserted an extra digit on an 8-wheel counter with sand on the glass (for example,
-  02296570 read as 022965670). That makes the number about 10 times too large.
-  **Fixed with two safeguards:** a farm's first reading always has to be confirmed by the
-  farm, and after that the meter's digit count is known. Re-scoring the same model replies
-  with the digit-count rule (each synthetic meter given its true layout, as if its first
-  reading had been confirmed) turns both errors into retake requests: confidently wrong
-  drops from 2 to 0, at the cost of coverage falling from 96.7 % to 90 %. Across the whole
-  synthetic set it drops from 3 to 1. The one left is a red "3" read as "9" with the right
-  digit count, which this rule cannot catch. Retake precision falls (89 % → 82 %) only
-  because these misreads now count as "unexpected" retakes; the not-a-meter images, which
-  have no layout, are also left out of that row.
-- **Toloka.** These are real phone photos of household meters, in poor light, with dirty and
-  scratched glass. Saqi accepted 64.5 % of photos and asked for a retake on the rest. Of the
-  numbers it accepted, 86.8 % matched the label exactly. 13 of the 17 accepted-but-wrong
-  numbers differ only by one in the last red digit, which on these meters is one litre. They
-  come from a convention difference, not a misread. Saqi reports the lower digit of a wheel
-  caught between two digits. The Toloka labels often use the upper one (we checked sample
-  images by eye). The 4 larger errors are real misreads, up to 1 m³.
-- **Cost and speed.** About 1–1.6 US cents and 2.5–3.2 s per photo.
-- **Hangzhou.** Not run yet. Dryad only allows downloads with an account or API token. The
-  download script, the parser (written from the dataset README) and a test for it are ready.
+On the synthetic images, the reader got 29 of 30 rolling digits right. It flagged all 90
+photos that needed a retake: occluded counters, cropped counters, and things that aren't
+meters at all. Clocks and pressure gauges were all rejected. Most of the retakes it didn't
+need to ask for came from blurred photos.
 
-Total estimated API cost of all evaluation runs so far: **$5.98**.
+The `farm_bulk` style imitates what's actually on a Liwa well. It's a large Woltman-type
+meter with 6–8 black wheels and red pointer dials that the model should ignore, photographed
+outdoors with dust, harsh sun or sand on the glass. The reader got 27 of 30 exactly right. The
+two errors it accepted had the same cause: on an 8-wheel counter with sand on the glass, it
+added a digit, for example reading 02296570 as 022965670. That makes the number roughly ten
+times too large, and the pump-capacity rule can't catch it on a farm's first reading.
+
+So I added two safeguards. A farm's first reading always has to be confirmed by the farm.
+After that, Saqi knows the meter's digit count and rejects readings that don't match it. I
+re-scored the same model replies with each synthetic meter's true layout, as if its first
+reading had been confirmed. Both bulk-meter errors became retake requests, and coverage fell
+from 96.7 % to 90 %. Across the whole synthetic set, confidently wrong answers went from 3 to
+1. The one left is a red 3 read as a 9, which has the right number of digits, so this rule
+can't help. Retake precision drops from 89 % to 82 %, but only because those caught misreads
+now count as retakes the test didn't expect. The not-a-meter photos have no digit layout, so
+they're left out of that row.
+
+Toloka is harder: real phone photos of household meters, often dark, dirty or scratched.
+Saqi accepted 64.5 % of them and asked for a retake on the rest. 86.8 % of the accepted
+numbers matched the label exactly. Of the 17 wrong ones, 13 differ by one in the last red
+digit, which on these meters is a single litre. That's a labelling convention, not a misread.
+When a wheel is caught between two digits, Saqi reports the lower one, and the Toloka
+annotators often wrote the upper one (I checked sample images by eye). The other 4 are real
+misreads, off by up to 1 m³.
+
+Each photo costs about 1 to 1.6 US cents and takes 2.5 to 3.2 seconds. I haven't run
+Hangzhou: Dryad only lets you download with an account or API token. The download script, the
+parser (written from the dataset's README) and a test for it are ready.
+
+All evaluation runs so far cost an estimated $5.98 in API calls.
 
 ## Tested on real Liwa data
 
-> **The wells below were sampled in 2017–18. They do not show today's salinity.** This tests
-> a method. In the pilot, Saqi's own weekly EC readings replace these wells.
+> The wells below were sampled in 2017–18. They don't show today's salinity. This section
+> tests a method, and in the pilot Saqi's own weekly EC readings will replace these wells.
 
-**Can public well data tell one farm how salty its well is? No, and that is why Saqi
-exists.** We built a salinity map from the best public data, a Gaussian-process model over
-the 67 Al Dhafra wells in EAD's 2017–18 baseline survey. Then we checked how well it
-predicts a well it has not seen. The typical error is about 9.3 dS/m. That is more than twice
-the soil salinity at which date palms start to lose yield (threshold ECe 4 dS/m in
-`saqi/data/crops.yaml`). In the Liwa Crescent alone, well water ranges from fresh to very
-saline. A regional map cannot replace a measurement on the farm. So Saqi asks every farm for
-a cheap weekly EC reading. The map is not accurate today; it improves with farm-level
-reading density as those readings accumulate.
+I wanted to know whether public well data could tell a single farm how salty its well is. It
+can't. I built a salinity map from the best public data I could find: a Gaussian-process
+model over the 67 Al Dhafra wells in EAD's 2017–18 baseline survey. Then I asked it to
+predict each well from all the others. The typical error was about 9.3 dS/m. Date palms start
+losing yield at a soil salinity of 4 dS/m (the threshold in `saqi/data/crops.yaml`), so the
+map's error is more than twice the level that matters. Even within the Liwa Crescent, wells
+range from fresh to very saline.
 
-Leave-one-out test (each well predicted from all the others; Gaussian process on log EC,
-Matérn + white-noise kernel). Full results:
+A regional map can't stand in for a measurement on the farm, so Saqi asks every farm for a
+cheap weekly EC reading. The map isn't accurate today. It gets better as farm-level readings
+get denser.
+
+The test is leave-one-out: each well is predicted from all the others, with a Gaussian process
+on log EC and a Matérn plus white-noise kernel. Full results are in
 [`eval/results/salinity_map_results.md`](eval/results/salinity_map_results.md).
 
 | Wells | Method | RMSE (dS/m) | MAE (dS/m) | R² | RMSE of log(EC) | 90 % interval coverage |
@@ -218,126 +234,127 @@ Matérn + white-noise kernel). Full results:
 | | Overall mean | **12.18** | 10.89 | −0.09 | 1.15 | 83 % |
 | Barbulescu et al. 2020 (41 Liwa wells) | not run: the article gives no per-well EC | | | | | |
 
-- The map does clearly better than copying the nearest well. It does only slightly better
-  than one regional average across Al Dhafra, and no better within the Liwa Crescent alone.
-- Its 90 % intervals cover 79–84 % of wells: close to the target, but a little too narrow.
-- **Choosing which well to measure next:** adding wells where the map is most uncertain
-  gives the same error as adding wells at random. The difference is within the noise, so it
-  is not an advantage. With either choice the error falls as wells are added (RMSE of log
-  EC from 0.86 with 5 wells to 0.65 with 52), which is the case for dense farm-level
-  readings (`eval/results/salinity_active_learning_ead_al_dhafra.png`).
-- EAD's data is CC BY-NC-ND. It is read from a local copy, and only aggregate metrics are in
-  this repository: no per-well values, coordinates or maps.
+The map clearly beats copying the nearest well. Against a single regional average it barely
+wins across Al Dhafra and doesn't win at all inside the Liwa Crescent. Its 90 % intervals
+cover 79–84 % of wells, so they're close to the target but a bit too narrow.
+
+I also tried choosing the next well to sample where the map is least certain, rather than at
+random. It made no difference beyond the noise, so I don't count it as an advantage. Either
+way, the error fell as wells were added: RMSE of log EC went from 0.86 with 5 wells to 0.65
+with 52 (`eval/results/salinity_active_learning_ead_al_dhafra.png`). That trend is the
+reason to collect dense farm-level readings.
+
+EAD's data is licensed CC BY-NC-ND. I read it from a local copy, and the repo holds only
+aggregate metrics, with no per-well values, coordinates or maps.
 
 ![Liwa well sampling locations](eval/results/liwa_wells_barbulescu2020.png)
 
 *Sampling locations of 40 Liwa wells from Bărbulescu, Nazzal & Howari (2020), Water
 12(10):2816, Table 1 (CC BY 3.0). Well B13 is left out: its published longitude is about
-100 km from its neighbours and is probably a typo. The article publishes no per-well salinity
-for these wells.*
+100 km from its neighbours and is probably a typo. The article doesn't publish salinity for
+individual wells.*
 
-**Satellite check of the water-need engine (FAO WaPOR v3, 2023–2025).** The engine's need
-estimate was compared with FAO's satellite water-use maps on 7 palm-dominated Liwa farm
-blocks (`docs/et_validation_farms.md`). Only small windows of the public files were read,
-with no Earth Engine account needed. Full results:
+### Satellite check of the water-need engine
+
+I compared the engine's water-need estimate with FAO's WaPOR v3 satellite maps for 2023–2025,
+on 7 palm-dominated farm blocks in Liwa (`docs/et_validation_farms.md`). The script reads small
+windows of FAO's public files, so no Earth Engine account is needed. Full results are in
 [`eval/results/et_validation.md`](eval/results/et_validation.md).
 
 | Check | Result |
 |---|---|
-| Open-Meteo ET0 (the engine's weather input) vs WaPOR reference ET | bias +0.13 mm/day, r = 0.99 over 756 farm-dekads: **consistent** |
+| Open-Meteo ET0 (the engine's weather input) vs WaPOR reference ET | bias +0.13 mm/day, r = 0.99 over 756 farm-dekads |
 | WaPOR actual ET over the 7 palm farms | 0.14–0.63 mm/day on average, effective Kc 0.02–0.09 (FAO-56: 0.95) |
-| Same code on Nile Delta cropland (control) | effective Kc 0.55 (monthly 0.39–0.72): plausible |
+| Same code on Nile Delta cropland (control) | effective Kc 0.55 (monthly 0.39–0.72) |
 
-The weather input checks out. WaPOR's actual-ET values for Liwa palms are implausibly low:
-irrigated palms in a hyper-arid climate cannot live on a few percent of reference ET, and the
-control shows the reading and scaling are right. WaPOR v3 does not resolve these small oasis
-farms, so it cannot validate (or recalibrate) the crop factor. No Liwa-calibrated Kc was
-added; the engine keeps FAO-56. Satellite ET measures the water a crop *consumed*, not the
-water *pumped*, so this check could only ever test Saqi's need estimate, not over-irrigation.
+The weather input holds up well. WaPOR's actual ET for the Liwa palms, though, is far too
+low. Irrigated palms in this climate can't survive on a few percent of reference ET, and the
+Nile Delta control shows the files are being read and scaled correctly. WaPOR v3 just doesn't
+resolve farms this small, so it can't check or recalibrate the crop factor. I didn't add a
+Liwa-calibrated Kc, and the engine keeps the FAO-56 value. Even a good satellite product would
+only measure the water the crop used, not the water pumped, so it could check Saqi's need
+estimate but never the over-irrigation.
 
-**Regional salinity layer (EAD GroundwaterSalinity2016).** Not used. The layer's own metadata
-on the Abu Dhabi SDI server says "For use by Abu Dhabi government entities only", so Saqi
-does not query or store it.
+### EAD's regional salinity layer
+
+I didn't use EAD's GroundwaterSalinity2016 layer. Its metadata on the Abu Dhabi SDI server
+says "For use by Abu Dhabi government entities only", so Saqi neither queries nor stores it.
 
 ## Limitations
 
-- The evaluation so far uses household meters from Russia (Toloka), plus synthetic images
-  (including synthetic farm bulk meters). It does not use photos of real bulk meters on UAE
-  farm wells. The Hangzhou word-wheel set (China) is not run yet.
-- The salinity map is tested on 2017–18 wells, not on current readings, and its intervals
-  are slightly too narrow (79–84 % coverage for a 90 % interval). Public well data cannot
-  predict one farm's salinity; the map is only expected to become useful as farm-level
-  readings accumulate.
-- The crop-need estimate is not yet validated against measured water use. WaPOR v3 confirms
-  the ET0 weather input but does not resolve Liwa's farms, so the crop factor still relies on
-  FAO-56. The pilot's metered pumping will be the real check.
-- The digit-count rule only works after a farm has confirmed its first reading.
-- Validation on real Al Dhafra farm meters will happen in the pilot (13–19 Dec 2026).
-- Engine constants marked `verified: false` in `saqi/data/crops.yaml` still need checking.
-  So does the source of the drip leaching formula (see `docs/assumptions.md`).
-- Crop factors (Kc) come from FAO-56 Table 12 for a sub-humid climate and are not yet
-  adjusted for Liwa's dry, windy conditions. The engine assumes full ground cover, no rain
-  and default irrigation efficiencies.
-- The synthetic images are made by our own code. Good results on them show the pipeline
-  works. They do not prove field accuracy.
+- The meter reader has been tested on household meters from Russia (Toloka) and on synthetic
+  images, including synthetic farm bulk meters, but not on photos of real bulk meters on UAE
+  farm wells. I haven't run the Hangzhou set yet.
+- The salinity map was tested on 2017–18 wells, not current readings, and its intervals are a
+  bit too narrow (79–84 % coverage where 90 % is the target). Public well data can't predict
+  one farm's salinity. The map only becomes useful once farm readings build up.
+- The crop-need estimate hasn't been checked against measured water use. WaPOR confirms the
+  weather input but can't see Liwa's farms, so the crop factor still comes from FAO-56. The
+  pilot's metered pumping will be the real test.
+- The digit-count rule only works once a farm has confirmed its first reading.
+- Real Al Dhafra farm meters will be tested during the pilot (13–19 Dec 2026).
+- Constants marked `verified: false` in `saqi/data/crops.yaml` still need checking, and so
+  does the source of the drip leaching formula (see `docs/assumptions.md`).
+- The crop factors (Kc) come from FAO-56 Table 12, which assumes a sub-humid climate. I haven't
+  adjusted them for Liwa's dry, windy conditions yet. The engine also assumes full ground cover,
+  no rain and default irrigation efficiencies.
+- I made the synthetic images myself. Good scores on them show the pipeline works, not that it
+  will work in the field.
 
 ## Roadmap
 
-- **11–12 Dec 2026:** advisor agent, farm memory, voice replies.
-- **13–15 Dec 2026:** first 2 Al Dhafra farms.
-- **16–19 Dec 2026:** pilot with 3–5 farms, first salinity map, video.
+- 11–12 Dec 2026: advisor agent, farm memory, voice replies.
+- 13–15 Dec 2026: first 2 Al Dhafra farms.
+- 16–19 Dec 2026: pilot on 3–5 farms, first salinity map, video.
 
 ## Privacy
 
-- Each farm's data stays with that farm. Only anonymised readings (salinity, approximate
-  location) are combined, for the salinity map.
-- Photos are stripped of all metadata (EXIF, including GPS) before they are sent to the
-  vision model (`saqi/image_prep.py`).
-- The repository holds no personal data: no photos of people, no names, no addresses and no
-  GPS metadata. Third-party datasets and generated images are kept out of git
-  (`.gitignore`). Secrets live in `.env`, which is never committed.
+Each farm's data stays with that farm. Only anonymised readings (salinity and a rough
+location) are pooled for the salinity map. Photos are stripped of all metadata, including GPS,
+before they go to the vision model (`saqi/image_prep.py`).
+
+The repo holds no personal data: no photos of people, names, addresses or GPS metadata.
+Third-party datasets and generated images stay out of git (`.gitignore`), and secrets live in
+`.env`, which is never committed.
 
 ## Data sources and licences
 
 | Source | Used for | Licence | In this repo? |
 |---|---|---|---|
-| Bărbulescu, Nazzal & Howari (2020), *Water* 12(10):2816, [doi:10.3390/w12102816](https://doi.org/10.3390/w12102816) | 41 Liwa well locations (Table 1) | CC BY 3.0 | Yes: `data_sources/liwa_wells/` with `SOURCE.md` (attribution, flags) |
-| EAD Groundwater Quality Baseline Study 2017–18, via Batarseh et al. (2021), *Data in Brief*, [PMC8455979](https://pmc.ncbi.nlm.nih.gov/articles/PMC8455979/) | 145 wells with EC; salinity-map evaluation | CC BY-NC-ND 4.0 | No. Downloaded locally by `data_sources/ead_baseline/ead_baseline.py`; only derived metrics and a map are committed |
-| EAD GroundwaterSalinity2016, Abu Dhabi SDI open-data MapServer, layer 165 | Not used | "For use by Abu Dhabi government entities only" | No, and not queried |
+| Bărbulescu, Nazzal & Howari (2020), *Water* 12(10):2816, [doi:10.3390/w12102816](https://doi.org/10.3390/w12102816) | 41 Liwa well locations (Table 1) | CC BY 3.0 | Yes: `data_sources/liwa_wells/`, with `SOURCE.md` (attribution, flags) |
+| EAD Groundwater Quality Baseline Study 2017–18, via Batarseh et al. (2021), *Data in Brief*, [PMC8455979](https://pmc.ncbi.nlm.nih.gov/articles/PMC8455979/) | 145 wells with EC; salinity-map test | CC BY-NC-ND 4.0 | No. `data_sources/ead_baseline/ead_baseline.py` downloads it locally; only aggregate metrics are committed |
+| EAD GroundwaterSalinity2016, Abu Dhabi SDI open-data MapServer, layer 165 | Not used | "For use by Abu Dhabi government entities only" | No, and never queried |
 | Toloka Water Meters (Kaggle) | Meter-reader evaluation | CC BY-NC-ND 4.0 | No (download script) |
 | Word-wheel water meter dataset, Hangzhou (Dryad) | Meter-reader evaluation (not run yet) | CC0 1.0 | No (download script) |
-| Open-Meteo forecast and archive APIs | ET0 for the engine and the satellite check | CC BY 4.0 | Only one saved test response (`tests/fixtures/`) |
-| FAO WaPOR v3, L2-AETI-D and L1-RET-D (public Cloud-Optimised GeoTIFFs, FAO) | Satellite water-use check | CC BY-NC-SA 3.0 IGO | No raw data. Derived aggregates in `eval/results/et_validation.*` carry the attribution and the same licence |
-| The National, Gulf News, Abu Dhabi DoE, WAM (news reports) | Facts in "The problem in Al Dhafra" | News reports | Facts cited only |
-| FAO-56, FAO-29 | Engine constants and formulas | FAO publications, cited | Values only, with sources |
-| EAD Groundwater Atlas (via Khaleej Times, 2019) | Well counts, groundwater decline | News report | Facts cited only |
+| Open-Meteo forecast and archive APIs | ET0 for the engine and the satellite check | CC BY 4.0 | One saved test response (`tests/fixtures/`) |
+| FAO WaPOR v3, L2-AETI-D and L1-RET-D (public Cloud-Optimised GeoTIFFs) | Satellite water-use check | CC BY-NC-SA 3.0 IGO | No raw data. Aggregates in `eval/results/et_validation.*` carry the attribution and the same licence |
+| The National, Gulf News, Abu Dhabi DoE, WAM | Facts in "The problem in Al Dhafra" | News reports | Cited only |
+| FAO-56, FAO-29 | Engine constants and formulas | FAO publications | Values only, with sources |
+| EAD Groundwater Atlas (via Khaleej Times, 2019) | Well counts, groundwater decline | News report | Cited only |
 
-More detail on the meter-reader datasets and the FAO references:
+The meter-reader datasets and FAO references in full:
 
-- **Toloka Water Meters dataset.** 1,244 photos of household water meters, with the
-  reading in the file name. Published on Kaggle as
-  [`tapakah68/yandextoloka-water-meters-dataset`](https://www.kaggle.com/datasets/tapakah68/yandextoloka-water-meters-dataset).
-  Licence: CC BY-NC-ND 4.0. It is not redistributed here. `eval/datasets/download_toloka.py`
-  downloads it.
-- **Word-wheel water meter dataset (Hangzhou).** Zhao, S., Gao, Y., Liu, F., Zhang, Y. and
-  Li, J. *A comprehensive dataset for word-wheel water meter reading under challenging
-  conditions.* Dryad, [doi:10.5061/dryad.7d7wm3860](https://doi.org/10.5061/dryad.7d7wm3860).
-  Primary article: [doi:10.1038/s41597-026-06809-z](https://doi.org/10.1038/s41597-026-06809-z).
-  Licence on Dryad: CC0 1.0. It is not copied here, and only the official 5-digit
-  recognition test split is used.
-- **Open-Meteo.** Forecast API, reference evapotranspiration `et0_fao_evapotranspiration`
-  ([open-meteo.com](https://open-meteo.com/), CC BY 4.0 data). No API key needed.
-- **FAO-56.** Allen, R.G., Pereira, L.S., Raes, D. and Smith, M. (1998). *Crop
-  evapotranspiration.* FAO Irrigation and Drainage Paper 56.
-- **FAO-29.** Ayers, R.S. and Westcot, D.W. (1985). *Water quality for agriculture.* FAO
-  Irrigation and Drainage Paper 29 Rev. 1.
+- Toloka Water Meters: 1,244 photos of household water meters, with the reading in each file
+  name. On Kaggle as
+  [`tapakah68/yandextoloka-water-meters-dataset`](https://www.kaggle.com/datasets/tapakah68/yandextoloka-water-meters-dataset),
+  CC BY-NC-ND 4.0. Not redistributed here; `eval/datasets/download_toloka.py` fetches it.
+- Zhao, S., Gao, Y., Liu, F., Zhang, Y. and Li, J. *A comprehensive dataset for word-wheel
+  water meter reading under challenging conditions.* Dryad,
+  [doi:10.5061/dryad.7d7wm3860](https://doi.org/10.5061/dryad.7d7wm3860). Primary article:
+  [doi:10.1038/s41597-026-06809-z](https://doi.org/10.1038/s41597-026-06809-z). CC0 1.0 on
+  Dryad. Not copied here; only the official 5-digit recognition test split is used.
+- Open-Meteo forecast API, `et0_fao_evapotranspiration`
+  ([open-meteo.com](https://open-meteo.com/), CC BY 4.0). No API key needed.
+- Allen, R.G., Pereira, L.S., Raes, D. and Smith, M. (1998). *Crop evapotranspiration.* FAO
+  Irrigation and Drainage Paper 56.
+- Ayers, R.S. and Westcot, D.W. (1985). *Water quality for agriculture.* FAO Irrigation and
+  Drainage Paper 29 Rev. 1.
 
-The code in this repository is MIT-licensed (`LICENSE`). The datasets keep their own
-licences.
+My code is MIT-licensed (`LICENSE`). The datasets keep their own licences.
 
 ## AI tools
 
-AI tools were used to build this project and are declared in [`AI_TOOLS.md`](AI_TOOLS.md).
+I used AI tools to build this project. They're declared in [`AI_TOOLS.md`](AI_TOOLS.md).
 
 ## Author
 

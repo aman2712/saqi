@@ -1,9 +1,9 @@
 # Constants, defaults and formulas
 
-Every number the engine uses, where it comes from, and whether it has been checked. The
-values live in `saqi/data/crops.yaml` and `saqi/data/defaults.yaml`. This page explains them.
-"Verified" means the value was checked by hand against the cited source (FAO web editions,
-read on 2026-12-07).
+This page lists every number the engine uses, where it came from, and whether I've checked
+it. The values themselves live in `saqi/data/crops.yaml` and `saqi/data/defaults.yaml`.
+"Verified" means I compared the value by hand with the cited source, using the FAO web
+editions as they stood on 2026-12-07.
 
 ## Formulas
 
@@ -14,7 +14,7 @@ read on 2026-12-07).
 | Area | A = given m², or palms × spacing² | Definition | `water_need.planted_area_m2` |
 | Volume | 1 mm over 1 m² = 1 L; 1,000 L = 1 m³ | Definition | `saqi/units.py` |
 | Leaching, surface/flood | LR = ECw / (5·ECe_threshold − ECw) | FAO-29 eq. (9), after Rhoades (1974), Rhoades & Merrill (1976). Checked on the FAO page. | `salinity.leaching_requirement` |
-| Leaching, drip / high-frequency | LR = ECw / (2·ECe_max), ECe_max = a + 100/b | **Not verified.** This form is widely attributed to Ayers & Westcot (FAO-29), but it is not in the FAO-29 Chapter 2–3 web text. Keller & Bliesner (1990, *Sprinkle and Trickle Irrigation*) is a likely primary source. TODO: confirm and cite. | `salinity.leaching_requirement` |
+| Leaching, drip / high-frequency | LR = ECw / (2·ECe_max), ECe_max = a + 100/b | Not verified. I've seen this form credited to Ayers & Westcot (FAO-29), but I couldn't find it in the FAO-29 chapter 2–3 web text. My best guess for the original is Keller & Bliesner (1990, *Sprinkle and Trickle Irrigation*). TODO: confirm and cite. | `salinity.leaching_requirement` |
 | Too saline | If the denominator ≤ 0 or LR ≥ 1, return status `too_saline` and no water volume | Follows from the formula; LR ≥ 1 means no amount of water can control the salt | `salinity.leaching_requirement` |
 | Applied water | AW = ET / (1 − LR) | FAO-29 eq. (7). Checked on the FAO page. | `water_need.gross_water_need_litres` |
 | Gross need | W = ETc·A / ((1 − LR)·η) | FAO-29 eq. (7) divided by application efficiency η | `water_need.gross_water_need_litres` |
@@ -31,12 +31,12 @@ read on 2026-12-07).
 | Date palm (mature) | 0.90 | 0.95 | 0.95 | yes | Row "Date Palms", h = 8 m. The engine uses Kc mid by default (evergreen). |
 | Tomato | 0.6 | 1.15 | 0.70–0.90 | yes | Kc ini is the group value for Solanaceae. For a Kc end range the engine uses the upper bound (0.90) and says so. |
 | Cucumber (fresh market) | 0.6 | 1.00 | 0.75 | yes | Row "Cucumber – Fresh Market". |
-| Rhodes grass | 0.55 | 1.00 | 0.85 | **no** | PROXY: FAO-56 has no Rhodes grass row. Values are from "Bermuda hay – averaged cutting effects". TODO: find a published Kc for Rhodes grass. |
+| Rhodes grass | 0.55 | 1.00 | 0.85 | no | Stand-in values. FAO-56 has no Rhodes grass row, so these come from "Bermuda hay – averaged cutting effects". TODO: find a published Kc for Rhodes grass. |
 
-Table 12 is for a sub-humid climate (RHmin about 45 %, wind u2 about 2 m/s). FAO-56 eq. 62
-corrects Kc mid for other climates. In Liwa's dry, windy climate the correction is upward, and
-for tall crops like date palms it can be about +0.1. **It is not applied yet.** TODO: apply
-eq. 62 with local RHmin, wind and crop height.
+Table 12 assumes a sub-humid climate (RHmin about 45 %, wind u2 about 2 m/s). FAO-56 eq. 62
+adjusts Kc mid for other climates. Liwa is drier and windier, so the adjustment goes up, and
+for a tall crop like date palm it can be around +0.1. The engine doesn't apply it yet. TODO:
+apply eq. 62 with local RHmin, wind and crop height.
 
 ## Salt tolerance, FAO-29 Table 4
 
@@ -47,14 +47,13 @@ a = threshold ECe (100 % yield), ECe_max = ECe at 0 % yield, b from eq. (11).
 | Date palm | 4.0 | 32 | 3.57 | yes | 3.6 |
 | Tomato | 2.5 | 13 | 9.52 | yes | 9.9 |
 | Cucumber | 2.5 | 10 | 13.3 | yes | 13 |
-| Rhodes grass | – | – | – | **no** | FAO-29 Table 5 rates it "moderately tolerant" but gives no numbers. TODO: find a threshold and slope. Until then the engine reports `unknown_tolerance` and adds no leaching water. |
+| Rhodes grass | – | – | – | no | FAO-29 Table 5 rates it "moderately tolerant" but gives no numbers. TODO: find a threshold and slope. Until then the engine reports `unknown_tolerance` and adds no leaching water. |
 
 A test (`tests/test_engine.py::test_salt_constants_reproduce_fao29_table4`) checks that a + 100/b
-and a + 50/b reproduce the 0 % and 50 % columns of Table 4 to within 0.2 dS/m.
-TODO: decide whether to use the Maas (1984) slopes instead of eq. (11). They differ slightly
-because Table 4 is rounded.
+and a + 50/b match the 0 % and 50 % columns of Table 4 to within 0.2 dS/m. The Maas (1984)
+slopes differ slightly from eq. (11) because Table 4 is rounded. TODO: decide which to use.
 
-## Defaults (assumptions, override per farm)
+## Defaults (assumptions; override them per farm)
 
 | Default | Value | Why | Status |
 |---|---|---|---|
@@ -94,7 +93,7 @@ because Table 4 is rounded.
 | EAD X/Y CRS | EPSG:32640 (datum vs Nahrwan 1967 not resolvable, ±0.4 km) | See `data_sources/ead_baseline/SOURCE.md` | `data_sources/ead_baseline/ead_baseline.py` |
 | "Al Dhafra" wells | longitude ≤ 54.5 °E | Gap in the data between the two study regions; conservative | same |
 
-## Open TODOs from this page
+## Open TODOs
 
 1. Confirm the source of the drip leaching formula, LR = ECw / (2·ECe_max).
 2. Find a Kc for Rhodes grass (now a Bermuda-hay proxy, `verified: false`).

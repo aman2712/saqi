@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-07 13:22",
+  "date_utc": "2026-12-07 15:29",
   "datasets": {
     "barbulescu2020": {
       "n_wells": 40,
@@ -328,6 +328,6 @@
     }
   },
   "wells_plot": "eval/results/liwa_wells_barbulescu2020.png",
-  "motivation": "We tested whether existing public well data can predict the salinity of one farm's well. It can't. Predicting each of the 67 Al Dhafra wells from all the others leaves a typical error of 9.3 dS/m. That is 2.3 times the soil salinity at which date palms start to lose yield (threshold ECe 4 dS/m, `saqi/data/crops.yaml`). Within the Liwa Crescent alone, well EC ranges from 1 to 40 dS/m, from fresh to very saline. That is why Saqi asks every farm for a cheap EC reading instead of relying on a regional map. The map is not accurate today. It improves with farm-level reading density: in the experiment below, its error (RMSE of log EC) falls from 0.86 with 5 wells to 0.65 with 52, whichever way the wells are chosen.",
+  "motivation": "I wanted to know whether public well data can predict the salinity of one farm's well. It can't. Predicting each of the 67 Al Dhafra wells from the others leaves a typical error of 9.3 dS/m. Date palms start losing yield at a soil salinity of 4 dS/m (`saqi/data/crops.yaml`), so the error is 2.3 times the level that matters. Inside the Liwa Crescent alone, well EC runs from 1 to 40 dS/m. That's why Saqi asks every farm for a cheap EC reading instead of trusting a regional map. The map isn't accurate today. It gets better as farm-level readings get denser: in the experiment below its error (RMSE of log EC) drops from 0.86 with 5 wells to 0.65 with 52, however the wells are chosen.",
   "z90": 1.6448536269514722
 }
