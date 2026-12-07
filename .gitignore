@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Third-party and generated data (licences forbid redistribution; synthetic images are regenerable)
+data/
+*.zip
+
+# Caches (Open-Meteo responses, Claude API responses keyed by image hash)
+.cache/
+
+# Per-image evaluation records (contain dataset filenames/labels); summaries in eval/results/ ARE committed
+eval/results/runs/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

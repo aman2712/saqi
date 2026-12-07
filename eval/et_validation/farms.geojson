@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "name": "liwa_date_palm_farms",
+  "description": "Rectangles around date-palm-dominated farm blocks in the Liwa Crescent, picked by eye on Esri World Imagery on 2026-12-07. Coordinates are WGS84 (lon, lat). No owner or address information. See docs/et_validation_farms.md for the reasoning behind each one.",
+  "features": [
+    {"type": "Feature", "properties": {"id": "W2", "confidence": "high", "note": "Single plantation, regular palm grid, about 0.8 x 0.5 km, sand around it"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.6350, 23.1040], [53.6430, 23.1040], [53.6430, 23.1085], [53.6350, 23.1085], [53.6350, 23.1040]]]}},
+    {"type": "Feature", "properties": {"id": "W1", "confidence": "high", "note": "Dense palm blocks in the south-east core of a walled estate; excludes the sparse northern part and the landscaped garden"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.6610, 23.1110], [53.6690, 23.1110], [53.6690, 23.1200], [53.6610, 23.1200], [53.6610, 23.1110]]]}},
+    {"type": "Feature", "properties": {"id": "A", "confidence": "medium", "note": "Block of tree farms north of Mezaira'a along the Madinat Zayed road; a few greenhouses and open plots"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.7950, 23.1820], [53.8030, 23.1820], [53.8030, 23.1940], [53.7950, 23.1940], [53.7950, 23.1820]]]}},
+    {"type": "Feature", "properties": {"id": "C", "confidence": "medium", "note": "Cluster of dense palm blocks east of Mezaira'a, sand strips between blocks"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.8790, 23.1580], [53.8920, 23.1580], [53.8920, 23.1660], [53.8790, 23.1660], [53.8790, 23.1580]]]}},
+    {"type": "Feature", "properties": {"id": "D", "confidence": "medium", "note": "Diagonal band of palm blocks east of Mezaira'a; rectangle includes some sand"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.8320, 23.1380], [53.8480, 23.1380], [53.8480, 23.1450], [53.8320, 23.1450], [53.8320, 23.1380]]]}},
+    {"type": "Feature", "properties": {"id": "W3", "confidence": "medium", "note": "Palm-block cluster with some houses, west of Mezaira'a"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.6760, 23.1470], [53.6960, 23.1470], [53.6960, 23.1570], [53.6760, 23.1570], [53.6760, 23.1470]]]}},
+    {"type": "Feature", "properties": {"id": "E1", "confidence": "low", "note": "Farm blocks near 54.03 E (where the Barbulescu 2020 wells cluster); mixed palms and bare plots"},
+     "geometry": {"type": "Polygon", "coordinates": [[[54.0250, 23.1140], [54.0375, 23.1140], [54.0375, 23.1210], [54.0250, 23.1210], [54.0250, 23.1140]]]}}
+  ]
+}

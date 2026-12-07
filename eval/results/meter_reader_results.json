@@ -1,0 +1,1902 @@
+{
+  "datasets": {
+    "synthetic": {
+      "run": {
+        "dataset": "synthetic",
+        "n_requested": 300,
+        "n_evaluated": 300,
+        "seed": 42,
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "prompt_version": "v1",
+        "date_utc": "2026-12-07 13:20",
+        "new_api_cost_usd": 0,
+        "cumulative_api_cost_usd": 2.8332
+      },
+      "summary": {
+        "n": 300,
+        "n_with_reading": 210,
+        "exact_match_accuracy": 0.9333333333333333,
+        "accuracy_when_accepted": 0.9849246231155779,
+        "exact_or_last_digit_accuracy": 0.9333333333333333,
+        "transcription_accuracy": 0.9666666666666667,
+        "coverage": 0.9476190476190476,
+        "per_digit_accuracy": 0.9833994708994709,
+        "mean_abs_error": 3317497.992964824,
+        "median_abs_error": 0.0,
+        "rolling_n": 30,
+        "rolling_accuracy": 0.9666666666666667,
+        "confidently_wrong_n": 3,
+        "confidently_wrong_rate": 0.01,
+        "confidently_wrong_beyond_last_digit_n": 3,
+        "confidently_wrong_beyond_last_digit_rate": 0.01,
+        "mean_latency_s": 2.507542559664774,
+        "mean_cost_usd": 0.009444000000000001,
+        "total_cost_usd": 2.8332,
+        "errors": 0,
+        "retake_precision": 0.8910891089108911,
+        "retake_recall": 1.0,
+        "not_a_meter_recall": 1.0
+      },
+      "by_tag": {
+        "blur": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.7666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.7666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.7666666666666667,
+          "per_digit_accuracy": 0.9958333333333333,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4544881527253892,
+          "mean_cost_usd": 0.009218,
+          "total_cost_usd": 0.27654,
+          "errors": 0
+        },
+        "clean": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 0.9916666666666667,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.3218005054979587,
+          "mean_cost_usd": 0.009194,
+          "total_cost_usd": 0.27582,
+          "errors": 0
+        },
+        "clock": {
+          "n": 8,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.388266906120407,
+          "mean_cost_usd": 0.0090895,
+          "total_cost_usd": 0.072716,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0,
+          "not_a_meter_recall": 1.0
+        },
+        "cropped": {
+          "n": 30,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4146549430637,
+          "mean_cost_usd": 0.009470000000000001,
+          "total_cost_usd": 0.2841,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0
+        },
+        "digits_5": {
+          "n": 47,
+          "n_with_reading": 36,
+          "exact_match_accuracy": 0.9722222222222222,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9722222222222222,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.9722222222222222,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 6,
+          "rolling_accuracy": 1.0,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.417015272148072,
+          "mean_cost_usd": 0.009324765957446808,
+          "total_cost_usd": 0.438264,
+          "errors": 0,
+          "retake_precision": 0.9166666666666666,
+          "retake_recall": 1.0
+        },
+        "digits_6": {
+          "n": 83,
+          "n_with_reading": 64,
+          "exact_match_accuracy": 0.984375,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.984375,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.984375,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 14,
+          "rolling_accuracy": 1.0,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4925416370072537,
+          "mean_cost_usd": 0.009517301204819277,
+          "total_cost_usd": 0.789936,
+          "errors": 0,
+          "retake_precision": 0.95,
+          "retake_recall": 1.0
+        },
+        "digits_7": {
+          "n": 66,
+          "n_with_reading": 50,
+          "exact_match_accuracy": 0.94,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.94,
+          "transcription_accuracy": 0.96,
+          "coverage": 0.94,
+          "per_digit_accuracy": 0.9775,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 4,
+          "rolling_accuracy": 1.0,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.6826751937103728,
+          "mean_cost_usd": 0.00949412121212121,
+          "total_cost_usd": 0.626612,
+          "errors": 0,
+          "retake_precision": 0.8421052631578947,
+          "retake_recall": 1.0
+        },
+        "digits_8": {
+          "n": 74,
+          "n_with_reading": 60,
+          "exact_match_accuracy": 0.85,
+          "accuracy_when_accepted": 0.9444444444444444,
+          "exact_or_last_digit_accuracy": 0.85,
+          "transcription_accuracy": 0.9166666666666666,
+          "coverage": 0.9,
+          "per_digit_accuracy": 0.9606481481481481,
+          "mean_abs_error": 12225594.455555556,
+          "median_abs_error": 0.0,
+          "rolling_n": 6,
+          "rolling_accuracy": 0.8333333333333334,
+          "confidently_wrong_n": 3,
+          "confidently_wrong_rate": 0.04054054054054054,
+          "confidently_wrong_beyond_last_digit_n": 3,
+          "confidently_wrong_beyond_last_digit_rate": 0.04054054054054054,
+          "mean_latency_s": 2.466331420552829,
+          "mean_cost_usd": 0.009484162162162163,
+          "total_cost_usd": 0.701828,
+          "errors": 0,
+          "retake_precision": 0.7,
+          "retake_recall": 1.0
+        },
+        "dust": {
+          "n": 19,
+          "n_with_reading": 19,
+          "exact_match_accuracy": 0.9473684210526315,
+          "accuracy_when_accepted": 0.9473684210526315,
+          "exact_or_last_digit_accuracy": 0.9473684210526315,
+          "transcription_accuracy": 0.9473684210526315,
+          "coverage": 1.0,
+          "per_digit_accuracy": 0.9707602339181286,
+          "mean_abs_error": 1087847.3684210526,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 1,
+          "confidently_wrong_rate": 0.05263157894736842,
+          "confidently_wrong_beyond_last_digit_n": 1,
+          "confidently_wrong_beyond_last_digit_rate": 0.05263157894736842,
+          "mean_latency_s": 2.4301454955191155,
+          "mean_cost_usd": 0.009281473684210527,
+          "total_cost_usd": 0.176348,
+          "errors": 0
+        },
+        "farm_bulk": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9,
+          "accuracy_when_accepted": 0.9310344827586207,
+          "exact_or_last_digit_accuracy": 0.9,
+          "transcription_accuracy": 0.9,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 0.9296296296296297,
+          "mean_abs_error": 22764900.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 2,
+          "confidently_wrong_rate": 0.06666666666666667,
+          "confidently_wrong_beyond_last_digit_n": 2,
+          "confidently_wrong_beyond_last_digit_rate": 0.06666666666666667,
+          "mean_latency_s": 2.7266361401668595,
+          "mean_cost_usd": 0.009338,
+          "total_cost_usd": 0.28014,
+          "errors": 0
+        },
+        "glare": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 0.9708333333333333,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.403954627766507,
+          "mean_cost_usd": 0.009283333333333334,
+          "total_cost_usd": 0.2785,
+          "errors": 0
+        },
+        "low_light": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 1.0,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 1.0,
+          "transcription_accuracy": 1.0,
+          "coverage": 1.0,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.2276351124009426,
+          "mean_cost_usd": 0.009142666666666667,
+          "total_cost_usd": 0.27428,
+          "errors": 0
+        },
+        "not_a_meter": {
+          "n": 30,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.407233544369228,
+          "mean_cost_usd": 0.009218666666666665,
+          "total_cost_usd": 0.27656,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0,
+          "not_a_meter_recall": 1.0
+        },
+        "occluded": {
+          "n": 30,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.7524184749248284,
+          "mean_cost_usd": 0.010014,
+          "total_cost_usd": 0.30042,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0
+        },
+        "pressure_gauge": {
+          "n": 9,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.3806026572258108,
+          "mean_cost_usd": 0.009269777777777778,
+          "total_cost_usd": 0.083428,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0,
+          "not_a_meter_recall": 1.0
+        },
+        "red_decimals": {
+          "n": 158,
+          "n_with_reading": 120,
+          "exact_match_accuracy": 0.9416666666666667,
+          "accuracy_when_accepted": 0.9912280701754386,
+          "exact_or_last_digit_accuracy": 0.9416666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.95,
+          "per_digit_accuracy": 0.9885416666666667,
+          "mean_abs_error": 0.005263157894736842,
+          "median_abs_error": 0.0,
+          "rolling_n": 19,
+          "rolling_accuracy": 0.9473684210526315,
+          "confidently_wrong_n": 1,
+          "confidently_wrong_rate": 0.006329113924050633,
+          "confidently_wrong_beyond_last_digit_n": 1,
+          "confidently_wrong_beyond_last_digit_rate": 0.006329113924050633,
+          "mean_latency_s": 2.4386280714132664,
+          "mean_cost_usd": 0.009416683544303797,
+          "total_cost_usd": 1.487836,
+          "errors": 0,
+          "retake_precision": 0.8636363636363636,
+          "retake_recall": 1.0
+        },
+        "rolling": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 30,
+          "rolling_accuracy": 0.9666666666666667,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.94707739999673,
+          "mean_cost_usd": 0.010292666666666667,
+          "total_cost_usd": 0.30878,
+          "errors": 0
+        },
+        "rolling_digit": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 30,
+          "rolling_accuracy": 0.9666666666666667,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.94707739999673,
+          "mean_cost_usd": 0.010292666666666667,
+          "total_cost_usd": 0.30878,
+          "errors": 0
+        },
+        "rotation_perspective": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 0.9666666666666667,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 1.0,
+          "per_digit_accuracy": 0.9958333333333333,
+          "mean_abs_error": 0.02,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 1,
+          "confidently_wrong_rate": 0.03333333333333333,
+          "confidently_wrong_beyond_last_digit_n": 1,
+          "confidently_wrong_beyond_last_digit_rate": 0.03333333333333333,
+          "mean_latency_s": 2.4195266957355974,
+          "mean_cost_usd": 0.009268666666666666,
+          "total_cost_usd": 0.27806,
+          "errors": 0
+        },
+        "sand": {
+          "n": 18,
+          "n_with_reading": 18,
+          "exact_match_accuracy": 0.8333333333333334,
+          "accuracy_when_accepted": 0.8823529411764706,
+          "exact_or_last_digit_accuracy": 0.8333333333333334,
+          "transcription_accuracy": 0.8333333333333334,
+          "coverage": 0.9444444444444444,
+          "per_digit_accuracy": 0.8827160493827161,
+          "mean_abs_error": 38834241.176470585,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 2,
+          "confidently_wrong_rate": 0.1111111111111111,
+          "confidently_wrong_beyond_last_digit_n": 2,
+          "confidently_wrong_beyond_last_digit_rate": 0.1111111111111111,
+          "mean_latency_s": 2.443575446665313,
+          "mean_cost_usd": 0.009477555555555555,
+          "total_cost_usd": 0.170596,
+          "errors": 0
+        },
+        "scene": {
+          "n": 13,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.437342089775484,
+          "mean_cost_usd": 0.00926276923076923,
+          "total_cost_usd": 0.120416,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0,
+          "not_a_meter_recall": 1.0
+        },
+        "sun_glare": {
+          "n": 17,
+          "n_with_reading": 17,
+          "exact_match_accuracy": 0.9411764705882353,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9411764705882353,
+          "transcription_accuracy": 0.9411764705882353,
+          "coverage": 0.9411764705882353,
+          "per_digit_accuracy": 0.9477124183006536,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 3.1137170905336355,
+          "mean_cost_usd": 0.009353176470588236,
+          "total_cost_usd": 0.159004,
+          "errors": 0
+        }
+      },
+      "worst_failures": [
+        {
+          "dataset": "synthetic",
+          "item": "syn_0278_farm_bulk_08.png",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "2296570",
+          "predicted": "022965670",
+          "confidence": 0.88,
+          "tags": [
+            "farm_bulk",
+            "dust",
+            "sand",
+            "digits_8"
+          ],
+          "issues": [
+            "dirt"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0281_farm_bulk_11.png",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "71057042",
+          "predicted": "710570042",
+          "confidence": 0.85,
+          "tags": [
+            "farm_bulk",
+            "sand",
+            "digits_8"
+          ],
+          "issues": [
+            "dirt"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0178_rotation_perspective_28.png",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "989409.3",
+          "predicted": "0989409.9",
+          "confidence": 0.85,
+          "tags": [
+            "rotation_perspective",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "tilt"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0274_farm_bulk_04.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "9483086",
+          "predicted": "094830868",
+          "confidence": 0.6,
+          "tags": [
+            "farm_bulk",
+            "sun_glare",
+            "sand",
+            "digits_8"
+          ],
+          "issues": [
+            "dirt",
+            "partial"
+          ],
+          "reason": "The unit label at the right edge of the counter is cut off, so it is unclear whether the counter has more wheels; retake straight on with the whole counter window and its unit label in view, and wipe the dirt off the glass.; Low confidence (0.60 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0071_glare_11.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "925037.8",
+          "predicted": "9250378.8",
+          "confidence": 0.6,
+          "tags": [
+            "glare",
+            "digits_7",
+            "red_decimals"
+          ],
+          "issues": [
+            "other"
+          ],
+          "reason": "Low confidence (0.60 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0006_clean_06.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "27767.4",
+          "predicted": "027767.74",
+          "confidence": 0.6,
+          "tags": [
+            "clean",
+            "digits_7",
+            "red_decimals"
+          ],
+          "issues": [
+            "other"
+          ],
+          "reason": "Low confidence (0.60 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0098_blur_08.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "484788.64",
+          "predicted": "484788.6?",
+          "confidence": 0.4,
+          "tags": [
+            "blur",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "Motion blur makes several wheels uncertain (8 vs 3/6, last red wheel 4); hold the phone steady and retake.; Low confidence (0.40 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0032_rolling_02.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "185306.4",
+          "predicted": "0185306.4",
+          "confidence": 0.75,
+          "tags": [
+            "rolling",
+            "rolling_digit",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0119_blur_29.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "6569",
+          "predicted": "06569",
+          "confidence": 0.75,
+          "tags": [
+            "blur",
+            "digits_5"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The photo has motion blur, so although the counter appears to read 06569, hold the phone steady and retake a sharp photo to confirm.; Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0096_blur_06.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "4111616",
+          "predicted": "04111616",
+          "confidence": 0.75,
+          "tags": [
+            "blur",
+            "digits_8"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0116_blur_26.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "885.61",
+          "predicted": "0885.61",
+          "confidence": 0.75,
+          "tags": [
+            "blur",
+            "digits_6",
+            "red_decimals"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0112_blur_22.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "8234866",
+          "predicted": "8234866",
+          "confidence": 0.72,
+          "tags": [
+            "blur",
+            "digits_7"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The photo has motion blur, so the 8, 6 and 3 wheels could be misread; hold the phone steady and retake.; Low confidence (0.72 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0094_blur_04.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "553230.25",
+          "predicted": "553230.25",
+          "confidence": 0.6,
+          "tags": [
+            "blur",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The image has motion blur, so the counter digits cannot be confirmed reliably; hold the phone steady and retake the photo.; Low confidence (0.60 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0118_blur_28.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "1596008",
+          "predicted": "01596008",
+          "confidence": 0.6,
+          "tags": [
+            "blur",
+            "digits_8"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The photo has motion blur, so the counter digits are not certain; hold the phone steady and retake the photo.; Low confidence (0.60 < 0.80)."
+        }
+      ]
+    },
+    "toloka": {
+      "run": {
+        "dataset": "toloka",
+        "n_requested": 200,
+        "n_evaluated": 200,
+        "seed": 42,
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "prompt_version": "v1",
+        "date_utc": "2026-12-07 12:10",
+        "new_api_cost_usd": 0,
+        "cumulative_api_cost_usd": 3.133052
+      },
+      "summary": {
+        "n": 200,
+        "n_with_reading": 200,
+        "exact_match_accuracy": 0.56,
+        "accuracy_when_accepted": 0.8682170542635659,
+        "exact_or_last_digit_accuracy": 0.625,
+        "transcription_accuracy": 0.69,
+        "coverage": 0.645,
+        "per_digit_accuracy": 0.9410416666666667,
+        "mean_abs_error": 0.007914728682170542,
+        "median_abs_error": 0.0,
+        "rolling_n": 0,
+        "rolling_accuracy": null,
+        "confidently_wrong_n": 17,
+        "confidently_wrong_rate": 0.085,
+        "confidently_wrong_beyond_last_digit_n": 4,
+        "confidently_wrong_beyond_last_digit_rate": 0.02,
+        "mean_latency_s": 3.1900214987638176,
+        "mean_cost_usd": 0.01566526,
+        "total_cost_usd": 3.133052,
+        "errors": 0
+      },
+      "by_tag": {
+        "household_meter": {
+          "n": 200,
+          "n_with_reading": 200,
+          "exact_match_accuracy": 0.56,
+          "accuracy_when_accepted": 0.8682170542635659,
+          "exact_or_last_digit_accuracy": 0.625,
+          "transcription_accuracy": 0.69,
+          "coverage": 0.645,
+          "per_digit_accuracy": 0.9410416666666667,
+          "mean_abs_error": 0.007914728682170542,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 17,
+          "confidently_wrong_rate": 0.085,
+          "confidently_wrong_beyond_last_digit_n": 4,
+          "confidently_wrong_beyond_last_digit_rate": 0.02,
+          "mean_latency_s": 3.1900214987638176,
+          "mean_cost_usd": 0.01566526,
+          "total_cost_usd": 3.133052,
+          "errors": 0
+        }
+      },
+      "worst_failures": [
+        {
+          "dataset": "toloka",
+          "item": "id_1149_value_49_279.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "49.279",
+          "predicted": "00049.278",
+          "confidence": 0.88,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_154_value_498_982.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "498.982",
+          "predicted": "00498.981",
+          "confidence": 0.88,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_647_value_1315_0.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "1315.0",
+          "predicted": "01314",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_1032_value_776_247.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "776.247",
+          "predicted": "00776.246",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_919_value_315_892.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "315.892",
+          "predicted": "00315.891",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_116_value_56_516.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "56.516",
+          "predicted": "00056.515",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_44_value_244_743.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "244.743",
+          "predicted": "00244.742",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_1074_value_58_072.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "58.072",
+          "predicted": "00058.071",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit",
+            "glare"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_913_value_222_914.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "222.914",
+          "predicted": "00222.913",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_297_value_0_054.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "0.054",
+          "predicted": "00000.053",
+          "confidence": 0.85,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_427_value_26_262.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "26.262",
+          "predicted": "00026.261",
+          "confidence": 0.82,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_307_value_169_002.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "169.002",
+          "predicted": "00169.001",
+          "confidence": 0.82,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_1010_value_109_919.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "109.919",
+          "predicted": "00109.916",
+          "confidence": 0.8,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "tilt"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_370_value_832_134.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "832.134",
+          "predicted": "00832.131",
+          "confidence": 0.8,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_102_value_351_091.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "351.091",
+          "predicted": "00351.093",
+          "confidence": 0.8,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_989_value_37_391.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "37.391",
+          "predicted": "00037.390",
+          "confidence": 0.8,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit",
+            "blur"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_150_value_307_716.jpg",
+          "kind": "accepted a wrong number",
+          "off_by_one": true,
+          "truth": "307.716",
+          "predicted": "00307.715",
+          "confidence": 0.8,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_299_value_16_551.jpg",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "16.551",
+          "predicted": "00016.557",
+          "confidence": 0.75,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "blur",
+            "tilt"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_145_value_78_757.jpg",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": true,
+          "truth": "78.757",
+          "predicted": "00078.756",
+          "confidence": 0.75,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "toloka",
+          "item": "id_27_value_140_738.jpg",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": true,
+          "truth": "140.738",
+          "predicted": "00140.737",
+          "confidence": 0.75,
+          "tags": [
+            "household_meter"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        }
+      ]
+    },
+    "hangzhou": {
+      "not_run": "No 5-digit recognition test split under data/hangzhou. Run: python eval/datasets/download_hangzhou.py"
+    },
+    "synthetic_digit_rule": {
+      "run": {
+        "dataset": "synthetic_digit_rule",
+        "n_requested": 300,
+        "n_evaluated": 270,
+        "seed": 42,
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "prompt_version": "v1",
+        "date_utc": "2026-12-07 13:20",
+        "new_api_cost_usd": 0.0,
+        "cumulative_api_cost_usd": 0.0
+      },
+      "summary": {
+        "n": 270,
+        "n_with_reading": 210,
+        "exact_match_accuracy": 0.9333333333333333,
+        "accuracy_when_accepted": 0.9949238578680203,
+        "exact_or_last_digit_accuracy": 0.9333333333333333,
+        "transcription_accuracy": 0.9666666666666667,
+        "coverage": 0.9380952380952381,
+        "per_digit_accuracy": 0.9833994708994709,
+        "mean_abs_error": 0.003045685279187817,
+        "median_abs_error": 0.0,
+        "rolling_n": 30,
+        "rolling_accuracy": 0.9666666666666667,
+        "confidently_wrong_n": 1,
+        "confidently_wrong_rate": 0.003703703703703704,
+        "confidently_wrong_beyond_last_digit_n": 1,
+        "confidently_wrong_beyond_last_digit_rate": 0.003703703703703704,
+        "mean_latency_s": 2.5186880058087238,
+        "mean_cost_usd": 0.009469037037037036,
+        "total_cost_usd": 2.55664,
+        "errors": 0,
+        "retake_precision": 0.821917808219178,
+        "retake_recall": 1.0
+      },
+      "by_tag": {
+        "blur": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.7666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.7666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.7666666666666667,
+          "per_digit_accuracy": 0.9958333333333333,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4544881527253892,
+          "mean_cost_usd": 0.009218,
+          "total_cost_usd": 0.27654,
+          "errors": 0
+        },
+        "clean": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 0.9916666666666667,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.3218005054979587,
+          "mean_cost_usd": 0.009194,
+          "total_cost_usd": 0.27582,
+          "errors": 0
+        },
+        "cropped": {
+          "n": 30,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4146549430637,
+          "mean_cost_usd": 0.009470000000000001,
+          "total_cost_usd": 0.2841,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0
+        },
+        "digits_5": {
+          "n": 47,
+          "n_with_reading": 36,
+          "exact_match_accuracy": 0.9722222222222222,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9722222222222222,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.9722222222222222,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 6,
+          "rolling_accuracy": 1.0,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.417015272148072,
+          "mean_cost_usd": 0.009324765957446808,
+          "total_cost_usd": 0.438264,
+          "errors": 0,
+          "retake_precision": 0.9166666666666666,
+          "retake_recall": 1.0
+        },
+        "digits_6": {
+          "n": 83,
+          "n_with_reading": 64,
+          "exact_match_accuracy": 0.984375,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.984375,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.984375,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 14,
+          "rolling_accuracy": 1.0,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4925416370072537,
+          "mean_cost_usd": 0.009517301204819277,
+          "total_cost_usd": 0.789936,
+          "errors": 0,
+          "retake_precision": 0.95,
+          "retake_recall": 1.0
+        },
+        "digits_7": {
+          "n": 66,
+          "n_with_reading": 50,
+          "exact_match_accuracy": 0.94,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.94,
+          "transcription_accuracy": 0.96,
+          "coverage": 0.94,
+          "per_digit_accuracy": 0.9775,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 4,
+          "rolling_accuracy": 1.0,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.6826751937103728,
+          "mean_cost_usd": 0.00949412121212121,
+          "total_cost_usd": 0.626612,
+          "errors": 0,
+          "retake_precision": 0.8421052631578947,
+          "retake_recall": 1.0
+        },
+        "digits_8": {
+          "n": 74,
+          "n_with_reading": 60,
+          "exact_match_accuracy": 0.85,
+          "accuracy_when_accepted": 0.9807692307692307,
+          "exact_or_last_digit_accuracy": 0.85,
+          "transcription_accuracy": 0.9166666666666666,
+          "coverage": 0.8666666666666667,
+          "per_digit_accuracy": 0.9606481481481481,
+          "mean_abs_error": 0.011538461538461537,
+          "median_abs_error": 0.0,
+          "rolling_n": 6,
+          "rolling_accuracy": 0.8333333333333334,
+          "confidently_wrong_n": 1,
+          "confidently_wrong_rate": 0.013513513513513514,
+          "confidently_wrong_beyond_last_digit_n": 1,
+          "confidently_wrong_beyond_last_digit_rate": 0.013513513513513514,
+          "mean_latency_s": 2.466331420552829,
+          "mean_cost_usd": 0.009484162162162163,
+          "total_cost_usd": 0.701828,
+          "errors": 0,
+          "retake_precision": 0.6363636363636364,
+          "retake_recall": 1.0
+        },
+        "dust": {
+          "n": 19,
+          "n_with_reading": 19,
+          "exact_match_accuracy": 0.9473684210526315,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9473684210526315,
+          "transcription_accuracy": 0.9473684210526315,
+          "coverage": 0.9473684210526315,
+          "per_digit_accuracy": 0.9707602339181286,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.4301454955191155,
+          "mean_cost_usd": 0.009281473684210527,
+          "total_cost_usd": 0.176348,
+          "errors": 0
+        },
+        "farm_bulk": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9,
+          "transcription_accuracy": 0.9,
+          "coverage": 0.9,
+          "per_digit_accuracy": 0.9296296296296297,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.7266361401668595,
+          "mean_cost_usd": 0.009338,
+          "total_cost_usd": 0.28014,
+          "errors": 0
+        },
+        "glare": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 0.9708333333333333,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.403954627766507,
+          "mean_cost_usd": 0.009283333333333334,
+          "total_cost_usd": 0.2785,
+          "errors": 0
+        },
+        "low_light": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 1.0,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 1.0,
+          "transcription_accuracy": 1.0,
+          "coverage": 1.0,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.2276351124009426,
+          "mean_cost_usd": 0.009142666666666667,
+          "total_cost_usd": 0.27428,
+          "errors": 0
+        },
+        "occluded": {
+          "n": 30,
+          "n_with_reading": 0,
+          "exact_match_accuracy": null,
+          "accuracy_when_accepted": null,
+          "exact_or_last_digit_accuracy": null,
+          "transcription_accuracy": null,
+          "coverage": null,
+          "per_digit_accuracy": null,
+          "mean_abs_error": null,
+          "median_abs_error": null,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.7524184749248284,
+          "mean_cost_usd": 0.010014,
+          "total_cost_usd": 0.30042,
+          "errors": 0,
+          "retake_precision": 1.0,
+          "retake_recall": 1.0
+        },
+        "red_decimals": {
+          "n": 158,
+          "n_with_reading": 120,
+          "exact_match_accuracy": 0.9416666666666667,
+          "accuracy_when_accepted": 0.9912280701754386,
+          "exact_or_last_digit_accuracy": 0.9416666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 0.95,
+          "per_digit_accuracy": 0.9885416666666667,
+          "mean_abs_error": 0.005263157894736842,
+          "median_abs_error": 0.0,
+          "rolling_n": 19,
+          "rolling_accuracy": 0.9473684210526315,
+          "confidently_wrong_n": 1,
+          "confidently_wrong_rate": 0.006329113924050633,
+          "confidently_wrong_beyond_last_digit_n": 1,
+          "confidently_wrong_beyond_last_digit_rate": 0.006329113924050633,
+          "mean_latency_s": 2.4386280714132664,
+          "mean_cost_usd": 0.009416683544303797,
+          "total_cost_usd": 1.487836,
+          "errors": 0,
+          "retake_precision": 0.8636363636363636,
+          "retake_recall": 1.0
+        },
+        "rolling": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 30,
+          "rolling_accuracy": 0.9666666666666667,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.94707739999673,
+          "mean_cost_usd": 0.010292666666666667,
+          "total_cost_usd": 0.30878,
+          "errors": 0
+        },
+        "rolling_digit": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 1.0,
+          "coverage": 0.9666666666666667,
+          "per_digit_accuracy": 1.0,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 30,
+          "rolling_accuracy": 0.9666666666666667,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.94707739999673,
+          "mean_cost_usd": 0.010292666666666667,
+          "total_cost_usd": 0.30878,
+          "errors": 0
+        },
+        "rotation_perspective": {
+          "n": 30,
+          "n_with_reading": 30,
+          "exact_match_accuracy": 0.9666666666666667,
+          "accuracy_when_accepted": 0.9666666666666667,
+          "exact_or_last_digit_accuracy": 0.9666666666666667,
+          "transcription_accuracy": 0.9666666666666667,
+          "coverage": 1.0,
+          "per_digit_accuracy": 0.9958333333333333,
+          "mean_abs_error": 0.02,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 1,
+          "confidently_wrong_rate": 0.03333333333333333,
+          "confidently_wrong_beyond_last_digit_n": 1,
+          "confidently_wrong_beyond_last_digit_rate": 0.03333333333333333,
+          "mean_latency_s": 2.4195266957355974,
+          "mean_cost_usd": 0.009268666666666666,
+          "total_cost_usd": 0.27806,
+          "errors": 0
+        },
+        "sand": {
+          "n": 18,
+          "n_with_reading": 18,
+          "exact_match_accuracy": 0.8333333333333334,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.8333333333333334,
+          "transcription_accuracy": 0.8333333333333334,
+          "coverage": 0.8333333333333334,
+          "per_digit_accuracy": 0.8827160493827161,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 2.443575446665313,
+          "mean_cost_usd": 0.009477555555555555,
+          "total_cost_usd": 0.170596,
+          "errors": 0
+        },
+        "sun_glare": {
+          "n": 17,
+          "n_with_reading": 17,
+          "exact_match_accuracy": 0.9411764705882353,
+          "accuracy_when_accepted": 1.0,
+          "exact_or_last_digit_accuracy": 0.9411764705882353,
+          "transcription_accuracy": 0.9411764705882353,
+          "coverage": 0.9411764705882353,
+          "per_digit_accuracy": 0.9477124183006536,
+          "mean_abs_error": 0.0,
+          "median_abs_error": 0.0,
+          "rolling_n": 0,
+          "rolling_accuracy": null,
+          "confidently_wrong_n": 0,
+          "confidently_wrong_rate": 0.0,
+          "confidently_wrong_beyond_last_digit_n": 0,
+          "confidently_wrong_beyond_last_digit_rate": 0.0,
+          "mean_latency_s": 3.1137170905336355,
+          "mean_cost_usd": 0.009353176470588236,
+          "total_cost_usd": 0.159004,
+          "errors": 0
+        }
+      },
+      "worst_failures": [
+        {
+          "dataset": "synthetic",
+          "item": "syn_0178_rotation_perspective_28.png",
+          "kind": "accepted a wrong number",
+          "off_by_one": false,
+          "truth": "989409.3",
+          "predicted": "0989409.9",
+          "confidence": 0.85,
+          "tags": [
+            "rotation_perspective",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "tilt"
+          ],
+          "reason": ""
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0278_farm_bulk_08.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "2296570",
+          "predicted": "022965670",
+          "confidence": 0.88,
+          "tags": [
+            "farm_bulk",
+            "dust",
+            "sand",
+            "digits_8"
+          ],
+          "issues": [
+            "dirt"
+          ],
+          "reason": "digit_count_mismatch: this meter has 8 whole + 0 decimal digits, but the photo was read as 9 whole + 0 decimal digits."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0281_farm_bulk_11.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "71057042",
+          "predicted": "710570042",
+          "confidence": 0.85,
+          "tags": [
+            "farm_bulk",
+            "sand",
+            "digits_8"
+          ],
+          "issues": [
+            "dirt"
+          ],
+          "reason": "digit_count_mismatch: this meter has 8 whole + 0 decimal digits, but the photo was read as 9 whole + 0 decimal digits."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0274_farm_bulk_04.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "9483086",
+          "predicted": "094830868",
+          "confidence": 0.6,
+          "tags": [
+            "farm_bulk",
+            "sun_glare",
+            "sand",
+            "digits_8"
+          ],
+          "issues": [
+            "dirt",
+            "partial"
+          ],
+          "reason": "The unit label at the right edge of the counter is cut off, so it is unclear whether the counter has more wheels; retake straight on with the whole counter window and its unit label in view, and wipe the dirt off the glass.; Low confidence (0.60 < 0.80).; digit_count_mismatch: this meter has 8 whole + 0 decimal digits, but the photo was read as 9 whole + 0 decimal digits."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0071_glare_11.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "925037.8",
+          "predicted": "9250378.8",
+          "confidence": 0.6,
+          "tags": [
+            "glare",
+            "digits_7",
+            "red_decimals"
+          ],
+          "issues": [
+            "other"
+          ],
+          "reason": "Low confidence (0.60 < 0.80).; digit_count_mismatch: this meter has 6 whole + 1 decimal digits, but the photo was read as 7 whole + 1 decimal digits."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0006_clean_06.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "27767.4",
+          "predicted": "027767.74",
+          "confidence": 0.6,
+          "tags": [
+            "clean",
+            "digits_7",
+            "red_decimals"
+          ],
+          "issues": [
+            "other"
+          ],
+          "reason": "Low confidence (0.60 < 0.80).; digit_count_mismatch: this meter has 6 whole + 1 decimal digits, but the photo was read as 6 whole + 2 decimal digits."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0098_blur_08.png",
+          "kind": "misread, but flagged for retake",
+          "off_by_one": false,
+          "truth": "484788.64",
+          "predicted": "484788.6?",
+          "confidence": 0.4,
+          "tags": [
+            "blur",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "Motion blur makes several wheels uncertain (8 vs 3/6, last red wheel 4); hold the phone steady and retake.; Low confidence (0.40 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0032_rolling_02.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "185306.4",
+          "predicted": "0185306.4",
+          "confidence": 0.75,
+          "tags": [
+            "rolling",
+            "rolling_digit",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "rolling_digit"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0119_blur_29.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "6569",
+          "predicted": "06569",
+          "confidence": 0.75,
+          "tags": [
+            "blur",
+            "digits_5"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The photo has motion blur, so although the counter appears to read 06569, hold the phone steady and retake a sharp photo to confirm.; Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0096_blur_06.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "4111616",
+          "predicted": "04111616",
+          "confidence": 0.75,
+          "tags": [
+            "blur",
+            "digits_8"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0116_blur_26.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "885.61",
+          "predicted": "0885.61",
+          "confidence": 0.75,
+          "tags": [
+            "blur",
+            "digits_6",
+            "red_decimals"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "Low confidence (0.75 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0112_blur_22.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "8234866",
+          "predicted": "8234866",
+          "confidence": 0.72,
+          "tags": [
+            "blur",
+            "digits_7"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The photo has motion blur, so the 8, 6 and 3 wheels could be misread; hold the phone steady and retake.; Low confidence (0.72 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0094_blur_04.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "553230.25",
+          "predicted": "553230.25",
+          "confidence": 0.6,
+          "tags": [
+            "blur",
+            "digits_8",
+            "red_decimals"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The image has motion blur, so the counter digits cannot be confirmed reliably; hold the phone steady and retake the photo.; Low confidence (0.60 < 0.80)."
+        },
+        {
+          "dataset": "synthetic",
+          "item": "syn_0118_blur_28.png",
+          "kind": "correct read, but needlessly asked for retake",
+          "off_by_one": false,
+          "truth": "1596008",
+          "predicted": "01596008",
+          "confidence": 0.6,
+          "tags": [
+            "blur",
+            "digits_8"
+          ],
+          "issues": [
+            "blur"
+          ],
+          "reason": "The photo has motion blur, so the counter digits are not certain; hold the phone steady and retake the photo.; Low confidence (0.60 < 0.80)."
+        }
+      ]
+    }
+  },
+  "total_api_cost_usd": 5.966252000000001
+}

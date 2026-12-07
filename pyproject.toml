@@ -1,0 +1,50 @@
+[project]
+name = "saqi"
+version = "0.1.0"
+description = "Saqi: water-need engine and meter-photo reader for farms in Al Dhafra (Tatweer Hackathon, Track 1)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.17",
+    "httpx>=0.27",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pillow>=10.1",
+    "pydantic>=2.6",
+    "pyproj>=3.6",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+# six: kaggle 2.2.x imports it without declaring it as a dependency.
+kaggle = ["kaggle>=2.2", "six>=1.16"]
+# Only for eval/et_validation/wapor_gee.py (satellite ET check).
+gee = ["earthengine-api>=1.0"]
+# rasterio: windowed HTTP range reads of WaPOR v3 Cloud-Optimised GeoTIFFs (no full downloads).
+wapor = [
+    "rasterio>=1.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["saqi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
