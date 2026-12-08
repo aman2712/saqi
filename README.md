@@ -85,6 +85,7 @@ You need Python 3.11+ and [uv](https://docs.astral.sh/uv/) (pip works too).
 uv sync --extra kaggle          # or: pip install -e ".[kaggle]" pytest ruff
 cp .env.example .env            # add ANTHROPIC_API_KEY (only the meter reader needs it)
 uv run pytest                   # 94 tests, no network needed
+node site/tests/parity.test.mjs # JS engine matches the Python engine
 uv run ruff check .
 ```
 
@@ -147,6 +148,30 @@ uv run python eval/et_validation/wapor_cog.py --start-year 2023 --end-year 2025
 ```
 
 API responses are cached in `.cache/saqi/`, so running the same sample again costs nothing.
+
+## Demo website
+
+A static site in `site/` lets judges try Saqi in a browser, with nothing to install:
+
+- a water-need calculator that fetches today's ET0 from Open-Meteo and shows every step;
+- a replay of one farm's week on WhatsApp, built from the meter reader's real outputs on our
+  synthetic meter photos;
+- the results on this page, generated from `eval/results/*.json`.
+
+The calculator runs a JavaScript port of the engine (`site/js/engine.js`). A parity test
+(`node site/tests/parity.test.mjs`) checks it against 67 cases exported from the Python
+engine; they match exactly. To try it locally:
+
+```bash
+uv run python scripts/build_site.py      # regenerate the site's data from the repo
+cd site && python -m http.server 8000    # then open http://localhost:8000
+```
+
+`.github/workflows/pages.yml` builds and deploys the site on every push to `main`, at
+https://aman2712.github.io/saqi/ once Pages is switched on (Settings → Pages → Source:
+GitHub Actions). The demo images and recorded reader outputs come from
+`scripts/make_demo_assets.py`, which needs the API, so they're committed rather than rebuilt
+in CI.
 
 ## Meter reader results
 

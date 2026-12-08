@@ -1,0 +1,62 @@
+# Build the demo website from the repo and publish it on GitHub Pages.
+# One-time setup: repo Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: uv sync
+
+      - name: Python tests and lint
+        run: |
+          uv run pytest -q
+          uv run ruff check .
+
+      - name: Rebuild site data from the repo
+        run: uv run python scripts/build_site.py
+        # GITHUB_REPOSITORY and GITHUB_REF_NAME set the "source" links automatically.
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: JS engine parity test (must match the Python engine on every vector)
+        run: node site/tests/parity.test.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

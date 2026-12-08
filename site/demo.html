@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo chat · Saqi</title>
+  <meta name="description" content="Replay of one farm's week with Saqi on WhatsApp, built from the prototype's real outputs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <div class="inner">
+      <a class="brand" href="index.html"><strong>Saqi</strong> <span class="ar" lang="ar" dir="rtl">ساقي</span></a>
+      <nav class="main" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="demo.html" aria-current="page">Demo chat</a>
+        <a href="results.html">Results</a>
+        <a data-repo-root href="#">Code on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <p class="banner">Replay of the prototype's real outputs. Live WhatsApp pilot with Al Dhafra farms runs 13–19 Dec.</p>
+    <h1>One farm's week with Saqi</h1>
+    <p class="lead">A fictional 200-palm farm near Mezaira'a, from sign-up to the owner's weekly summary.
+      <span class="pill">Translations pending native-speaker review</span></p>
+
+    <div class="chat-wrap">
+      <section class="phone" aria-label="Chat replay">
+        <div class="top"><strong>Saqi</strong> <span class="ar" lang="ar" dir="rtl">ساقي</span>
+          <span class="small" style="margin-left:auto;opacity:.85">WhatsApp replay</span></div>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Messages" tabindex="0"></div>
+        <div class="controls" id="controls" aria-label="Replay controls">
+          <button type="button" id="play" aria-pressed="false">Play</button>
+          <button type="button" class="secondary" id="prev" aria-label="Previous message">◀ Back</button>
+          <button type="button" class="secondary" id="next" aria-label="Next message">Next ▶</button>
+          <button type="button" class="secondary" id="all">Show all</button>
+          <button type="button" class="secondary" id="restart">Restart</button>
+          <span class="pos" id="pos" aria-live="off"></span>
+        </div>
+      </section>
+
+      <aside>
+        <h2 style="margin-top:0">What's real in this replay</h2>
+        <ul>
+          <li>The meter photos are our own synthetic images of a farm bulk meter, one per morning,
+            plus one ruined by sun glare. No real farm or person is shown.</li>
+          <li>Every meter reading is the meter reader's actual output on that photo
+            (<span id="model"></span>), recorded by
+            <a data-repo-path="scripts/make_demo_assets.py" href="#">scripts/make_demo_assets.py</a>.
+            Accepting, confirming or rejecting a reading is decided by the real validation rules.</li>
+          <li>Every water figure (need, salt flushing, pump time, over-irrigation) is computed in your
+            browser by the engine from the stated farm inputs and ET0.</li>
+          <li>ET0 for 7–13 Dec 2026 is an Open-Meteo forecast for Mezaira'a saved on 7 Dec.</li>
+          <li>Not built yet, and shown here as text: the WhatsApp connection, voice notes, and the EC-photo
+            reader. The EC value is the one drawn on the synthetic pen photo.</li>
+          <li>The Hindi and Arabic messages are machine-assisted drafts. They will be checked by native
+            speakers before the final submission
+            (<a data-repo-path="site/i18n_review.md" href="#">list of strings</a>).</li>
+        </ul>
+        <p class="muted small">Keyboard: Tab to the controls; Space or Enter activates a button. Left and right
+          arrow keys step through messages while the chat or its controls have focus.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="inner">No cookies, no analytics. Scenario inputs: <a href="data/demo_readings.json">data/demo_readings.json</a>.</div>
+  </footer>
+
+  <script type="module" src="js/demo.js"></script>
+</body>
+</html>

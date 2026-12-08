@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saqi: a water assistant for Al Dhafra farms</title>
+  <meta name="description" content="Saqi reads a farm's well meter from a WhatsApp photo and tells the farm how much water its crop needs today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <div class="inner">
+      <a class="brand" href="index.html"><strong>Saqi</strong> <span class="ar" lang="ar" dir="rtl">ساقي</span></a>
+      <nav class="main" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="demo.html">Demo chat</a>
+        <a href="results.html">Results</a>
+        <a data-repo-root href="#">Code on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <h1>A farm worker sends a photo of the well meter. Saqi replies with how long to run the pump.</h1>
+    <p class="lead">
+      Saqi is a WhatsApp assistant for date-palm farms in Liwa and the rest of Al Dhafra, Abu Dhabi.
+      It compares the water a well actually pumped with what the crop needed that day, and flushes
+      salt when the well water is saline.
+    </p>
+
+    <h2>The problem</h2>
+    <ul class="problem">
+      <li>Groundwater under the Liwa Crescent fell by up to 14 m in 12 years
+        (<a href="https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi">EAD Groundwater Atlas, via Khaleej Times</a>).</li>
+      <li>Saline groundwater and flood irrigation are making Al Dhafra's soils saltier
+        (<a href="https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606">EAD, via Gulf News</a>).</li>
+      <li>Studies on UAE date palms found farmers using nearly three times the water the trees need
+        (<a href="https://www.thenationalnews.com/uae/environment/2022/02/25/software-could-help-to-save-up-to-80-per-cent-of-water-used-on-uae-farms/">The National, 2022</a>).</li>
+    </ul>
+    <p class="muted">Existing tools don't close the gap: AI smart meters cover about 80 farms in Al Wathba and need new hardware
+      (<a href="https://www.doe.gov.ae/en/Media-Centre/News/Abu-Dhabi-Department-of-Energy-and-Abu-Dhabi-Agriculture-and-Food-Safety-Authority-Launch">Abu Dhabi DoE</a>),
+      and ADAFSA's Ghars platform gives general calculators, not advice for one farm
+      (<a href="https://www.wam.ae/en/article/bmbeo36-adafsa-launches-ghars-educational-platform%E2%80%9D-global">WAM, 2025</a>).</p>
+
+    <div class="cards">
+      <a class="card" href="calculator.html">
+        <h2>Water-need calculator</h2>
+        <p>Enter a farm and see every step: today's weather, crop need, salt flushing and pump time.</p>
+      </a>
+      <a class="card" href="demo.html">
+        <h2>Demo chat</h2>
+        <p>Replay one farm's week on WhatsApp, using the meter reader's real outputs.</p>
+      </a>
+      <a class="card" href="results.html">
+        <h2>Results</h2>
+        <p>How well the meter reader, the salinity map and the engine hold up, failures included.</p>
+      </a>
+    </div>
+
+    <h2>How it works</h2>
+    <p>Green boxes are built and tested. Grey dashed boxes are planned for the pilot (13–19 Dec 2026).
+      The language model only reads digits and writes the replies; every number comes from the engine.</p>
+    <div class="diagram" id="diagram" role="img" aria-label="Flow: a WhatsApp message reaches a webhook. Meter photos go to the meter reader (built) and EC photos to an EC reader (planned). Both feed the water-need engine (built), which also uses Open-Meteo ET0 (built). The engine feeds an advisor agent with farm memory (planned), which sends a text and voice reply (planned). Anonymised EC readings feed a groundwater salinity map (method built, live data planned).">
+      <p class="muted">Loading diagram…</p>
+    </div>
+    <p class="muted small">Diagram copied from the README by <code>scripts/build_site.py</code>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      Saqi, Tatweer Hackathon Edition 2, Track 1: Environment. Md Aman Khan (solo project).
+      Code: MIT. No cookies, no analytics. External requests: Open-Meteo (calculator), jsDelivr (diagram), Google Fonts.
+    </div>
+  </footer>
+
+  <script type="module" src="js/common.js"></script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+    const box = document.getElementById("diagram");
+    try {
+      const src = await (await fetch("data/diagram.mmd")).text();
+      mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict" });
+      const { svg } = await mermaid.render("saqi-flow", src);
+      box.innerHTML = svg;
+    } catch (e) {
+      box.innerHTML = '<p class="notice">The diagram could not load (it needs jsDelivr). The text description is available to screen readers, and the diagram is also in the README.</p>';
+    }
+  </script>
+</body>
+</html>
