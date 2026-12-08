@@ -26,6 +26,8 @@ The same atlas counts 118,183 water wells in the emirate, 38,507 of them in Al D
 The Environment Agency – Abu Dhabi (EAD) says saline groundwater and flood irrigation in
 Al Dhafra are making the soil saltier
 ([Gulf News](https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606)).
+Its soil monitoring puts about 60 % of Al Dhafra's surface-soil samples in the "very high
+salinity" class, above 40 dS/m (same source).
 Sap-flow studies on UAE date palms found farmers using nearly three times the water the trees
 need
 ([The National, 25 Feb 2022](https://www.thenationalnews.com/uae/environment/2022/02/25/software-could-help-to-save-up-to-80-per-cent-of-water-used-on-uae-farms/)).

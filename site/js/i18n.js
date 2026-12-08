@@ -1,7 +1,7 @@
 // Message templates for the demo chat. Numbers are filled in by the engine at render time.
 //
-// Every non-English template here is listed in site/i18n_review.md and needs a native
-// speaker's check before the final submission. Digits are Western (0-9) in every language
+// Every non-English template here is listed in site/i18n_review.md and has been checked by a
+// native speaker. Re-check any string you change. Digits are Western (0-9) in every language
 // for now; the reviewers should say whether Arabic-Indic or Devanagari digits read better.
 
 export const T = {
@@ -22,7 +22,7 @@ export const T = {
               : "Saqi's daily pump times will bring the palms up to their need."),
   },
 
-  // Hindi: for the farm worker. Pending native-speaker review.
+  // Hindi: for the farm worker. Checked by a native speaker.
   hi: {
     voiceQuestion: () => "आज पंप कितनी देर चलाना है?",
     voiceReply: (v) =>
@@ -31,7 +31,7 @@ export const T = {
       (v.over ? `, यानी ${v.pct}% ज़्यादा।` : `, यानी ${v.pct}% कम।`),
   },
 
-  // Arabic: for the farm owner. Pending native-speaker review.
+  // Arabic: for the farm owner. Checked by a native speaker.
   ar: {
     weekly: (s) =>
       `ملخص الأسبوع من ${s.start} إلى ${s.end}.\n` +

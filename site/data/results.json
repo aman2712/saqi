@@ -389,9 +389,7 @@
      0.6528
     ]
    }
-  },
-  "active_learning_plot": "assets/results/salinity_active_learning_ead_al_dhafra.png",
-  "wells_plot": "assets/results/liwa_wells_barbulescu2020.png"
+  }
  },
  "et_validation": {
   "source": "eval/results/et_validation.json",
@@ -513,11 +511,7 @@
    "11": 0.6039096856170026,
    "12": 0.6819084573962622
   },
-  "kc_mid_fao56": 0.95,
-  "plots": [
-   "assets/results/et_validation_kc.png",
-   "assets/results/et_validation_ret.png"
-  ]
+  "kc_mid_fao56": 0.95
  },
  "limitations": [
   "The meter reader has been tested on household meters from Russia (Toloka) and on synthetic images, including synthetic farm bulk meters, but not on photos of real bulk meters on UAE farm wells. I haven't run the Hangzhou set yet.",

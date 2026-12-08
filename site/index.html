@@ -1,95 +1,195 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saqi: a water assistant for Al Dhafra farms</title>
-  <meta name="description" content="Saqi reads a farm's well meter from a WhatsApp photo and tells the farm how much water its crop needs today.">
+  <title>Saqi: a water meter on every farm worker's phone</title>
+  <meta name="description" content="Saqi reads a farm's well meter from a WhatsApp photo, compares the water pumped with what the palms needed, and tells the worker how long to run the pump.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site">
-    <div class="inner">
-      <a class="brand" href="index.html"><strong>Saqi</strong> <span class="ar" lang="ar" dir="rtl">ساقي</span></a>
-      <nav class="main" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="calculator.html">Calculator</a>
-        <a href="demo.html">Demo chat</a>
-        <a href="results.html">Results</a>
-        <a data-repo-root href="#">Code on GitHub</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="mark" href="index.html"><img src="assets/saqi-mark.svg" alt="" width="28" height="35"><span class="word">Saqi</span><span class="word-ar" lang="ar" dir="rtl">ساقي</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="calculator.html">Calculator</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a data-repo-root href="https://github.com/aman2712/saqi">Code</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main id="content">
-    <h1>A farm worker sends a photo of the well meter. Saqi replies with how long to run the pump.</h1>
-    <p class="lead">
-      Saqi is a WhatsApp assistant for date-palm farms in Liwa and the rest of Al Dhafra, Abu Dhabi.
-      It compares the water a well actually pumped with what the crop needed that day, and flushes
-      salt when the well water is saline.
-    </p>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>A water meter on every farm worker's phone.</h1>
+          <div>
+            <p class="lede">The worker sends a photo of the well meter on WhatsApp. Saqi reads it, compares the water pumped with what the palms needed, and replies with how long to run the pump.</p>
+            <div class="btn-row">
+              <a class="btn" href="demo.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>See it work</a>
+              <a class="btn quiet" href="calculator.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calculator"/></svg>Try the calculator</a>
+            </div>
+          </div>
+        </div>
 
-    <h2>The problem</h2>
-    <ul class="problem">
-      <li>Groundwater under the Liwa Crescent fell by up to 14 m in 12 years
-        (<a href="https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi">EAD Groundwater Atlas, via Khaleej Times</a>).</li>
-      <li>Saline groundwater and flood irrigation are making Al Dhafra's soils saltier
-        (<a href="https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606">EAD, via Gulf News</a>).</li>
-      <li>Studies on UAE date palms found farmers using nearly three times the water the trees need
-        (<a href="https://www.thenationalnews.com/uae/environment/2022/02/25/software-could-help-to-save-up-to-80-per-cent-of-water-used-on-uae-farms/">The National, 2022</a>).</li>
-    </ul>
-    <p class="muted">Existing tools don't close the gap: AI smart meters cover about 80 farms in Al Wathba and need new hardware
-      (<a href="https://www.doe.gov.ae/en/Media-Centre/News/Abu-Dhabi-Department-of-Energy-and-Abu-Dhabi-Agriculture-and-Food-Safety-Authority-Launch">Abu Dhabi DoE</a>),
-      and ADAFSA's Ghars platform gives general calculators, not advice for one farm
-      (<a href="https://www.wam.ae/en/article/bmbeo36-adafsa-launches-ghars-educational-platform%E2%80%9D-global">WAM, 2025</a>).</p>
+        <figure class="aquifer" id="aquifer">
+          <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="aq-title aq-desc">
+            <title id="aq-title">Cross-section of a Liwa farm well and the aquifer below it</title>
+            <desc id="aq-desc">Sand layers under date palms and a well. The water table has dropped from its earlier level, shown as a dashed line, to a level 14 metres lower. Under the Liwa Crescent, the water table fell by up to 14 metres in 12 years.</desc>
+            <defs>
+              <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="3" r="0.9" fill="#b8a679" opacity="0.5"/>
+                <circle cx="7" cy="7" r="0.7" fill="#b8a679" opacity="0.4"/>
+              </pattern>
+              <clipPath id="ground"><rect x="0" y="118" width="1200" height="342"/></clipPath>
+            </defs>
 
-    <div class="cards">
-      <a class="card" href="calculator.html">
-        <h2>Water-need calculator</h2>
-        <p>Enter a farm and see every step: today's weather, crop need, salt flushing and pump time.</p>
-      </a>
-      <a class="card" href="demo.html">
-        <h2>Demo chat</h2>
-        <p>Replay one farm's week on WhatsApp, using the meter reader's real outputs.</p>
-      </a>
-      <a class="card" href="results.html">
-        <h2>Results</h2>
-        <p>How well the meter reader, the salinity map and the engine hold up, failures included.</p>
-      </a>
-    </div>
+            <!-- sky is the page; ground and strata -->
+            <g clip-path="url(#ground)">
+              <rect x="0" y="118" width="1200" height="342" fill="#ECE3CF"/>
+              <path d="M0 175 C 200 165, 380 188, 600 178 S 1000 166, 1200 180 V 460 H 0 Z" fill="#E4D8BD"/>
+              <path d="M0 250 C 220 240, 420 262, 640 252 S 1020 240, 1200 256 V 460 H 0 Z" fill="#DCCDAE"/>
+              <path d="M0 345 C 240 335, 460 356, 660 348 S 1010 336, 1200 350 V 460 H 0 Z" fill="#D3C29F"/>
+              <rect x="0" y="118" width="1200" height="342" fill="url(#grain)"/>
+            </g>
+            <line x1="0" y1="118" x2="1200" y2="118" stroke="#8C7F62" stroke-width="2"/>
 
-    <h2>How it works</h2>
-    <p>Green boxes are built and tested. Grey dashed boxes are planned for the pilot (13–19 Dec 2026).
-      The language model only reads digits and writes the replies; every number comes from the engine.</p>
-    <div class="diagram" id="diagram" role="img" aria-label="Flow: a WhatsApp message reaches a webhook. Meter photos go to the meter reader (built) and EC photos to an EC reader (planned). Both feed the water-need engine (built), which also uses Open-Meteo ET0 (built). The engine feeds an advisor agent with farm memory (planned), which sends a text and voice reply (planned). Anonymised EC readings feed a groundwater salinity map (method built, live data planned).">
-      <p class="muted">Loading diagram…</p>
-    </div>
-    <p class="muted small">Diagram copied from the README by <code>scripts/build_site.py</code>.</p>
+            <!-- water table, then (dashed, stays) -->
+            <line x1="0" y1="226" x2="1200" y2="226" stroke="#17659F" stroke-width="2.5" stroke-dasharray="10 8"/>
+            <text class="t-water" x="640" y="214">Water table, then</text>
+
+            <!-- water table, now (sinks on load) -->
+            <g class="wt-now" style="--rise:-90px">
+              <rect x="0" y="316" width="1200" height="150" fill="#C7DBEC"/>
+              <rect x="0" y="316" width="1200" height="150" fill="url(#grain)" opacity="0.6"/>
+              <line x1="0" y1="316" x2="1200" y2="316" stroke="#17659F" stroke-width="3.5"/>
+              <text class="t-water" x="640" y="344">Water table, now</text>
+            </g>
+
+            <!-- the well -->
+            <rect x="586" y="80" width="28" height="38" rx="3" fill="#1C2620"/>
+            <rect x="577" y="74" width="46" height="10" rx="2" fill="#1E5B3A"/>
+            <line x1="593" y1="118" x2="593" y2="432" stroke="#1C2620" stroke-width="3"/>
+            <line x1="607" y1="118" x2="607" y2="432" stroke="#1C2620" stroke-width="3"/>
+            <line x1="593" y1="392" x2="607" y2="392" stroke="#1C2620" stroke-width="2"/>
+            <line x1="593" y1="404" x2="607" y2="404" stroke="#1C2620" stroke-width="2"/>
+            <line x1="593" y1="416" x2="607" y2="416" stroke="#1C2620" stroke-width="2"/>
+            <!-- irrigation line to the palms -->
+            <path d="M614 104 H 1100" fill="none" stroke="#17659F" stroke-width="2.5"/>
+            <path d="M586 104 H 100" fill="none" stroke="#17659F" stroke-width="2.5"/>
+
+            <!-- date palms -->
+            <g stroke="#1E5B3A" stroke-width="3.5" stroke-linecap="round" fill="none">
+              <g transform="translate(180 118)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
+              <g transform="translate(330 118) scale(0.86)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
+              <g transform="translate(450 118) scale(0.72)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
+              <g transform="translate(760 118) scale(0.8)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
+              <g transform="translate(900 118)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
+              <g transform="translate(1040 118) scale(0.9)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
+            </g>
+
+            <!-- the measurement: a dimension bracket -->
+            <g class="dim">
+              <line x1="545" y1="226" x2="545" y2="316" stroke="#1C2620" stroke-width="2"/>
+              <line x1="535" y1="226" x2="555" y2="226" stroke="#1C2620" stroke-width="2"/>
+              <line x1="535" y1="316" x2="555" y2="316" stroke="#1C2620" stroke-width="2"/>
+              <text class="t-big" x="526" y="268" text-anchor="end" id="aq-drop">−14 m</text>
+              <text class="t-label" x="526" y="294" text-anchor="end" id="aq-years">in 12 years</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span id="aq-caption">Liwa Crescent: the water table fell by up to 14 m in 12 years. Only the drop is a measured value; the other depths in the drawing are illustrative.</span>
+            <a id="aq-source" href="https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi">Source: EAD Groundwater Atlas, via Khaleej Times</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">The problem</h2>
+        <p class="section-intro">Farms in Al Dhafra pump from a shrinking, increasingly salty aquifer, and most have no way to check how much they pump against what the palms need.</p>
+        <ul class="facts" id="facts"></ul>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How Saqi works</h2>
+        <p class="section-intro">One photo a day. The language model only reads the digits and writes the reply; every number in the reply comes from a tested calculation.</p>
+        <ol class="flow">
+          <li class="planned">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-camera"/></svg>
+            <h3>Photo</h3>
+            <p>The worker photographs the well meter and sends it on WhatsApp.</p>
+            <span class="status planned"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-circle-dashed"/></svg>Planned for the pilot</span>
+            <span class="who">WhatsApp connection</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-scan-text"/></svg>
+            <h3>Reading</h3>
+            <p>A vision model reads the counter. Rules check it against yesterday, the pump and the meter's digit count.</p>
+            <span class="status built"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Built and tested</span>
+            <span class="who">Meter reader and validation</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-droplets"/></svg>
+            <h3>Water need</h3>
+            <p>Today's crop need from FAO-56 and live weather, plus the extra water that flushes salt.</p>
+            <span class="status built"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Built and tested</span>
+            <span class="who">Water-need engine</span>
+          </li>
+          <li class="planned">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-message-square-text"/></svg>
+            <h3>Advice</h3>
+            <p>A reply in the worker's language with today's pump time, and a weekly summary for the owner.</p>
+            <span class="status planned"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-circle-dashed"/></svg>Planned for the pilot</span>
+            <span class="who">Advisor agent</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="proof-title">
+      <div class="wrap">
+        <h2 id="proof-title">Proof so far</h2>
+        <p class="section-intro">Measured, not promised. Each number below is read from the project's results files when this page loads, and links to its evidence.</p>
+        <ul class="readouts" id="readouts" aria-live="polite"></ul>
+      </div>
+    </section>
   </main>
 
-  <footer class="site">
-    <div class="inner">
-      Saqi, Tatweer Hackathon Edition 2, Track 1: Environment. Md Aman Khan (solo project).
-      Code: MIT. No cookies, no analytics. External requests: Open-Meteo (calculator), jsDelivr (diagram), Google Fonts.
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>
+        <h2>About</h2>
+        <p>By Md Aman Khan, a solo entry in Tatweer Hackathon Edition 2, Track 1: Environment (Al Dhafra).</p>
+        <p><a data-repo-root href="https://github.com/aman2712/saqi">Source code on GitHub</a>, MIT licence.</p>
+      </div>
+      <div>
+        <h2>Data and licences</h2>
+        <p>Weather: Open-Meteo (CC BY 4.0). Satellite ET: FAO WaPOR v3 (CC BY-NC-SA 3.0 IGO). Liwa well locations: Bărbulescu et al. 2020 (CC BY 3.0). Well-survey results: aggregate metrics only, from EAD's 2017–18 baseline (CC BY-NC-ND 4.0). Meter photos: our own synthetic images. Icons: Lucide (ISC).</p>
+      </div>
+      <div>
+        <h2>AI tools</h2>
+        <p>Built with Claude Code. The meter reader uses the Claude API to read digits; every number comes from code, not the model. Details in <a data-repo-path="AI_TOOLS.md" href="https://github.com/aman2712/saqi/blob/main/AI_TOOLS.md">AI_TOOLS.md</a>.</p>
+        <p>No cookies, no analytics.</p>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="js/common.js"></script>
-  <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
-    const box = document.getElementById("diagram");
-    try {
-      const src = await (await fetch("data/diagram.mmd")).text();
-      mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict" });
-      const { svg } = await mermaid.render("saqi-flow", src);
-      box.innerHTML = svg;
-    } catch (e) {
-      box.innerHTML = '<p class="notice">The diagram could not load (it needs jsDelivr). The text description is available to screen readers, and the diagram is also in the README.</p>';
-    }
-  </script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 - site/data/results.json      from eval/results/*.json and the README's Limitations section
 - site/data/diagram.mmd       the Mermaid diagram, copied from README.md
 - site/data/site_config.json  repo URL for "source" links (GITHUB_REPOSITORY in Actions)
-- site/assets/results/*.png   result plots copied from eval/results/
+- site/assets/demo/web/*.webp  light display copies of the demo photos
 It also checks that site/data/demo_readings.json exists. That file needs the meter reader's
 cache or the API, so it is made locally by scripts/make_demo_assets.py and committed.
 """
@@ -23,15 +23,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 RESULTS = ROOT / "eval" / "results"
-PLOTS = [
-    "salinity_active_learning_ead_al_dhafra.png",
-    "liwa_wells_barbulescu2020.png",
-    "et_validation_kc.png",
-    "et_validation_ret.png",
-]
 
 
 def _load(name: str) -> dict | None:
@@ -110,8 +106,6 @@ def salinity_results() -> dict:
             }
             for k, v in d.get("active_learning", {}).items()
         },
-        "active_learning_plot": "assets/results/salinity_active_learning_ead_al_dhafra.png",
-        "wells_plot": "assets/results/liwa_wells_barbulescu2020.png",
     }
 
 
@@ -128,7 +122,6 @@ def et_results() -> dict | None:
         "effective_kc_by_month_pooled_openmeteo": d["effective_kc_by_month_pooled_openmeteo"],
         "effective_kc_by_month_control": d["effective_kc_by_month_control"],
         "kc_mid_fao56": d["kc_mid_fao56"],
-        "plots": ["assets/results/et_validation_kc.png", "assets/results/et_validation_ret.png"],
     }
 
 
@@ -200,11 +193,18 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
 
-    out = SITE / "assets" / "results"
-    out.mkdir(parents=True, exist_ok=True)
-    for name in PLOTS:
-        if (RESULTS / name).exists():
-            shutil.copy2(RESULTS / name, out / name)
+    # Light display copies of the demo photos (the PNGs are what the reader actually read).
+    demo_dir = SITE / "assets" / "demo"
+    web_dir = demo_dir / "web"
+    web_dir.mkdir(parents=True, exist_ok=True)
+    for png in sorted(demo_dir.glob("*.png")):
+        with Image.open(png) as im:
+            im.convert("RGB").resize((480, 360), Image.LANCZOS).save(
+                web_dir / f"{png.stem}.webp", "WEBP", quality=80, method=6
+            )
+    old_plots = SITE / "assets" / "results"
+    if old_plots.exists():
+        shutil.rmtree(old_plots)  # charts are now drawn as SVG from results.json
 
     if not (data / "demo_readings.json").exists():
         raise SystemExit("site/data/demo_readings.json missing: run scripts/make_demo_assets.py")

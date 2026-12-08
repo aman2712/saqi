@@ -1,67 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results · Saqi</title>
-  <meta name="description" content="Saqi's measured results: meter reader accuracy, salinity map test and satellite check, failures included.">
+  <meta name="description" content="What Saqi's prototype has measured so far: meter-reading accuracy, the salinity-map test, the satellite check and the engine's parity test, failures included.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site">
-    <div class="inner">
-      <a class="brand" href="index.html"><strong>Saqi</strong> <span class="ar" lang="ar" dir="rtl">ساقي</span></a>
-      <nav class="main" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="calculator.html">Calculator</a>
-        <a href="demo.html">Demo chat</a>
-        <a href="results.html" aria-current="page">Results</a>
-        <a data-repo-root href="#">Code on GitHub</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="mark" href="index.html"><img src="assets/saqi-mark.svg" alt="" width="28" height="35"><span class="word">Saqi</span><span class="word-ar" lang="ar" dir="rtl">ساقي</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="calculator.html">Calculator</a></li>
+          <li><a href="results.html" aria-current="page">Results</a></li>
+          <li><a data-repo-root href="https://github.com/aman2712/saqi">Code</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main id="content">
-    <h1>Results</h1>
-    <p class="lead">Everything on this page is generated from the repo's results files by
-      <a data-repo-path="scripts/build_site.py" href="#">scripts/build_site.py</a>. Each number links to the file it came from.</p>
+  <main id="content" class="wrap">
+    <div class="page-head">
+      <h1>What the prototype has measured</h1>
+      <p>The results so far, failures included. Every number here is read from the repo's results files when the page loads, and each result links to its source.</p>
+    </div>
 
-    <h2 id="meter">Meter reader</h2>
-    <p>The reader is Claude reading the digits off a meter photo, followed by Saqi's validation rules.
-      "Confidently wrong" means Saqi accepted a wrong number, or accepted a number from a photo it should have
-      rejected. It is the failure that matters most.</p>
-    <div class="table-wrap"><table id="meter-table"><caption class="muted small" style="caption-side:bottom;text-align:left;padding:8px 10px">
-      "Digit-count rule": the same model replies, re-scored as if each farm had already confirmed its first reading, so readings with the wrong number of digits are sent back.</caption></table></div>
-    <p class="muted small" id="meter-notes"></p>
+    <div class="note-layout" id="findings"></div>
 
-    <h2 id="salinity">Salinity map</h2>
-    <p id="motivation"></p>
-    <div class="table-wrap"><table id="salinity-table"></table></div>
-    <figure>
-      <img id="al-plot" alt="" width="910" height="546">
-      <figcaption>Adding wells where the map is least certain gives the same error as adding them at random, within
-        the noise. Either way the error falls as wells are added. Aggregate curves from the EAD 2017–18 wells (CC BY-NC-ND; no per-well data shown).</figcaption>
-    </figure>
-    <figure>
-      <img id="wells-plot" alt="Map of 40 well sampling locations along the northern Liwa Crescent, clustered east and west of Mezaira'a." width="1200" height="552">
-      <figcaption id="wells-caption">Sampling locations of 40 Liwa wells from Bărbulescu, Nazzal &amp; Howari (2020), Water 12(10):2816, Table 1 (CC BY 3.0).
-        Well B13 is left out: its published longitude is about 100 km from its neighbours and is probably a typo.</figcaption>
-    </figure>
-
-    <h2 id="satellite">Satellite check of the water-need engine</h2>
-    <div id="et-block"><p class="muted">Loading…</p></div>
-
-    <h2 id="limitations">Limitations</h2>
-    <ul class="limits" id="limits"></ul>
-    <p class="muted small">Copied from the README by the build script.</p>
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limitations</h2>
+      <ul id="limits"></ul>
+    </section>
   </main>
 
-  <footer class="site">
-    <div class="inner">Results data: <a href="data/results.json">data/results.json</a>. No cookies, no analytics.</div>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>
+        <h2>About</h2>
+        <p>By Md Aman Khan, a solo entry in Tatweer Hackathon Edition 2, Track 1: Environment (Al Dhafra).</p>
+        <p><a data-repo-root href="https://github.com/aman2712/saqi">Source code on GitHub</a>, MIT licence.</p>
+      </div>
+      <div>
+        <h2>Data and licences</h2>
+        <p>Household-meter test: Toloka photos (CC BY-NC-ND 4.0), not shown or redistributed; only scores appear here. Well-survey results: aggregate metrics from EAD's 2017–18 baseline (CC BY-NC-ND 4.0). Satellite ET: contains FAO WaPOR v3 data (CC BY-NC-SA 3.0 IGO).</p>
+      </div>
+      <div>
+        <h2>AI tools</h2>
+        <p>The meter reader uses the Claude API. Built with Claude Code. Details in <a data-repo-path="AI_TOOLS.md" href="https://github.com/aman2712/saqi/blob/main/AI_TOOLS.md">AI_TOOLS.md</a>.</p>
+        <p>No cookies, no analytics.</p>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="js/results.js"></script>

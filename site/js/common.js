@@ -1,15 +1,12 @@
-// Shared helpers: site config (repo links) and JSON loading.
+// Shared helpers: site config (repo links), JSON loading, small DOM builders, count-up.
 
 let configPromise = null;
 
 export function siteConfig() {
-  if (!configPromise) {
-    configPromise = fetch("data/site_config.json").then((r) => r.json());
-  }
+  if (!configPromise) configPromise = fetch("data/site_config.json").then((r) => r.json());
   return configPromise;
 }
 
-/** GitHub URL of a file in the repo, e.g. repoLink("docs/assumptions.md", "#formulas"). */
 export async function repoLink(path, anchor = "") {
   const cfg = await siteConfig();
   return `${cfg.blob_base}${path}${anchor}`;
@@ -21,30 +18,86 @@ export async function loadJson(path) {
   return r.json();
 }
 
-/** Fill every <a data-repo-path="..."> with its GitHub URL. */
+/** Point every <a data-repo-path> / <a data-repo-root> at the configured GitHub repo. */
 export async function wireRepoLinks(root = document) {
   const cfg = await siteConfig();
   root.querySelectorAll("a[data-repo-path]").forEach((a) => {
     a.href = `${cfg.blob_base}${a.dataset.repoPath}${a.dataset.anchor || ""}`;
   });
-  root.querySelectorAll("a[data-repo-root]").forEach((a) => {
-    a.href = cfg.repo_url;
-  });
+  root.querySelectorAll("a[data-repo-root]").forEach((a) => { a.href = cfg.repo_url; });
 }
+
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
+  setAttrs(node, attrs);
+  append(node, children);
+  return node;
+}
+
+export function svg(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG_NS, tag);
+  setAttrs(node, attrs);
+  append(node, children);
+  return node;
+}
+
+function setAttrs(node, attrs) {
   for (const [k, v] of Object.entries(attrs)) {
     if (v === null || v === undefined || v === false) continue;
-    if (k === "class") node.className = v;
+    if (k === "class") node.setAttribute("class", v);
     else if (k === "text") node.textContent = v;
     else node.setAttribute(k, v === true ? "" : v);
   }
+}
+
+function append(node, children) {
   for (const c of children.flat()) {
-    if (c === null || c === undefined) continue;
+    if (c === null || c === undefined || c === false) continue;
     node.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
-  return node;
+}
+
+/** A Lucide icon from the sprite. */
+export function icon(name) {
+  const s = svg("svg", { class: "icon", "aria-hidden": "true" });
+  s.append(svg("use", { href: `assets/icons.svg#i-${name}` }));
+  return s;
+}
+
+export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Animate a number into `node` once (ease-out, 700 ms). `format` turns a number into text.
+ * Screen readers and reduced-motion users get the final value straight away.
+ */
+export function countUp(node, to, format, from = 0) {
+  if (reducedMotion() || !Number.isFinite(to)) { node.textContent = format(to); return; }
+  const start = performance.now();
+  const dur = 700;
+  const step = (t) => {
+    const k = Math.min(1, (t - start) / dur);
+    const e = 1 - (1 - k) ** 3;
+    node.textContent = format(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+    else node.textContent = format(to);
+  };
+  requestAnimationFrame(step);
+}
+
+/**
+ * Glue numbers to their units with non-breaking spaces ("73.1 m³", "4 h 52 min"), so a line
+ * never ends between them. Walks the text nodes under `root`.
+ */
+export function keepUnits(root) {
+  const re = /(\d) (?=(m³|m²|mm\/day|mm|dS\/m|%|L|h|min|wells)(?![\w]))/g;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (re.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(re, "$1\u00a0");
+    re.lastIndex = 0;
+    if (/FAO-\d/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/FAO-(\d)/g, "FAO\u2011$1");
+  }
 }
 
 export const fmt = {

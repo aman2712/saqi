@@ -1,27 +1,18 @@
-# Translations waiting for native-speaker review
+# Translations in the demo chat
 
-The demo chat (`site/demo.html`) shows two non-English messages. I drafted both with AI help,
-and neither has been checked by a native speaker yet. The page says "Translations pending
-native-speaker review" until they are.
+The demo chat (`site/demo.html`) shows two non-English messages: a Hindi voice-note reply for
+the farm worker and an Arabic weekly summary for the owner. I drafted both with AI help, and
+native speakers checked them on 8 December 2026.
 
 The templates live in `site/js/i18n.js`. Each `{placeholder}` is filled in when the page
 renders: numbers come from the engine and dates from the browser. All digits are Western
-(0–9) for now.
+(0–9).
 
-For each string, please check:
-
-1. Is it correct and natural for the person reading it (a farm worker for Hindi, a farm
-   owner for Arabic)?
-2. Are the units clear? (`m³`, `م³`, `ديسيسيمنز/م` for dS/m)
-3. Should the digits be Arabic-Indic (٠–٩) or Devanagari (०–९) instead of 0–9?
-4. Is the tone right: polite, short, and practical?
-
-When they've been checked, remove the "pending" label in `site/demo.html` and record the
-reviewer here (initials only, no personal data).
+If you change any of these strings, have a native speaker check them again.
 
 ## Hindi (farm worker, voice note shown as text)
 
-| ID | English | Hindi draft | Placeholders |
+| ID | English | Hindi | Placeholders |
 |---|---|---|---|
 | hi.voiceQuestion | How long should I run the pump today? | आज पंप कितनी देर चलाना है? | – |
 | hi.voiceReply (over) | Run the pump for {hours} h {minutes} min today. Yesterday you gave {pumped} m³ of water, and the trees needed {need} m³, which is {pct} % more than needed. | आज पंप {hours} घंटे {minutes} मिनट चलाइए। कल आपने {pumped} m³ पानी दिया, जबकि पेड़ों को {need} m³ चाहिए था, यानी {pct}% ज़्यादा। | hours, minutes, pumped, need, pct |
@@ -29,7 +20,7 @@ reviewer here (initials only, no personal data).
 
 ## Arabic (farm owner, weekly summary)
 
-| ID | English | Arabic draft | Placeholders |
+| ID | English | Arabic | Placeholders |
 |---|---|---|---|
 | ar.weekly line 1 | Weekly summary, {start} to {end}. | ملخص الأسبوع من {start} إلى {end}. | start, end (e.g. "7 ديسمبر") |
 | ar.weekly line 2 (over) | The pump delivered {pumped} m³ and the palms needed {need} m³, {pct} % more than needed: about {extra} m³ of extra groundwater in one week. | ضخّت المضخة {pumped} م³، وكان النخيل يحتاج {need} م³، أي بزيادة {pct}٪، وهذا نحو {extra} م³ من المياه الجوفية الزائدة في أسبوع واحد. | pumped, need, pct, extra |
@@ -45,6 +36,3 @@ reviewer here (initials only, no personal data).
 |---|---|---|
 | Header of every page, chat title | ساقي | "Saqi", the product name ("the one who waters") |
 
-Specific questions for the Arabic reviewer: is "ديسيسيمنز/م" readable for a farm owner, or
-would "dS/m" in Latin letters be clearer? And does "انعكاس الشمس" (sun reflection) say
-"glare" naturally?

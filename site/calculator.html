@@ -1,101 +1,125 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Water-need calculator · Saqi</title>
-  <meta name="description" content="Saqi's water-need engine in the browser: FAO-56 crop need, FAO-29 salt flushing, pump time.">
+  <meta name="description" content="Saqi's water-need engine in your browser: today's weather, FAO-56 crop need, salt flushing and pump time, step by step.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site">
-    <div class="inner">
-      <a class="brand" href="index.html"><strong>Saqi</strong> <span class="ar" lang="ar" dir="rtl">ساقي</span></a>
-      <nav class="main" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="calculator.html" aria-current="page">Calculator</a>
-        <a href="demo.html">Demo chat</a>
-        <a href="results.html">Results</a>
-        <a data-repo-root href="#">Code on GitHub</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="mark" href="index.html"><img src="assets/saqi-mark.svg" alt="" width="28" height="35"><span class="word">Saqi</span><span class="word-ar" lang="ar" dir="rtl">ساقي</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="calculator.html" aria-current="page">Calculator</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a data-repo-root href="https://github.com/aman2712/saqi">Code</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main id="content">
-    <h1>Water-need calculator</h1>
-    <p class="lead">Enter a farm. The calculator fetches today's reference evapotranspiration (ET0) and works
-      through the same steps Saqi uses for its daily reply.</p>
-    <p class="banner">This calculator runs the same formulas as Saqi's tested Python engine. A parity test
-      (<a data-repo-path="site/tests/parity.test.mjs" href="#">site/tests/parity.test.mjs</a>) checks it against
-      <span id="n-vectors">the</span> cases exported from Python, to within 1e-9.</p>
+  <main id="content" class="wrap">
+    <div class="page-head">
+      <h1>Water-need calculator</h1>
+      <p>Describe a farm. The calculator fetches today's weather and works through the same steps Saqi uses for its daily reply.</p>
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-flask-conical"/></svg>
+        <p>This runs the same formulas as Saqi's tested Python engine. A parity test checks it against
+          <span id="n-vectors">every case</span> exported from Python, to within 1e-9
+          (<a data-repo-path="site/tests/parity.test.mjs" href="https://github.com/aman2712/saqi/blob/main/site/tests/parity.test.mjs">the test</a>).</p>
+      </div>
+    </div>
 
-    <div class="calc">
-      <form class="panel" id="form" novalidate>
+    <div class="instrument">
+      <form class="inputs" id="form" novalidate aria-label="Farm inputs">
         <fieldset>
           <legend>Farm</legend>
-          <label for="crop">Crop</label>
-          <select id="crop" name="crop"></select>
-          <label for="stage">Growth stage</label>
-          <select id="stage" name="stage">
-            <option value="mid" selected>Mid season (mature palms)</option>
-            <option value="ini">Initial</option>
-            <option value="end">Late season</option>
-          </select>
-          <div class="radio" role="radiogroup" aria-label="How to give the area">
-            <label><input type="radio" name="area_mode" value="palms" checked> Number of palms</label>
-            <label><input type="radio" name="area_mode" value="area"> Area in m²</label>
+          <div class="field"><label for="crop">Crop</label><select id="crop"></select></div>
+          <div class="field"><label for="stage">Growth stage</label>
+            <select id="stage">
+              <option value="mid" selected>Mid season (mature palms)</option>
+              <option value="ini">Initial</option>
+              <option value="end">Late season</option>
+            </select></div>
+          <div class="field">
+            <span class="label" id="area-mode-label">Planted area given as</span>
+            <div class="seg" role="radiogroup" aria-labelledby="area-mode-label">
+              <label><input type="radio" name="area_mode" value="palms" checked><span>Number of palms</span></label>
+              <label><input type="radio" name="area_mode" value="area"><span>Area in m²</span></label>
+            </div>
           </div>
-          <div class="row2" id="palm-inputs">
-            <div><label for="palms">Palms</label><input id="palms" type="number" min="1" step="1" value="200" inputmode="numeric"></div>
-            <div><label for="spacing">Spacing (m)</label><input id="spacing" type="number" min="0.5" step="0.5" value="8" inputmode="decimal"></div>
+          <div class="pair" id="palm-inputs">
+            <div class="field"><label for="palms">Palms</label><input id="palms" type="number" min="1" step="1" value="200" inputmode="numeric"></div>
+            <div class="field"><label for="spacing">Spacing (m)</label><input id="spacing" type="number" min="0.5" step="0.5" value="8" inputmode="decimal"></div>
           </div>
-          <div id="area-input" hidden>
-            <label for="area">Planted area (m²)</label><input id="area" type="number" min="1" step="1" value="12800" inputmode="numeric">
-          </div>
-          <label for="irrigation">Irrigation</label>
-          <select id="irrigation" name="irrigation"></select>
+          <div class="field" id="area-input" hidden><label for="area">Planted area (m²)</label><input id="area" type="number" min="1" step="1" value="12800" inputmode="numeric"></div>
+          <div class="field"><label for="irrigation">Irrigation</label><select id="irrigation"></select></div>
         </fieldset>
         <fieldset>
           <legend>Well and pump</legend>
-          <label for="ecw">Well water salinity ECw (dS/m)</label>
-          <input id="ecw" type="number" min="0" step="0.1" value="6" inputmode="decimal" aria-describedby="ecw-help">
-          <p class="muted small" id="ecw-help">Leave empty if unknown. 1 mS/cm = 1 dS/m.</p>
-          <div class="row2">
-            <div><label for="pumped">Pumped yesterday (m³)</label><input id="pumped" type="number" min="0" step="0.1" value="41" inputmode="decimal"></div>
-            <div><label for="flow">Pump flow (m³/h)</label><input id="flow" type="number" min="0.1" step="0.1" value="15" inputmode="decimal"></div>
+          <div class="field"><label for="ecw">Well water salinity, ECw (dS/m)</label>
+            <input id="ecw" type="number" min="0" step="0.1" value="6" inputmode="decimal" aria-describedby="ecw-hint">
+            <span class="hint" id="ecw-hint">Leave empty if unknown. 1 mS/cm is 1 dS/m.</span></div>
+          <div class="pair">
+            <div class="field"><label for="pumped">Pumped yesterday (m³)</label><input id="pumped" type="number" min="0" step="0.1" value="41" inputmode="decimal"></div>
+            <div class="field"><label for="flow">Pump flow (m³/h)</label><input id="flow" type="number" min="0.1" step="0.1" value="15" inputmode="decimal"></div>
           </div>
         </fieldset>
         <fieldset>
           <legend>Weather</legend>
-          <label for="location">Location</label>
-          <select id="location"></select>
-          <p id="et0-status" class="muted small" role="status" aria-live="polite">Fetching today's ET0…</p>
-          <div id="manual-box" hidden>
-            <label for="et0-manual">ET0 (mm/day), entered by hand</label>
-            <input id="et0-manual" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 4.2">
+          <div class="field"><label for="location">Location</label><select id="location"></select></div>
+          <p class="et0-status" id="et0-status" role="status" aria-live="polite">Fetching today's ET0…</p>
+          <div class="field" id="manual-box" hidden>
+            <label for="et0-manual">ET0 entered by hand (mm/day)</label>
+            <input id="et0-manual" type="number" min="0" step="0.01" inputmode="decimal" placeholder="for example 4.2">
           </div>
-          <button type="button" class="secondary" id="toggle-manual">Enter ET0 by hand</button>
+          <button type="button" class="linkish" id="toggle-manual">Enter ET0 by hand</button>
         </fieldset>
       </form>
 
-      <section aria-labelledby="out-title">
-        <h2 id="out-title" style="margin-top:0">Result</h2>
-        <div id="headline" class="headline" role="status" aria-live="polite">Waiting for ET0…</div>
-        <ol class="steps" id="steps"></ol>
-        <p class="muted small">Constants and their sources: <a data-repo-path="docs/assumptions.md" href="#">docs/assumptions.md</a>.
-          Engine code: <a data-repo-path="saqi/water_need.py" href="#">saqi/water_need.py</a> (Python, reference) and
-          <a href="js/engine.js">js/engine.js</a> (this page).</p>
+      <section class="readout" aria-labelledby="readout-title">
+        <div class="verdict" id="verdict">
+          <h2 id="readout-title">Today's advice</h2>
+          <div class="big" id="verdict-big" aria-live="polite">Waiting for the weather…</div>
+          <p id="verdict-sub" class="muted"></p>
+        </div>
+        <ol class="chain" id="chain" aria-label="Calculation, step by step"></ol>
+        <div class="warnings" id="warnings"></div>
+        <p class="small muted">Constants and sources: <a data-repo-path="docs/assumptions.md" href="https://github.com/aman2712/saqi/blob/main/docs/assumptions.md">docs/assumptions.md</a>.
+          Code: <a data-repo-path="saqi/water_need.py" href="https://github.com/aman2712/saqi/blob/main/saqi/water_need.py">Python engine</a> (the reference) and
+          <a href="js/engine.js">this page's port</a>.</p>
       </section>
     </div>
   </main>
 
-  <footer class="site">
-    <div class="inner">
-      ET0 comes from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), requested straight from your browser. No cookies, no analytics.
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>
+        <h2>About</h2>
+        <p>By Md Aman Khan, a solo entry in Tatweer Hackathon Edition 2, Track 1: Environment (Al Dhafra).</p>
+        <p><a data-repo-root href="https://github.com/aman2712/saqi">Source code on GitHub</a>, MIT licence.</p>
+      </div>
+      <div>
+        <h2>Data and licences</h2>
+        <p>ET0 comes from Open-Meteo (CC BY 4.0), requested straight from your browser. Crop and salt constants: FAO-56 and FAO-29, with sources in the repo. Icons: Lucide (ISC).</p>
+      </div>
+      <div>
+        <h2>AI tools</h2>
+        <p>Built with Claude Code. Every number on this page is computed by the engine, not by a model. Details in <a data-repo-path="AI_TOOLS.md" href="https://github.com/aman2712/saqi/blob/main/AI_TOOLS.md">AI_TOOLS.md</a>.</p>
+        <p>No cookies, no analytics.</p>
+      </div>
     </div>
   </footer>
 

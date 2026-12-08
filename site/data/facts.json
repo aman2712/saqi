@@ -1,0 +1,36 @@
+{
+  "note": "Facts quoted from published sources (not computed). Same facts and links as README.md, 'The problem in Al Dhafra'. Edit both together.",
+  "water_table_drop": {
+    "metres": 14,
+    "years": 12,
+    "place": "Liwa Crescent",
+    "source": "EAD Groundwater Atlas, reported by Khaleej Times (2019)",
+    "url": "https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi"
+  },
+  "problem": [
+    {
+      "figure": "3",
+      "unit": "×",
+      "kind": "water",
+      "text": "Sap-flow studies on UAE date palms found farmers using nearly three times the water the trees need.",
+      "source": "The National, 2022",
+      "url": "https://www.thenationalnews.com/uae/environment/2022/02/25/software-could-help-to-save-up-to-80-per-cent-of-water-used-on-uae-farms/"
+    },
+    {
+      "figure": "38,507",
+      "unit": "",
+      "kind": "plain",
+      "text": "water wells in Al Dhafra. On most farms, nobody compares what the well pumped with what the crop needed.",
+      "source": "EAD Groundwater Atlas, via Khaleej Times",
+      "url": "https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi"
+    },
+    {
+      "figure": "60",
+      "unit": "%",
+      "kind": "salt",
+      "text": "of surface-soil samples in Al Dhafra are in the \"very high salinity\" class (ECe above 40 dS/m). EAD links this to saline groundwater and flood irrigation.",
+      "source": "EAD Soil Quality Monitoring Programme, via Gulf News",
+      "url": "https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606"
+    }
+  ]
+}
