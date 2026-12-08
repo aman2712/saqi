@@ -1,0 +1,54 @@
+{
+  "location": {
+    "name": "Mezaira'a, Liwa, Al Dhafra",
+    "latitude": 23.145298,
+    "longitude": 53.798073,
+    "timezone": "Asia/Dubai"
+  },
+  "palm_spacing_m": 8.0,
+  "irrigation_methods": {
+    "drip": {
+      "efficiency": 0.9,
+      "leaching_method": "high_frequency",
+      "assumption": true,
+      "source": "Assumed application efficiency. Typical design values for well-maintained drip systems are 0.85-0.95. TODO: measure on pilot farms."
+    },
+    "bubbler": {
+      "efficiency": 0.8,
+      "leaching_method": "surface",
+      "assumption": true,
+      "source": "Assumed. Bubblers fill a basin around each palm, so the engine treats them as surface irrigation for leaching (FAO-29 eq. 9). This is the conservative choice. TODO: check on pilot farms."
+    },
+    "flood": {
+      "efficiency": 0.6,
+      "leaching_method": "surface",
+      "assumption": true,
+      "source": "Assumed efficiency for basin/flood irrigation. TODO: measure on pilot farms."
+    }
+  },
+  "ece_from_ecw_factor": 1.5,
+  "min_confidence": 0.8,
+  "open_meteo_base_url": "https://api.open-meteo.com/v1/forecast",
+  "locations": [
+    {
+      "name": "Mezaira'a, Liwa",
+      "latitude": 23.145298,
+      "longitude": 53.798073
+    },
+    {
+      "name": "Hamim, Liwa",
+      "latitude": 22.97,
+      "longitude": 54.3
+    },
+    {
+      "name": "Madinat Zayed",
+      "latitude": 23.68,
+      "longitude": 53.7
+    },
+    {
+      "name": "Ghayathi",
+      "latitude": 23.835,
+      "longitude": 52.805
+    }
+  ]
+}

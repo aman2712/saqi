@@ -1,0 +1,76 @@
+{
+  "date_palm": {
+    "name": "Date palm (mature)",
+    "kc": {
+      "ini": 0.9,
+      "mid": 0.95,
+      "end": 0.95,
+      "source": "FAO-56 Table 12, row \"Date Palms\" (Kc ini 0.90, Kc mid 0.95, Kc end 0.95, h = 8 m)",
+      "verified": true,
+      "notes": "Mature palms are evergreen, so the engine uses Kc mid by default. FAO-56 Table 12 is for a sub-humid climate (RHmin about 45 %, u2 about 2 m/s). FAO-56 eq. 62 adjusts Kc mid for arid, windy sites like Liwa. That adjustment is NOT applied yet. TODO: apply eq. 62 with local RHmin and wind data."
+    },
+    "salt_tolerance": {
+      "threshold_ece": 4.0,
+      "ece_max": 32,
+      "slope": 3.57,
+      "source": "FAO-29 Table 4, row \"Date palm (phoenix dactylifera)\": ECe 4.0 / 6.8 / 11 / 18 / 32 dS/m at 100 / 90 / 75 / 50 / 0 % yield. Slope from FAO-29 eq. (11): 100 / (32 - 4.0) = 3.57.",
+      "verified": true
+    }
+  },
+  "tomato": {
+    "name": "Tomato",
+    "kc": {
+      "ini": 0.6,
+      "mid": 1.15,
+      "end": [
+        0.7,
+        0.9
+      ],
+      "source": "FAO-56 Table 12, group \"b. Vegetables - Solanum Family\" (Kc ini 0.6) and row \"Tomato\" (Kc mid 1.15, Kc end 0.70-0.90). Footnote 2: use 1.20 for tomatoes on stakes taller than 1.5-2 m.",
+      "verified": true
+    },
+    "salt_tolerance": {
+      "threshold_ece": 2.5,
+      "ece_max": 13,
+      "slope": 9.52,
+      "source": "FAO-29 Table 4, row \"Tomato (Lycopersicon esculentum)\": ECe 2.5 / 3.5 / 5.0 / 7.6 / 13 dS/m. Slope from FAO-29 eq. (11): 100 / (13 - 2.5) = 9.52.",
+      "verified": true
+    }
+  },
+  "cucumber": {
+    "name": "Cucumber (fresh market)",
+    "kc": {
+      "ini": 0.6,
+      "mid": 1.0,
+      "end": 0.75,
+      "source": "FAO-56 Table 12, group \"c. Vegetables - Cucumber Family\", row \"Cucumber - Fresh Market\" (0.6 / 1.00 / 0.75, h = 0.3 m). Footnote 2: use 1.15 for cucumbers on stakes.",
+      "verified": true
+    },
+    "salt_tolerance": {
+      "threshold_ece": 2.5,
+      "ece_max": 10,
+      "slope": 13.3,
+      "source": "FAO-29 Table 4, row \"Cucumber (Cucumis sativus)\": ECe 2.5 / 3.3 / 4.4 / 6.3 / 10 dS/m. Slope from FAO-29 eq. (11): 100 / (10 - 2.5) = 13.3.",
+      "verified": true
+    }
+  },
+  "rhodes_grass": {
+    "name": "Rhodes grass (Chloris gayana), forage",
+    "kc": {
+      "ini": 0.55,
+      "mid": 1.0,
+      "end": 0.85,
+      "source": "PROXY. FAO-56 Table 12 has no Rhodes grass row. These are the values for \"Bermuda hay - averaged cutting effects\" (0.55 / 1.00 / 0.85), another warm-season perennial forage grass.",
+      "verified": false,
+      "notes": "TODO: find a published Kc for Rhodes grass (e.g. local UAE / ICBA field studies)."
+    },
+    "salt_tolerance": {
+      "threshold_ece": null,
+      "ece_max": null,
+      "slope": null,
+      "source": "FAO-29 Table 5 rates Rhodes grass as MODERATELY TOLERANT but gives no threshold or slope. FAO-29 Table 4 has no Rhodes grass row.",
+      "verified": false,
+      "notes": "TODO: find a threshold and slope (e.g. Maas 1984 / Maas & Grattan 1999). Until then the engine reports the leaching requirement as \"unknown\" and adds no salt-flushing water."
+    }
+  }
+}

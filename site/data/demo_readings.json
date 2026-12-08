@@ -1,0 +1,315 @@
+{
+ "generated_by": "scripts/make_demo_assets.py",
+ "reader": {
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "prompt_version": "v1"
+ },
+ "farm": {
+  "name": "Demo farm (fictional)",
+  "crop": "date_palm",
+  "palms": 200,
+  "spacing": 8.0,
+  "irrigation": "drip",
+  "pump_flow": 15.0,
+  "location": "Mezaira'a, Liwa",
+  "ec_pen_value_dsm": 6.0
+ },
+ "et0": {
+  "source": "Open-Meteo forecast for Mezaira'a saved on 2026-12-07 (tests/fixtures/open_meteo_sample.json)",
+  "days": [
+   {
+    "date": "2026-12-07",
+    "et0_mm": 3.42
+   },
+   {
+    "date": "2026-12-08",
+    "et0_mm": 4.71
+   },
+   {
+    "date": "2026-12-09",
+    "et0_mm": 4.65
+   },
+   {
+    "date": "2026-12-10",
+    "et0_mm": 4.51
+   },
+   {
+    "date": "2026-12-11",
+    "et0_mm": 4.03
+   },
+   {
+    "date": "2026-12-12",
+    "et0_mm": 3.64
+   },
+   {
+    "date": "2026-12-13",
+    "et0_mm": 3.39
+   }
+  ]
+ },
+ "photos": [
+  {
+   "file": "meter_day0.png",
+   "day": 0,
+   "true_reading": "0048312",
+   "effect": "dust",
+   "reader": {
+    "value": 48312.0,
+    "raw_digits": "0048312",
+    "confidence": 0.95,
+    "issues": [],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 17.77,
+    "cost_usd": 0.00905
+   },
+   "validation": {
+    "passed": false,
+    "needs_confirmation": true,
+    "confirmation_message": "I read 48,312 m³. Is that correct? Reply YES or send a new photo",
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": null
+   }
+  },
+  {
+   "file": "meter_day1.png",
+   "day": 1,
+   "true_reading": "0048384",
+   "effect": null,
+   "reader": {
+    "value": 48384.0,
+    "raw_digits": "0048384",
+    "confidence": 0.95,
+    "issues": [],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.06,
+    "cost_usd": 0.00919
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 72.0
+   }
+  },
+  {
+   "file": "meter_day2.png",
+   "day": 2,
+   "true_reading": "0048479",
+   "effect": "sand",
+   "reader": {
+    "value": 48479.0,
+    "raw_digits": "0048479",
+    "confidence": 0.92,
+    "issues": [
+     "dirt"
+    ],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.51,
+    "cost_usd": 0.00945
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 95.0
+   }
+  },
+  {
+   "file": "meter_day3.png",
+   "day": 3,
+   "true_reading": "0048577",
+   "effect": "dust",
+   "reader": {
+    "value": 48577.0,
+    "raw_digits": "0048577",
+    "confidence": 0.93,
+    "issues": [],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.36,
+    "cost_usd": 0.00911
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 98.0
+   }
+  },
+  {
+   "file": "meter_day4.png",
+   "day": 4,
+   "true_reading": "0048670",
+   "effect": null,
+   "reader": {
+    "value": 48670.0,
+    "raw_digits": "0048670",
+    "confidence": 0.93,
+    "issues": [],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.7,
+    "cost_usd": 0.00909
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 93.0
+   }
+  },
+  {
+   "file": "meter_day5.png",
+   "day": 5,
+   "true_reading": "0048755",
+   "effect": "dust",
+   "reader": {
+    "value": 48755.0,
+    "raw_digits": "0048755",
+    "confidence": 0.93,
+    "issues": [],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.4,
+    "cost_usd": 0.00907
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 85.0
+   }
+  },
+  {
+   "file": "meter_day6.png",
+   "day": 6,
+   "true_reading": "0048832",
+   "effect": null,
+   "reader": {
+    "value": 48832.0,
+    "raw_digits": "0048832",
+    "confidence": 0.93,
+    "issues": [],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.55,
+    "cost_usd": 0.00899
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 77.0
+   }
+  },
+  {
+   "file": "meter_day7.png",
+   "day": 7,
+   "true_reading": "0048906",
+   "effect": "sand",
+   "reader": {
+    "value": 48906.0,
+    "raw_digits": "0048906",
+    "confidence": 0.93,
+    "issues": [
+     "dirt"
+    ],
+    "needs_retake": false,
+    "retake_reason": null,
+    "cached": false,
+    "latency_s": 2.28,
+    "cost_usd": 0.00925
+   },
+   "validation": {
+    "passed": true,
+    "needs_confirmation": false,
+    "confirmation_message": null,
+    "needs_retake": false,
+    "reasons": [],
+    "reason_codes": [],
+    "pumped_m3": 74.0
+   }
+  }
+ ],
+ "glare_photo": {
+  "file": "meter_glare.png",
+  "day": 2,
+  "true_reading": "0048479",
+  "effect": "heavy_glare",
+  "reader": {
+   "value": null,
+   "raw_digits": "00?????",
+   "confidence": 0.3,
+   "issues": [
+    "glare"
+   ],
+   "needs_retake": true,
+   "retake_reason": "Strong glare washes out the middle wheels (they look like 4847 but are too faint to confirm); retake at an angle or shade the glass to avoid reflection.",
+   "cached": false,
+   "latency_s": 2.48,
+   "cost_usd": 0.00957
+  },
+  "validation": {
+   "passed": false,
+   "needs_confirmation": false,
+   "confirmation_message": null,
+   "needs_retake": true,
+   "reasons": [
+    "Strong glare washes out the middle wheels (they look like 4847 but are too faint to confirm); retake at an angle or shade the glass to avoid reflection.",
+    "Low confidence (0.30 < 0.80)."
+   ],
+   "reason_codes": [
+    "no_value",
+    "low_confidence"
+   ],
+   "pumped_m3": null
+  }
+ },
+ "ec_pen_photo": {
+  "file": "ec_pen.png",
+  "value_dsm": 6.0,
+  "note": "The EC-photo reader is planned, not built. The value is the one drawn on this synthetic image."
+ },
+ "send_order": [
+  "meter_day0.png",
+  "meter_day1.png",
+  "meter_glare.png",
+  "meter_day2.png",
+  "meter_day3.png",
+  "meter_day4.png",
+  "meter_day5.png",
+  "meter_day6.png",
+  "meter_day7.png"
+ ]
+}

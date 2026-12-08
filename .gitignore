@@ -5,7 +5,7 @@
 kaggle.json
 
 # Third-party and generated data (licences forbid redistribution; synthetic images are regenerable)
-data/
+/data/
 *.zip
 
 # Caches (Open-Meteo responses, Claude API responses keyed by image hash)
