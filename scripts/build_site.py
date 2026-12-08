@@ -155,6 +155,24 @@ def diagram() -> str:
     return m.group(1)
 
 
+def cache_bust() -> None:
+    """Version the stylesheet and page scripts by content hash, so browsers never mix a new
+    page with a cached old stylesheet after a deploy (GitHub Pages caches for 10 minutes)."""
+    import hashlib
+
+    css = hashlib.sha256((SITE / "css" / "style.css").read_bytes()).hexdigest()[:10]
+    js = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((SITE / "js").glob("*.js"))))
+    js_v = js.hexdigest()[:10]
+    for page in SITE.glob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new = re.sub(
+            r'href="css/style\.css(\?v=[0-9a-f]+)?"', f'href="css/style.css?v={css}"', text
+        )
+        new = re.sub(r'src="js/([a-z]+)\.js(\?v=[0-9a-f]+)?"', rf'src="js/\1.js?v={js_v}"', new)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "YOUR-USERNAME/saqi"))
@@ -205,6 +223,8 @@ def main(argv: list[str] | None = None) -> int:
     old_plots = SITE / "assets" / "results"
     if old_plots.exists():
         shutil.rmtree(old_plots)  # charts are now drawn as SVG from results.json
+
+    cache_bust()
 
     if not (data / "demo_readings.json").exists():
         raise SystemExit("site/data/demo_readings.json missing: run scripts/make_demo_assets.py")

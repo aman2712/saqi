@@ -328,7 +328,7 @@ figure.plot { margin: 0; }
 
 /* ---------- footer ---------- */
 .site-foot { border-block-start: 1px solid var(--line); background: var(--sand); color: var(--ink); font-size: 0.92rem; }
-.site-foot .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; padding-block: 2rem 2.5rem; }
+.site-foot .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; padding-block: 2rem 2.5rem; }
 .site-foot h2 { font: 600 1rem var(--sans); margin-block-end: 0.4rem; }
 .site-foot p { margin-block-end: 0.5rem; }
 @media (max-width: 800px) { .site-foot .wrap { grid-template-columns: 1fr; } }
