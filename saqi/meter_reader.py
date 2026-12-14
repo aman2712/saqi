@@ -61,6 +61,7 @@ class MeterReading(BaseModel):
     issues: list[Issue] = Field(default_factory=list)
     needs_retake: bool
     retake_reason: str | None = None
+    unit: str | None = None  # unit printed on the meter, as the model copied it
     needs_confirmation: bool = False  # set by validation on a farm's first reading
 
 
@@ -223,6 +224,7 @@ def reading_from_model_output(out: _ModelOutput) -> MeterReading:
         issues=issues,
         needs_retake=needs_retake,
         retake_reason=reason if needs_retake else None,
+        unit=out.unit.strip() or None,
     )
 
 

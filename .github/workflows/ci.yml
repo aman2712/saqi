@@ -1,0 +1,26 @@
+# Tests and lint for pull requests and branches. Pushes to main run the same checks in pages.yml.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: uv run ruff check .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node site/tests/parity.test.mjs

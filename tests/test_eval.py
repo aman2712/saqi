@@ -151,26 +151,3 @@ def test_last_digit_tolerance() -> None:
     assert not within_one_last_digit(_r("x", "26.262", "00026.259", 0.9, False))
     assert not within_one_last_digit(_r("x", "1315.0", "01314", 0.9, False))  # 1 m3 off
     assert within_one_last_digit(_r("x", "01234", "01235", 0.9, False, compare="digits"))
-
-
-def test_hangzhou_parser_on_readme_layout(tmp_path: Path, caplog) -> None:
-    """Layout as described in the Dryad README. The real CSV has not been checked yet."""
-    from eval.datasets.hangzhou import iter_hangzhou
-
-    split = tmp_path / "recognition" / "recognition_5-digit" / "test"
-    (split / "rec_img").mkdir(parents=True)
-    for i in range(3):
-        (split / "rec_img" / f"test{i}.jpg").write_bytes(b"x")
-    (split / "rec_label.csv").write_text(
-        "filename,label,half_word,blurry,dark\n"
-        "test0.jpg,01234,0,0,0\n"
-        "test1.jpg,98765,1,0,0\n"
-        "test2.jpg,123,0,0,0\n",  # not 5 digits -> logged and skipped
-        encoding="utf-8",
-    )
-    with caplog.at_level("WARNING", logger="saqi.eval"):
-        items = list(iter_hangzhou(tmp_path))
-    assert [it.true_reading for it in items] == ["01234", "98765"]
-    assert "rolling_digit" in items[1].metadata["tags"]
-    assert "rolling_digit" not in items[0].metadata["tags"]
-    assert "not 5 digits" in caplog.text

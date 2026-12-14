@@ -149,8 +149,4 @@ Run: 200 images (seed 42), model `claude-opus-5-5`, effort `low`, prompt `v1`, 2
 | id_145_value_78_757.jpg | misread, but flagged for retake (±1 last digit) | 78.757 | 00078.756 | 0.75 | rolling_digit | Low confidence (0.75 < 0.80). |
 | id_27_value_140_738.jpg | misread, but flagged for retake (±1 last digit) | 140.738 | 00140.737 | 0.75 | rolling_digit | Low confidence (0.75 < 0.80). |
 
-## hangzhou
-
-Not run: No 5-digit recognition test split under data/hangzhou. Run: python eval/datasets/download_hangzhou.py
-
 Estimated API cost of every run recorded here: $5.97

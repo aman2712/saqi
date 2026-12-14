@@ -1190,9 +1190,6 @@
         }
       ]
     },
-    "hangzhou": {
-      "not_run": "No 5-digit recognition test split under data/hangzhou. Run: python eval/datasets/download_hangzhou.py"
-    },
     "synthetic_digit_rule": {
       "run": {
         "dataset": "synthetic_digit_rule",

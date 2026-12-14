@@ -1,0 +1,213 @@
+# Saqi chat bot: every user-facing string, English.
+# {name} placeholders are filled by code from engine/reader output (see saqi/bot/grounding.py).
+# Do not type numbers into a string that has placeholders: the grounding guard rejects any
+# number that is not a placeholder value. Static strings (no placeholders) may show examples.
+# WhatsApp formatting: *bold*. Keep every message to 3-4 short lines.
+
+unit:
+  m3: "m³"
+  m3h: "m³/h"
+  pct: "%"
+  dsm: "dS/m"
+  us_cm: "µS/cm"
+  m2: "m²"
+  m: "m"
+  h: "h"
+  digits: "digits"
+  gal: "gallons"
+  l: "L"
+
+fmt:
+  duration_hm: "{h} {hours} {m} {minutes}"
+  duration_h: "{h} {hours}"
+  duration_m: "{m} {minutes}"
+
+# Plural forms by number: one (1), two (2), few (3-10), many (0, 11+). English uses one form.
+plural:
+  hour:
+    one: "h"
+    two: "h"
+    few: "h"
+    many: "h"
+  minute:
+    one: "min"
+    two: "min"
+    few: "min"
+    many: "min"
+
+crop:
+  date_palm: "date palm"
+  tomato: "tomato"
+  cucumber: "cucumber"
+  rhodes_grass: "Rhodes grass"
+
+crop_plural:
+  date_palm: "date palms"
+  tomato: "tomatoes"
+  cucumber: "cucumbers"
+  rhodes_grass: "Rhodes grass"
+
+irrigation:
+  drip: "drip"
+  bubbler: "bubblers"
+  flood: "flood irrigation"
+
+location:
+  mezairaa: "Mezaira'a, Liwa"
+  madinat_zayed: "Madinat Zayed"
+  ghayathi: "Ghayathi"
+  pin: "your shared location"
+
+# Buttons for the meter's unit. The words must be ones parse_unit_answer() accepts.
+unit_choice:
+  m3: "m³"
+  l: "litres"
+  us_gal: "gallons"
+
+welcome: |-
+  👋 Hello! I'm *Saqi* (ساقي), a water helper for farms in Al Dhafra.
+  Saqi is a student prototype for Tatweer Hackathon. Your messages are stored anonymously to improve it. Reply DELETE anytime to erase your data.
+
+lang_menu: |-
+  Choose a language / اختر اللغة / भाषा चुनें:
+  1 English · 2 العربية · 3 हिन्दी
+
+lang_set: "✅ English it is. Type LANG anytime to change."
+
+farm_menu: |-
+  Type *DEMO* to try a simulated farm with real Liwa weather,
+  or *SETUP* to describe your own farm (4 quick questions).
+
+demo_loaded: |-
+  ✅ Demo farm: {location}, {palms} date palms ({spacing} apart), drip, well water {ecw}, pump {pump}.
+  This is a simulated farm using real Liwa weather.
+  📷 Now send a photo of a water meter. No meter? Type SAMPLE.
+
+setup:
+  q_crop: |-
+    *1/4* What do you grow, and how much?
+    For example: *200 date palms*, or *tomato 5000 m²*.
+  q_irrigation: |-
+    *2/4* How do you irrigate?
+    1 Drip · 2 Bubbler · 3 Flood
+  q_pump: |-
+    *3/4* How much water does your pump give, in m³ per hour? For example: *15*
+    Not sure? Read the meter, run the pump for one hour, read it again: the difference is the flow.
+  q_location: |-
+    *4/4* Where is the farm?
+    1 Mezaira'a (Liwa) · 2 Madinat Zayed · 3 Ghayathi
+    Or share your location 📍
+  got_palms: "Got it: {palms} {crop_plural} (I assume {spacing} spacing)."
+  got_area: "Got it: {crop_plural} on {area}."
+  got_irrigation: "Got it: {irrigation}."
+  got_pump: "Got it: pump {pump}."
+  retry_crop: "Sorry, I didn't get that. Please write the crop and the number of palms or the area, for example *200 date palms* or *tomato 5000 m²*."
+  retry_irrigation: "Please reply 1 for drip, 2 for bubbler or 3 for flood."
+  retry_pump: "Please send the pump flow in m³ per hour, for example *15*."
+  retry_area: "For vegetables and grass I need the area, not the number of plants. For example *tomato 5000 m²*."
+  pump_skipped: "No problem. I'll leave out pump times for now. When you know the flow, send it, for example *pump 15 m³/h*."
+  pump_unusual: "That pump flow looks unusual. Please send it in m³ per hour, for example *15*."
+  retry_location: "Please reply 1, 2 or 3, or share a location pin 📍"
+  done: |-
+    ✅ Farm saved: {location}.
+    📷 Now send a photo of your water meter. No meter? Type SAMPLE.
+    🧂 Know your well's salinity? Type EC and the value.
+
+meter:
+  ask_photo: "📷 Send a photo of your water meter. No meter? Type SAMPLE."
+  confirm: "I read {reading}. Correct? Reply YES or send a new photo."
+  confirmed: |-
+    ✅ Saved {reading} as your starting reading.
+    Tomorrow, send a new photo. To try it now, type *SIMULATE {sim_example}* (a simulated day of pumping).
+  confirm_converted: "I read {original} = {reading}. Correct? Reply YES or send a new photo."
+  read_digits: "I read {original} on your meter."
+  ask_unit: "Which unit does it count in? Reply 1 m³, 2 litres or 3 gallons (US)."
+  nothing_to_confirm: "Nothing to confirm right now. Send a meter photo, or type HELP."
+  send_new: "OK. Please send a new, clear photo of the meter."
+  need_baseline: "First send a photo of your meter and confirm it with YES. Then you can SIMULATE a day."
+  setup_first: "Let's set up the farm first: type DEMO or SETUP."
+
+retake:
+  glare: "📷 I couldn't read the digits clearly. Tip: step back and tilt the phone so the light doesn't reflect on the glass, then send a new photo."
+  blur: "📷 The photo is blurry. Tip: hold the phone still with both hands and tap the digits to focus, then send a new photo."
+  partial: "📷 Part of the counter is cut off or covered. Tip: get all the number wheels into the photo, then send a new one."
+  dark: "📷 The photo is too dark. Tip: use the phone's torch, or shade the meter from direct sun, then send a new one."
+  dirt: "📷 Dust or sand is covering the digits. Tip: wipe the glass with a cloth, then send a new photo."
+  tilt: "📷 The meter is at an angle. Tip: hold the phone straight in front of the counter, then send a new photo."
+  not_meter: "🤔 That doesn't look like a water meter. Please send a photo of the meter's number wheels. (For an EC meter, type EC first.)"
+  generic: "📷 I couldn't read this meter reliably. Tip: get close and straight on, with all digits sharp, then send a new photo."
+  unit_changed: "📷 This photo shows a different unit from your meter, so I haven't saved it. If you changed the meter, type RESET."
+  digit_count: "📷 Your meter has {expected_digits}, but I read {got_digits} in this photo, so a digit may be wrong. Please send a new, straight photo."
+  below_previous: "📷 I read {reading}, which is lower than your last reading, {previous}. Meters only count up, so please send a new photo."
+  above_capacity: "📷 I read an increase of {increase}, more than your pump can give ({max_possible} in {hours}). Please check the photo and send a new one."
+
+simulate:
+  usage: "Type SIMULATE and the cubic metres pumped in a day, for example *SIMULATE 41*."
+  too_much: "That is more than your pump can give in a day ({max_possible}). Try a smaller number."
+  rollover: "That would roll the meter past its last digit. Try a smaller number."
+
+daily:
+  label_sim: "Today (simulated day)"
+  label_real: "Today"
+  pumped: "📊 *{day_label}*: you pumped {pumped}; the {crop} needed {need}."
+  under: "That is {diff_pct} less than needed."
+  over: "That is {diff_pct} more than needed."
+  ok: "That is close to what the crop needed."
+  run: "⏱ Recommended pump time today: {run_time}."
+  salt: "🧂 This includes {flush} extra to flush salt (well water {ecw})."
+  no_ec: "🧂 For salt advice, type EC and your well's salinity."
+  gap: "ℹ️ These readings are {gap_hours} apart. For a daily comparison, send the photo at the same time each day."
+  too_saline: "⚠️ Your well water ({ecw}) is too saline for {crop}: no amount of extra water can flush the salt. Please talk to an extension officer."
+
+ec:
+  usage: "Type EC and the value in dS/m, for example *EC 7.2*. Or type EC on its own, then send a photo of the EC meter dipped in your well water."
+  ask_photo: "📷 Send a photo of the EC meter's screen while it is dipped in your well water."
+  confirm: "I read {ecw} on the EC meter. Correct? Reply YES or send a new photo."
+  converted: "ℹ️ I took that as {typed} = {ecw}."
+  out_of_range: "That salinity looks wrong. Please send it in dS/m (the same as mS/cm), for example *EC 7.2*."
+  water: "🧂 Well water {ecw} → soil salinity of about {ece} over time."
+  yield: "Expected {crop} yield: about {yield_pct} of full."
+  yield_full: "No yield loss expected for {crop}."
+  flush: "Flushing the salt takes {lr_pct} extra water: {flush} today."
+  run: "⏱ Recommended pump time today: {run_time}."
+  too_saline: "⚠️ Too saline for {crop}: extra water can't flush the salt. Talk to an extension officer about a better water source or a more salt-tolerant crop."
+  unknown: "I have no salt-tolerance data for {crop} yet, so I can't add flushing water."
+  retake: "📷 I couldn't read the EC meter clearly. Tip: shade the screen from the sun and hold the phone straight, then send a new photo."
+  ppm: "📷 That meter shows ppm (TDS). Please switch it to EC (µS/cm or mS/cm) and send a new photo."
+  not_ec: "🤔 That doesn't look like an EC meter's screen. Please send a photo of the display."
+
+status:
+  farm_palms: "🌴 {location}: {palms} {crop_plural}, {irrigation}, pump {pump}."
+  farm_area: "🌱 {location}: {crop_plural} on {area}, {irrigation}, pump {pump}."
+  demo: "🧪 This is the simulated demo farm."
+  meter: "💧 Last confirmed meter reading: {reading}."
+  meter_none: "💧 No confirmed meter reading yet."
+  sim: "🧪 Simulated reading: {sim_reading}."
+  ec: "🧂 Well water: {ecw}."
+  ec_none: "🧂 Well salinity not set yet (type EC and the value)."
+  no_farm: "No farm set up yet. Type DEMO or SETUP."
+  pump_unknown: "not known"
+
+help: |-
+  📷 Send a meter photo each day · *SIMULATE 41* = try a simulated day
+  🧂 *EC 7.2* = well salinity (or type EC, then send an EC meter photo)
+  ℹ️ *STATUS* · *LANG* · *RESET* · *DELETE* (erase my data) · *SAMPLE*
+
+reset_done: "🔄 Farm cleared. Type DEMO or SETUP to start again."
+deleted: "🗑️ All your data is deleted. Send any message to start again."
+nothing_to_delete: "There is no data stored for this number."
+delete_hint: "To erase all your data, reply DELETE."
+unknown: "Sorry, I didn't understand. Send a meter photo, or type HELP."
+voice: "🎤 I can't listen to voice notes yet. Please type your message."
+unsupported_media: "Please send a photo (JPG or PNG)."
+location_ignored: "📍 Thanks! I only use a location pin during SETUP."
+
+sample:
+  caption: "Sample meter photo (synthetic). Forward it back to me to try the reader."
+  unavailable: "Sorry, the sample photo isn't available right now. Try a photo of any water meter."
+
+errors:
+  vision: "😔 Sorry, I couldn't read photos just now. Please send the photo again in a minute."
+  weather: "😔 Sorry, I couldn't get today's weather for your farm, so nothing was saved. Please try again in a few minutes."
+  media: "😔 Sorry, I couldn't download your photo. Please send it again."
+  generic: "😔 Sorry, something went wrong on my side. Please try again, or type HELP."

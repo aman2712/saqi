@@ -5,8 +5,7 @@
 What it does
 1. Renders one synthetic farm bulk meter (Woltman style, same face every day) at 8 daily
    readings, plus one glare-ruined photo and one EC pen photo. It uses the same drawing code
-   as eval/synthetic/generate.py. These are our own synthetic images, never Toloka or
-   Hangzhou photos.
+   as eval/synthetic/generate.py. These are our own synthetic images, never Toloka photos.
 2. Runs the real meter reader (saqi.meter_reader, cached on disk) on every meter photo.
 3. Runs the real validation rules (saqi.validation with saqi.farm_state) in the order the
    farm would send the photos: first reading confirmed, then daily readings.

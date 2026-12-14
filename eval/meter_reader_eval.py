@@ -1,6 +1,6 @@
 """Evaluate the meter reader on public and synthetic datasets.
 
-    python eval/meter_reader_eval.py --dataset {toloka,hangzhou,synthetic,all} --n 200 --seed 42
+    python eval/meter_reader_eval.py --dataset {toloka,synthetic,all} --n 200 --seed 42
 
 - Seeded random sample per dataset (stratified by condition for the synthetic set).
 - Images go through saqi.image_prep (EXIF/GPS stripped) before they are sent to the API.
@@ -32,7 +32,7 @@ from saqi.validation import validate_reading  # noqa: E402
 RESULTS_DIR = Path("eval/results")
 RESULTS_JSON = RESULTS_DIR / "meter_reader_results.json"
 RESULTS_MD = RESULTS_DIR / "meter_reader_results.md"
-DATASET_ORDER = ["synthetic", "synthetic_digit_rule", "toloka", "hangzhou"]
+DATASET_ORDER = ["synthetic", "synthetic_digit_rule", "toloka"]
 DIGIT_RULE_SUFFIX = "_digit_rule"
 
 log = logging.getLogger("saqi.eval")

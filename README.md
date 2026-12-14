@@ -13,9 +13,9 @@ The language model never makes up a number. It reads digits off photos and write
 replies. Every figure in a reply comes from a deterministic engine, and every constant in
 that engine has a source.
 
-This repo is my first piece of work for Tatweer Hackathon Edition 2, Track 1: Environment
-(Check-in 2). It holds the water-need engine, the meter-photo reader, and the tests I've run
-so far, including some on real Liwa data.
+This repo is my entry for Tatweer Hackathon Edition 2, Track 1: Environment. It holds the
+water-need engine, the meter-photo reader, the chat bot, and the tests I've run so far,
+including some on real Liwa data.
 
 ## The problem in Al Dhafra
 
@@ -43,24 +43,25 @@ built to make that comparison every day.
 
 ## How Saqi works
 
-Green boxes exist in this repo. Grey dashed boxes are planned.
+Green boxes exist in this repo. Grey dashed boxes are planned. The bot also runs on Telegram,
+which is where it was tested with people.
 
 ```mermaid
 flowchart LR
-    W["WhatsApp message<br/>meter photo, EC photo, voice<br/>(planned)"] --> H["Webhook<br/>(planned)"]
+    W["WhatsApp message<br/>text, meter photo, EC photo<br/>(built; voice planned)"] --> H["Twilio webhook<br/>+ conversation state<br/>(built)"]
     H --> MR["Meter reader<br/>Claude vision + validation rules<br/>(built)"]
-    H --> ER["EC meter reader<br/>(planned)"]
+    H --> ER["EC meter reader<br/>(built)"]
     OM["Open-Meteo ET0<br/>(built)"] --> E
     MR --> E["Water-need engine<br/>FAO-56 + FAO-29<br/>(built)"]
     ER --> E
-    E --> A["Advisor agent<br/>with farm memory<br/>(planned)"]
-    A --> R["Reply: text + voice<br/>Arabic, Hindi, Urdu, Bengali, Malayalam<br/>(planned)"]
+    E --> A["Reply writer<br/>language model + number-grounding guard<br/>(built)"]
+    A --> R["Reply: text in English, Arabic, Hindi<br/>(built; voice, Urdu, Bengali,<br/>Malayalam planned)"]
     ER -. "anonymised readings" .-> M["Groundwater salinity map<br/>Gaussian process + uncertainty<br/>(method built and tested on 2018 wells;<br/>live data planned)"]
 
     classDef built fill:#d4f4dd,stroke:#2e7d32,color:#000
     classDef planned fill:#eeeeee,stroke:#9e9e9e,stroke-dasharray:4 3,color:#000
-    class MR,E,OM built
-    class W,H,ER,A,R,M planned
+    class W,H,MR,ER,E,OM,A,R built
+    class M planned
 ```
 
 ## What's in the repo
@@ -72,12 +73,15 @@ flowchart LR
 | Meter reader | `saqi/meter_reader.py`, `saqi/image_prep.py`, `saqi/validation.py` | Built, evaluated |
 | Farm meter state | `saqi/farm_state.py` (first-reading confirmation, digit-count rule) | Built, tested |
 | Synthetic meter photos | `eval/synthetic/generate.py` | Built, deterministic |
-| Dataset adapters | `eval/datasets/` | Toloka and synthetic used; Hangzhou written but not run yet |
+| Dataset adapters | `eval/datasets/` | Toloka and synthetic |
 | Meter-reader evaluation | `eval/meter_reader_eval.py`, `eval/metrics.py` | Built, results below |
 | Salinity map | `saqi/salinity_map.py`, `eval/salinity_map_eval.py` | Built, tested on real Al Dhafra wells |
 | Liwa well data | `data_sources/liwa_wells/` (committed, CC BY), `data_sources/ead_baseline/` (parser only) | Built |
 | Satellite water-use check | `eval/et_validation/wapor_cog.py` | Built and run, results below |
 | Constants and their sources | `docs/assumptions.md` | Every number has a source |
+| Chat bot (WhatsApp, Telegram) | `saqi/bot/` (channels, conversation, storage, grounding guard), `saqi/bot/strings/*.yaml` | Built; automated tests, and two Telegram sessions with people ([reports](docs/testing/TESTING.md)) |
+| EC meter reader | `saqi/ec_reader.py` | Built, unit-tested (not yet evaluated on real EC meter photos) |
+| Bot scripts | `scripts/run_bot.sh`, `scripts/fake_whatsapp.py`, `scripts/session_stats.py`, `scripts/export_transcripts.py`, `scripts/i18n_review.py` | Built |
 
 ### Setup
 
@@ -86,7 +90,7 @@ You need Python 3.11+ and [uv](https://docs.astral.sh/uv/) (pip works too).
 ```bash
 uv sync --extra kaggle          # or: pip install -e ".[kaggle]" pytest ruff
 cp .env.example .env            # add ANTHROPIC_API_KEY (only the meter reader needs it)
-uv run pytest                   # 94 tests, no network needed
+uv run pytest                   # all tests, no network needed
 node site/tests/parity.test.mjs # JS engine matches the Python engine
 uv run ruff check .
 ```
@@ -136,7 +140,6 @@ them into a number, and `saqi/validation.py` checks it:
 ```bash
 uv run python eval/synthetic/generate.py                     # 300 images -> data/synthetic/
 uv run python eval/datasets/download_toloka.py               # needs Kaggle credentials
-uv run python eval/datasets/download_hangzhou.py             # needs a Dryad token, or manual download
 uv run python eval/meter_reader_eval.py --dataset all --n 200 --seed 42
 uv run python eval/meter_reader_eval.py --dataset synthetic --n 300 --seed 42   # incl. farm_bulk
 
@@ -150,6 +153,130 @@ uv run python eval/et_validation/wapor_cog.py --start-year 2023 --end-year 2025
 ```
 
 API responses are cached in `.cache/saqi/`, so running the same sample again costs nothing.
+
+## The chat bot
+
+A farm worker talks to Saqi in a chat app. On WhatsApp, the bot runs on a laptop (FastAPI + uvicorn) behind a
+temporary public tunnel and uses the Twilio WhatsApp Sandbox.
+
+```mermaid
+sequenceDiagram
+    participant U as Farm worker (WhatsApp)
+    participant T as Twilio
+    participant B as Saqi bot (FastAPI)
+    participant R as Meter / EC reader (Claude vision)
+    participant E as Engine (FAO-56 / FAO-29 + Open-Meteo)
+    participant L as Language model
+    U->>T: photo of the meter
+    T->>B: POST /twilio/whatsapp (signed)
+    B-->>T: 200, empty TwiML (at once)
+    B->>T: download photo (Basic auth), strip EXIF
+    B->>R: read digits
+    R-->>B: digits + confidence
+    B->>B: convert to m³, validation rules (never down, pump capacity, digit count, first YES)
+    B->>E: pumped m³, farm profile, today's ET0
+    E-->>B: need, over/under %, pump time, salt water
+    B->>L: reference reply with {placeholders}, no numbers
+    L-->>B: friendly text with {placeholders}
+    B->>B: fill placeholders, check every number (guard)
+    B->>T: reply (REST Messages API)
+    T->>U: reply
+```
+
+- **Answer fast, work in the background.** The webhook checks Twilio's signature, answers
+  with an empty TwiML 200 at once, and handles the message in a background task (in order, one
+  message at a time per sender). Replies go out through Twilio's REST API, so a slow vision
+  call never hits Twilio's 15-second timeout. Duplicate deliveries (same `MessageSid`) are
+  ignored.
+- **Same reader, same rules.** Photos go through `saqi/meter_reader.py` and
+  `saqi/validation.py`, the code the evaluations measure.
+- **Meter units.** Readings in US gallons or litres are converted to m³ before any rule or
+  calculation, and the confirmation shows both numbers. If the unit can't be read, the bot
+  asks. The original value and unit are stored too.
+- **Checks.** The first reading is held until the farm replies YES.
+  Later readings must not go down, must not exceed what the pump can deliver in the time
+  since the last reading, and must have the confirmed number of digits. Each failure gets one
+  concrete retake tip.
+- **The language model does two small jobs.** It works out what free text means when the
+  deterministic parsers find nothing ("my pump does about 15 cubic metres an hour"), and it
+  rewrites the engine's result as a short, friendly message in English, Arabic or Hindi.
+  Any number it extracts must be one the user typed. It never sees the numbers it writes about.
+- **Never silent.** If the vision model, Open-Meteo or Twilio's media download fails, the
+  user gets a short apology and what to do next. A crash still produces an apology.
+
+### Number-grounding guard
+
+No number reaches a farmer unless the engine or the reader produced it
+(`saqi/bot/grounding.py`).
+
+1. Code turns the engine's output into named facts: `pumped = 41 m³`, `need = 51.0 m³`,
+   `diff_pct = 20 %`, `run_time = 3 h 24 min`, and so on.
+2. The language model gets a reference reply with a `{placeholder}` for every number, the
+   placeholder names and their meanings, but **not the values**. It must write
+   `{run_time}`, never "3 h 24 min".
+3. Code fills in each placeholder with the formatted value, in bold.
+4. A final check pulls every number out of the finished text (ASCII, Arabic-Indic and
+   Devanagari digits, thousands separators, decimal commas, even the "3" in "m3"). Each one
+   must equal a fact, allowing for the rounding shown ("51" passes for 51.04; "52" fails).
+5. If anything fails (an invented number, an unknown or missing placeholder, more than five
+   lines), the bot sends the YAML template instead and logs a `guard_failure` event. The
+   templates pass the same check, and the tests prove it for every language and case.
+
+For example, if the model adds "ideally before 9 am", the guard finds the `9`, which is not a
+fact, and the farmer gets the template. The tests feed the guard invented numbers in English,
+Arabic-Indic and Devanagari digits, and every one is caught
+(`tests/test_bot_grounding.py`).
+
+### Run the bot
+
+```bash
+uv sync
+cp .env.example .env           # fill in ANTHROPIC_API_KEY, TWILIO_*, SAQI_PHONE_SALT
+uv run python -m saqi.bot.settings --check   # preflight
+scripts/run_bot.sh             # starts a tunnel + the server, prints the webhook URL
+```
+
+Rehearse without a phone (replies stay in memory, nothing goes to Twilio):
+
+```bash
+SAQI_SEND_MODE=log TUNNEL=none scripts/run_bot.sh
+uv run python scripts/fake_whatsapp.py --script demo              # or --lang ar / --lang hi
+uv run python scripts/fake_whatsapp.py                            # interactive
+```
+
+Testing evidence (export before a tester sends DELETE):
+
+```bash
+uv run python scripts/session_stats.py                            # find farm ids
+uv run python scripts/session_stats.py --farms 3 5 --out docs/testing/session_stats.md
+uv run python scripts/export_transcripts.py --farms 3 5           # docs/testing/transcripts/
+uv run python scripts/i18n_review.py                              # docs/i18n_review.md
+```
+
+### Telegram
+
+The same bot also runs on Telegram: same conversation, reader, engine, guard and storage, with
+long polling instead of a webhook, so no tunnel is needed and there is no message cap. Create a
+bot with @BotFather (`/newbot`), put the token in `.env` as `TELEGRAM_BOT_TOKEN`, then:
+
+```bash
+uv run python -m saqi.bot.telegram --check   # verifies the token and prints the bot's link
+uv run python -m saqi.bot.telegram           # run it while people use it
+```
+
+WhatsApp remains the target channel. The Twilio trial account could not be upgraded, so the
+sessions with people ran on Telegram.
+
+### Test it yourself
+
+1. Ask me for the bot's Telegram link, open it and press **Start**.
+2. Pick a language and type **DEMO**. This loads a simulated farm (200 date palms at
+   Mezaira'a, Liwa) that uses real Liwa weather.
+3. Send a photo of any water meter. No meter? Type **SAMPLE** and forward the photo back.
+4. Reply **YES**, then type **SIMULATE 41** to add a simulated day of pumping.
+5. Try **EC 7.2**, **STATUS** and **HELP**. Type **DELETE** to erase everything Saqi stored.
+
+The bot only answers while the computer running it is on.
 
 ## Demo website
 
@@ -189,7 +316,6 @@ condition and the worst failures are in
 | Synthetic + digit-count rule (meters of known layout) | 270 | 93.3 % | 93.3 % | 99.5 % | 93.8 % | 1 (0.4 %) | 1 (0.4 %) | 82.2 % / 100 % | $0.0095 |
 | ↳ of which `farm_bulk` + digit-count rule | 30 | 90.0 % | 90.0 % | 100 % | 90.0 % | 0 | 0 | n/a | $0.0093 |
 | Toloka (household meters) | 200 | 56.0 % | 62.5 % | 86.8 % | 64.5 % | 17 (8.5 %) | 4 (2.0 %) | n/a | $0.0157 |
-| Hangzhou (word-wheel) | – | not run yet | | | | | | | |
 
 "Confidently wrong" is the failure I worry about most. It means Saqi accepted a number that
 was wrong, or accepted a number from a photo it should have rejected.
@@ -224,9 +350,7 @@ When a wheel is caught between two digits, Saqi reports the lower one, and the T
 annotators often wrote the upper one (I checked sample images by eye). The other 4 are real
 misreads, off by up to 1 m³.
 
-Each photo costs about 1 to 1.6 US cents and takes 2.5 to 3.2 seconds. I haven't run
-Hangzhou: Dryad only lets you download with an account or API token. The download script, the
-parser (written from the dataset's README) and a test for it are ready.
+Each photo costs about 1 to 1.6 US cents and takes 2.5 to 3.2 seconds.
 
 All evaluation runs so far cost an estimated $5.98 in API calls.
 
@@ -311,7 +435,7 @@ says "For use by Abu Dhabi government entities only", so Saqi neither queries no
 
 - The meter reader has been tested on household meters from Russia (Toloka) and on synthetic
   images, including synthetic farm bulk meters, but not on photos of real bulk meters on UAE
-  farm wells. I haven't run the Hangzhou set yet.
+  farm wells.
 - The salinity map was tested on 2017–18 wells, not current readings, and its intervals are a
   bit too narrow (79–84 % coverage where 90 % is the target). Public well data can't predict
   one farm's salinity. The map only becomes useful once farm readings build up.
@@ -327,18 +451,35 @@ says "For use by Abu Dhabi government entities only", so Saqi neither queries no
   no rain and default irrigation efficiencies.
 - I made the synthetic images myself. Good scores on them show the pipeline works, not that it
   will work in the field.
+- The bot runs on a laptop and only answers while it is on. Voice notes get a "please type"
+  reply. The EC-meter photo reader hasn't been evaluated on real EC meters, so every
+  photo-read EC value is confirmed by the farm before it is used.
+- A farm that skips the pump-flow question gets no pump times and no pump-capacity check.
+- Meter units other than m³, litres and US gallons aren't supported. Unit conversion has been
+  checked on one real gallon-meter photo, not across a set of meters.
+- The Arabic and Hindi strings haven't been checked by native speakers yet
+  (`docs/i18n_review.md`).
 
 ## Roadmap
 
-- 11–12 Dec 2026: advisor agent, farm memory, voice replies.
-- 13–15 Dec 2026: first 2 Al Dhafra farms.
+- Fix the open tester findings (photo retakes, the salt warnings) and check the salt-flush
+  allowance for bubblers.
+- Decide how to treat partly wetted, partly covered ground in the crop-need estimate.
 - 16–19 Dec 2026: pilot on 3–5 farms, first salinity map, video.
+- Later: voice replies, more languages, an owner's weekly summary.
 
 ## Privacy
 
 Each farm's data stays with that farm. Only anonymised readings (salinity and a rough
 location) are pooled for the salinity map. Photos are stripped of all metadata, including GPS,
 before they go to the vision model (`saqi/image_prep.py`).
+
+The bot never stores a phone number or Telegram user id: each farm is keyed by a salted
+SHA-256 hash of it, with the salt in `.env`. (Telegram bot chats are not end-to-end encrypted.) Photos are downloaded to a temporary file, re-encoded from pixels only
+(no EXIF or GPS), read, then deleted, and the bot asks Twilio to delete its copy too. Only the
+reading is kept. Location pins are rounded to about 1 km. WhatsApp profile names are never
+read. `DELETE` erases the farm and every reading, message and event linked to it. The first
+message tells every user this, in their language.
 
 The repo holds no personal data: no photos of people, names, addresses or GPS metadata.
 Third-party datasets and generated images stay out of git (`.gitignore`), and secrets live in
@@ -352,7 +493,6 @@ Third-party datasets and generated images stay out of git (`.gitignore`), and se
 | EAD Groundwater Quality Baseline Study 2017–18, via Batarseh et al. (2021), *Data in Brief*, [PMC8455979](https://pmc.ncbi.nlm.nih.gov/articles/PMC8455979/) | 145 wells with EC; salinity-map test | CC BY-NC-ND 4.0 | No. `data_sources/ead_baseline/ead_baseline.py` downloads it locally; only aggregate metrics are committed |
 | EAD GroundwaterSalinity2016, Abu Dhabi SDI open-data MapServer, layer 165 | Not used | "For use by Abu Dhabi government entities only" | No, and never queried |
 | Toloka Water Meters (Kaggle) | Meter-reader evaluation | CC BY-NC-ND 4.0 | No (download script) |
-| Word-wheel water meter dataset, Hangzhou (Dryad) | Meter-reader evaluation (not run yet) | CC0 1.0 | No (download script) |
 | Open-Meteo forecast and archive APIs | ET0 for the engine and the satellite check | CC BY 4.0 | One saved test response (`tests/fixtures/`) |
 | FAO WaPOR v3, L2-AETI-D and L1-RET-D (public Cloud-Optimised GeoTIFFs) | Satellite water-use check | CC BY-NC-SA 3.0 IGO | No raw data. Aggregates in `eval/results/et_validation.*` carry the attribution and the same licence |
 | The National, Gulf News, Abu Dhabi DoE, WAM | Facts in "The problem in Al Dhafra" | News reports | Cited only |
@@ -365,11 +505,6 @@ The meter-reader datasets and FAO references in full:
   name. On Kaggle as
   [`tapakah68/yandextoloka-water-meters-dataset`](https://www.kaggle.com/datasets/tapakah68/yandextoloka-water-meters-dataset),
   CC BY-NC-ND 4.0. Not redistributed here; `eval/datasets/download_toloka.py` fetches it.
-- Zhao, S., Gao, Y., Liu, F., Zhang, Y. and Li, J. *A comprehensive dataset for word-wheel
-  water meter reading under challenging conditions.* Dryad,
-  [doi:10.5061/dryad.7d7wm3860](https://doi.org/10.5061/dryad.7d7wm3860). Primary article:
-  [doi:10.1038/s41597-026-06809-z](https://doi.org/10.1038/s41597-026-06809-z). CC0 1.0 on
-  Dryad. Not copied here; only the official 5-digit recognition test split is used.
 - Open-Meteo forecast API, `et0_fao_evapotranspiration`
   ([open-meteo.com](https://open-meteo.com/), CC BY 4.0). No API key needed.
 - Allen, R.G., Pereira, L.S., Raes, D. and Smith, M. (1998). *Crop evapotranspiration.* FAO

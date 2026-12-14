@@ -18,9 +18,12 @@ I worked with Claude Code throughout development. Under my direction it:
 - found sources for the facts in the README with web search, and checked that the links work;
 - found the FAO WaPOR v3 files through FAO's catalogue API and wrote the satellite
   water-use check;
-- added the first-reading confirmation and the digit-count rule.
+- added the first-reading confirmation and the digit-count rule;
+- wrote the chat bot for WhatsApp and Telegram (`saqi/bot/`), the EC-meter reader, the bot's tests and scripts,
+  and drafted the Arabic and Hindi message strings (listed for native-speaker review in
+  `docs/i18n_review.md`).
 
-I review every change and make every commit myself.
+I direct the work, review the changes and decide what gets committed.
 
 ## Claude API (Anthropic), inside Saqi
 
@@ -30,8 +33,15 @@ as strict JSON. That's all the model does. The reading's value, the water-need f
 every number in the advice come from ordinary code (`saqi/water_need.py`,
 `saqi/salinity.py`, `saqi/validation.py`).
 
-The planned advisor agent will also use the Claude API for replies, farm memory, translation
-and voice, under the same rule: every number comes from the engine.
+`saqi/ec_reader.py` does the same for an EC meter's display: the model copies the characters
+and the unit; code builds and checks the value, and the farm confirms it.
+
+The WhatsApp bot (`saqi/bot/llm.py`) uses a Claude model for two jobs only: working out what a
+free-text message means (any number it extracts must be one the user typed), and rewriting
+the engine's result as a short reply in English, Arabic or Hindi. For the second job the model
+writes `{placeholders}` and never sees the values. Code fills them in, and a guard
+(`saqi/bot/grounding.py`) checks every number in the outgoing message against the engine's
+output, falling back to a fixed template if any number doesn't match.
 
 How well the meter reader works, failures included, is measured in `eval/` and reported in
 `eval/results/`.

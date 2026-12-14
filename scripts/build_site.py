@@ -58,7 +58,6 @@ def meter_results() -> dict:
         ("Synthetic, all conditions", "synthetic_digit_rule", None, True),
         ("Synthetic farm bulk meters", "synthetic_digit_rule", "farm_bulk", True),
         ("Toloka household meters", "toloka", None, False),
-        ("Hangzhou word-wheel meters", "hangzhou", None, False),
     ]
     for label, key, tag, rule in plan:
         entry = data["datasets"].get(key, {})
