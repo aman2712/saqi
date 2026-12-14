@@ -3,188 +3,314 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saqi: a water meter on every farm worker's phone</title>
-  <meta name="description" content="Saqi reads a farm's well meter from a WhatsApp photo, compares the water pumped with what the palms needed, and tells the worker how long to run the pump.">
+  <title>Saqi: one photo of the water meter, one clear answer</title>
+  <meta name="description" content="Saqi helps desert farms in Al Dhafra stop wasting groundwater. A farm worker sends a photo of the well's water meter; Saqi reads it and says how long to run the pump today.">
+  <meta property="og:title" content="Saqi (ساقي): a water meter that talks back">
+  <meta property="og:description" content="Send a photo of the farm's water meter. Saqi reads it, works out what the palms needed today, and says how long to run the pump.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=c59d8700df">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700&display=swap">
+  <link rel="stylesheet" href="css/home.css?v=3">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="site-head">
-    <div class="wrap">
-      <a class="mark" href="index.html"><img src="assets/saqi-mark.svg" alt="" width="28" height="35"><span class="word">Saqi</span><span class="word-ar" lang="ar" dir="rtl">ساقي</span></a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="demo.html">Demo</a></li>
-          <li><a href="calculator.html">Calculator</a></li>
-          <li><a href="results.html">Results</a></li>
-          <li><a data-repo-root href="https://github.com/aman2712/saqi">Code</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip" href="#surface">Skip to content</a>
+
+  <!-- the borehole: a depth rail that is also the page's navigation -->
+  <nav class="bore" aria-label="Sections">
+    <div class="bore-pipe" aria-hidden="true"><div class="bore-fill"></div></div>
+    <ol>
+      <li><a href="#surface">Surface</a></li>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#try">Try it</a></li>
+      <li><a href="#farm">Your farm</a></li>
+      <li><a href="#trust">Trust</a></li>
+      <li><a href="#proof">Proof</a></li>
+    </ol>
+  </nav>
+
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Saqi, home">
+      <img src="assets/saqi-mark.svg" alt="" width="26" height="32">
+      <span class="brand-en">Saqi</span><span class="brand-ar" lang="ar" dir="rtl">ساقي</span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="demo.html">Week replay</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="results.html">Results</a>
+      <a data-repo-root href="https://github.com/aman2712/saqi">Code</a>
+    </nav>
   </header>
 
-  <main id="content">
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-text">
-          <h1>A water meter on every farm worker's phone.</h1>
-          <div>
-            <p class="lede">The worker sends a photo of the well meter on WhatsApp. Saqi reads it, compares the water pumped with what the palms needed, and replies with how long to run the pump.</p>
-            <div class="btn-row">
-              <a class="btn" href="demo.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>See it work</a>
-              <a class="btn quiet" href="calculator.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-calculator"/></svg>Try the calculator</a>
+  <main>
+    <!-- ============================== SURFACE ============================== -->
+    <section id="surface" class="layer surface">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Photograph the meter.<br>Know how long to run the pump.</h1>
+          <p class="lede">Farms in the desert of Al Dhafra pump groundwater every day, and nobody checks how much the palms actually needed. Saqi is a chat assistant: a farm worker sends a photo of the well's water meter, and Saqi replies in their language with today's pump time.</p>
+
+          <div class="meter-card" aria-label="Example: a meter reading turned into advice">
+            <div class="meter-face">
+              <span class="meter-label">Today's meter</span>
+              <div class="odo" id="hero-odo" aria-label="48,384 cubic metres"></div>
+              <span class="meter-unit">m³</span>
+            </div>
+            <svg class="meter-arrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12 H52 M42 3 L54 12 L42 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="meter-answer">
+              <span class="meter-label">Saqi says</span>
+              <strong id="hero-answer">Run the pump 4 h 41 min</strong>
+            </div>
+          </div>
+
+          <div class="cta">
+            <a class="btn" href="#try">Try it yourself</a>
+            <a class="btn ghost" href="#problem">Why it matters</a>
+          </div>
+        </div>
+
+        <figure class="video">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/2I-cRTJ548A?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=2I-cRTJ548A&amp;rel=0&amp;playsinline=1" title="Saqi demo video: a real chat with the bot" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <figcaption>The real bot, in a real chat. Tap the video for sound. <a href="https://youtube.com/shorts/2I-cRTJ548A">Open on YouTube</a></figcaption>
+        </figure>
+      </div>
+
+      <svg class="dunes" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150 C 180 90, 330 120, 470 140 S 760 70, 940 110 S 1260 150, 1440 100 V260 H0Z" fill="#E3B676"/>
+        <path d="M0 200 C 240 150, 420 190, 640 180 S 1000 130, 1200 170 S 1380 190, 1440 175 V260 H0Z" fill="#D69A55"/>
+        <g class="palms" fill="none" stroke="#2E5A3A" stroke-width="5" stroke-linecap="round">
+          <g transform="translate(150 168)"><path d="M0 0 C 3 -30 -3 -55 4 -82"/><path d="M4 -82 C -18 -94 -38 -88 -52 -72 M4 -82 C 24 -96 44 -90 58 -72 M4 -82 C -8 -102 -28 -108 -42 -102 M4 -82 C 16 -104 34 -108 48 -100 M4 -82 C 1 -100 5 -114 12 -120"/></g>
+          <g transform="translate(260 176) scale(.7)"><path d="M0 0 C 3 -30 -3 -55 4 -82"/><path d="M4 -82 C -18 -94 -38 -88 -52 -72 M4 -82 C 24 -96 44 -90 58 -72 M4 -82 C -8 -102 -28 -108 -42 -102 M4 -82 C 16 -104 34 -108 48 -100 M4 -82 C 1 -100 5 -114 12 -120"/></g>
+          <g transform="translate(1180 166) scale(.9)"><path d="M0 0 C 3 -30 -3 -55 4 -82"/><path d="M4 -82 C -18 -94 -38 -88 -52 -72 M4 -82 C 24 -96 44 -90 58 -72 M4 -82 C -8 -102 -28 -108 -42 -102 M4 -82 C 16 -104 34 -108 48 -100 M4 -82 C 1 -100 5 -114 12 -120"/></g>
+          <g transform="translate(1300 172) scale(.65)"><path d="M0 0 C 3 -30 -3 -55 4 -82"/><path d="M4 -82 C -18 -94 -38 -88 -52 -72 M4 -82 C 24 -96 44 -90 58 -72 M4 -82 C -8 -102 -28 -108 -42 -102 M4 -82 C 16 -104 34 -108 48 -100 M4 -82 C 1 -100 5 -114 12 -120"/></g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ============================== THE PROBLEM ============================== -->
+    <section id="problem" class="layer sand" aria-labelledby="problem-title">
+      <div class="sticky-wrap">
+        <div class="problem-grid">
+          <div class="problem-copy">
+            <h2 id="problem-title">The water under Liwa is running out.</h2>
+            <p>Under the Liwa Crescent, the water table fell by up to <strong>14 metres in 12 years</strong>. Keep scrolling to watch it drop.</p>
+            <ul class="facts" id="facts"></ul>
+          </div>
+
+          <figure class="section-cut" id="cut">
+            <svg viewBox="0 0 520 560" role="img" aria-labelledby="cut-title cut-desc">
+              <title id="cut-title">Cross-section of a farm well</title>
+              <desc id="cut-desc">A well goes down through sand into the aquifer. The water table drops by 14 metres over 12 years. Only the 14 metre drop is a measured value; other depths are illustrative.</desc>
+              <defs>
+                <pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1" fill="#7a4520" opacity=".35"/><circle cx="7" cy="8" r=".8" fill="#7a4520" opacity=".3"/></pattern>
+                <linearGradient id="aq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39C2D7"/><stop offset="1" stop-color="#0B3442"/></linearGradient>
+              </defs>
+              <rect x="0" y="40" width="520" height="520" fill="#C98845"/>
+              <path d="M0 150 C 140 140 300 160 520 146 V560 H0Z" fill="#B57638"/>
+              <path d="M0 290 C 160 280 320 300 520 286 V560 H0Z" fill="#9C612D"/>
+              <rect x="0" y="40" width="520" height="520" fill="url(#g1)"/>
+              <g id="cut-water" style="transform: translateY(0px)">
+                <rect x="0" y="200" width="520" height="420" fill="url(#aq)" opacity=".92"/>
+                <path id="cut-wave" d="M0 200 Q 32 192 65 200 T 130 200 T 195 200 T 260 200 T 325 200 T 390 200 T 455 200 T 520 200" fill="none" stroke="#B9F1FA" stroke-width="3"/>
+              </g>
+              <line x1="0" y1="200" x2="520" y2="200" stroke="#0B3442" stroke-width="2" stroke-dasharray="8 7"/>
+              <text x="14" y="190" class="cut-label">Water table, year 0</text>
+              <rect x="0" y="0" width="520" height="40" fill="#F4DDB2"/>
+              <line x1="0" y1="40" x2="520" y2="40" stroke="#5b3a1e" stroke-width="2"/>
+              <!-- well -->
+              <rect x="246" y="12" width="28" height="30" rx="3" fill="#1F150E"/>
+              <rect x="238" y="6" width="44" height="9" rx="2" fill="#2E6B45"/>
+              <line x1="252" y1="40" x2="252" y2="540" stroke="#1F150E" stroke-width="4"/>
+              <line x1="268" y1="40" x2="268" y2="540" stroke="#1F150E" stroke-width="4"/>
+              <g stroke="#1F150E" stroke-width="2"><line x1="252" y1="500" x2="268" y2="500"/><line x1="252" y1="512" x2="268" y2="512"/><line x1="252" y1="524" x2="268" y2="524"/></g>
+              <!-- dimension -->
+              <g id="cut-dim">
+                <line x1="330" y1="200" x2="330" y2="200" id="cut-dim-line" stroke="#F1ECE2" stroke-width="3"/>
+              </g>
+            </svg>
+            <div class="cut-readout" aria-live="off">
+              <div><span class="big" id="cut-drop">0</span><span class="u">m lower</span></div>
+              <div><span class="big" id="cut-year">0</span><span class="u">years later</span></div>
+            </div>
+            <figcaption>Only the 14 m drop is measured (<a id="drop-src" href="https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi">EAD Groundwater Atlas, via Khaleej Times</a>). Other depths are drawn for illustration.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TRY IT ============================== -->
+    <section id="try" class="layer ochre" aria-labelledby="try-title">
+      <div class="section-head">
+        <h2 id="try-title">Send Saqi a meter photo.</h2>
+        <p>Tap a photo to send it. You'll see what Saqi does with it, step by step, and the reply the farm worker gets. Start with yesterday's meter, then send today's.</p>
+      </div>
+
+      <div class="sim">
+        <div class="sim-work">
+          <div class="tray" role="group" aria-label="Photos you can send">
+            <button class="shot" data-photo="day0"><img src="assets/demo/web/meter_day0.webp" alt="" width="160" height="120"><span>Yesterday's meter</span></button>
+            <button class="shot" data-photo="day1"><img src="assets/demo/web/meter_day1.webp" alt="" width="160" height="120"><span>Today's meter</span></button>
+            <button class="shot" data-photo="glare"><img src="assets/demo/web/meter_glare.webp" alt="" width="160" height="120"><span>A photo with glare</span></button>
+          </div>
+
+          <div class="lab" id="lab" aria-live="polite">
+            <div class="lab-photo">
+              <img id="lab-img" src="assets/demo/web/meter_day0.webp" alt="" width="640" height="480">
+              <div class="beam" aria-hidden="true"></div>
+              <p class="lab-idle" id="lab-idle">Pick a photo above.</p>
+            </div>
+            <div class="lab-steps">
+              <div class="lab-step" data-step="read">
+                <h3>Reads the number wheels</h3>
+                <div class="odo small" id="lab-odo"></div>
+                <p id="lab-read" class="muted"></p>
+              </div>
+              <div class="lab-step" data-step="check">
+                <h3>Checks it makes sense</h3>
+                <ul class="checks" id="lab-checks"></ul>
+              </div>
+              <div class="lab-step" data-step="calc">
+                <h3>Works out today's water</h3>
+                <p id="lab-calc" class="muted"></p>
+              </div>
             </div>
           </div>
         </div>
 
-        <figure class="aquifer" id="aquifer">
-          <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="aq-title aq-desc">
-            <title id="aq-title">Cross-section of a Liwa farm well and the aquifer below it</title>
-            <desc id="aq-desc">Sand layers under date palms and a well. The water table has dropped from its earlier level, shown as a dashed line, to a level 14 metres lower. Under the Liwa Crescent, the water table fell by up to 14 metres in 12 years.</desc>
-            <defs>
-              <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="3" r="0.9" fill="#b8a679" opacity="0.5"/>
-                <circle cx="7" cy="7" r="0.7" fill="#b8a679" opacity="0.4"/>
-              </pattern>
-              <clipPath id="ground"><rect x="0" y="118" width="1200" height="342"/></clipPath>
-            </defs>
+        <div class="phone chat">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="chat-head"><img src="assets/saqi-mark.svg" alt="" width="22" height="27"><div><strong>Saqi</strong><span>water helper</span></div></div>
+            <div class="chat-log" id="chat" aria-live="polite">
+              <div class="bubble in">👋 Hello! I'm Saqi. Send me a photo of your water meter each day and I'll tell you how long to run the pump.</div>
+            </div>
+            <div class="chat-actions" id="chat-actions"></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">This replays what the real meter reader returned for these photos. The photos are synthetic images we made; the farm is a demo farm (200 date palms at Mezaira'a, drip irrigation, pump 15 m³/h, well water 6 dS/m).</p>
+    </section>
 
-            <!-- sky is the page; ground and strata -->
-            <g clip-path="url(#ground)">
-              <rect x="0" y="118" width="1200" height="342" fill="#ECE3CF"/>
-              <path d="M0 175 C 200 165, 380 188, 600 178 S 1000 166, 1200 180 V 460 H 0 Z" fill="#E4D8BD"/>
-              <path d="M0 250 C 220 240, 420 262, 640 252 S 1020 240, 1200 256 V 460 H 0 Z" fill="#DCCDAE"/>
-              <path d="M0 345 C 240 335, 460 356, 660 348 S 1010 336, 1200 350 V 460 H 0 Z" fill="#D3C29F"/>
-              <rect x="0" y="118" width="1200" height="342" fill="url(#grain)"/>
-            </g>
-            <line x1="0" y1="118" x2="1200" y2="118" stroke="#8C7F62" stroke-width="2"/>
+    <!-- ============================== YOUR FARM ============================== -->
+    <section id="farm" class="layer clay" aria-labelledby="farm-title">
+      <div class="section-head">
+        <h2 id="farm-title">How much does your farm need today?</h2>
+        <p>Move the sliders. Saqi uses <span id="et0-text">today's weather at Mezaira'a</span>, the crop's water use from the FAO method farm engineers use, and extra water to wash salt away from the roots.</p>
+      </div>
 
-            <!-- water table, then (dashed, stays) -->
-            <line x1="0" y1="226" x2="1200" y2="226" stroke="#17659F" stroke-width="2.5" stroke-dasharray="10 8"/>
-            <text class="t-water" x="640" y="214">Water table, then</text>
+      <div class="farm">
+        <form class="controls" id="farm-form" onsubmit="return false">
+          <label class="ctl">
+            <span class="ctl-top"><span>Date palms</span><output id="o-palms">200</output></span>
+            <input type="range" id="palms" min="20" max="2000" step="10" value="200">
+          </label>
+          <label class="ctl">
+            <span class="ctl-top"><span>Well water salt (EC)</span><output id="o-ecw">6 dS/m</output></span>
+            <input type="range" id="ecw" min="0" max="20" step="0.5" value="6">
+          </label>
+          <label class="ctl">
+            <span class="ctl-top"><span>Water you pump in a day</span><output id="o-pumped">150 m³</output></span>
+            <input type="range" id="pumped" min="0" max="400" step="5" value="150">
+          </label>
+          <fieldset class="ctl seg">
+            <legend>Irrigation</legend>
+            <label><input type="radio" name="irr" value="drip" checked><span>Drip</span></label>
+            <label><input type="radio" name="irr" value="bubbler"><span>Bubbler</span></label>
+            <label><input type="radio" name="irr" value="flood"><span>Flood</span></label>
+          </fieldset>
+          <p class="muted small" id="et0-status">Getting today's weather…</p>
+        </form>
 
-            <!-- water table, now (sinks on load) -->
-            <g class="wt-now" style="--rise:-90px">
-              <rect x="0" y="316" width="1200" height="150" fill="#C7DBEC"/>
-              <rect x="0" y="316" width="1200" height="150" fill="url(#grain)" opacity="0.6"/>
-              <line x1="0" y1="316" x2="1200" y2="316" stroke="#17659F" stroke-width="3.5"/>
-              <text class="t-water" x="640" y="344">Water table, now</text>
-            </g>
-
-            <!-- the well -->
-            <rect x="586" y="80" width="28" height="38" rx="3" fill="#1C2620"/>
-            <rect x="577" y="74" width="46" height="10" rx="2" fill="#1E5B3A"/>
-            <line x1="593" y1="118" x2="593" y2="432" stroke="#1C2620" stroke-width="3"/>
-            <line x1="607" y1="118" x2="607" y2="432" stroke="#1C2620" stroke-width="3"/>
-            <line x1="593" y1="392" x2="607" y2="392" stroke="#1C2620" stroke-width="2"/>
-            <line x1="593" y1="404" x2="607" y2="404" stroke="#1C2620" stroke-width="2"/>
-            <line x1="593" y1="416" x2="607" y2="416" stroke="#1C2620" stroke-width="2"/>
-            <!-- irrigation line to the palms -->
-            <path d="M614 104 H 1100" fill="none" stroke="#17659F" stroke-width="2.5"/>
-            <path d="M586 104 H 100" fill="none" stroke="#17659F" stroke-width="2.5"/>
-
-            <!-- date palms -->
-            <g stroke="#1E5B3A" stroke-width="3.5" stroke-linecap="round" fill="none">
-              <g transform="translate(180 118)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
-              <g transform="translate(330 118) scale(0.86)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
-              <g transform="translate(450 118) scale(0.72)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
-              <g transform="translate(760 118) scale(0.8)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
-              <g transform="translate(900 118)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
-              <g transform="translate(1040 118) scale(0.9)"><path d="M0 0 C 2 -30, -2 -55, 3 -78"/><path d="M3 -78 C -20 -90, -38 -84, -50 -70 M3 -78 C 22 -92, 42 -86, 54 -70 M3 -78 C -8 -98, -26 -104, -38 -100 M3 -78 C 14 -100, 32 -104, 44 -98 M3 -78 C 0 -96, 4 -110, 10 -116"/></g>
-            </g>
-
-            <!-- the measurement: a dimension bracket -->
-            <g class="dim">
-              <line x1="545" y1="226" x2="545" y2="316" stroke="#1C2620" stroke-width="2"/>
-              <line x1="535" y1="226" x2="555" y2="226" stroke="#1C2620" stroke-width="2"/>
-              <line x1="535" y1="316" x2="555" y2="316" stroke="#1C2620" stroke-width="2"/>
-              <text class="t-big" x="526" y="268" text-anchor="end" id="aq-drop">−14 m</text>
-              <text class="t-label" x="526" y="294" text-anchor="end" id="aq-years">in 12 years</text>
-            </g>
-          </svg>
-          <figcaption>
-            <span id="aq-caption">Liwa Crescent: the water table fell by up to 14 m in 12 years. Only the drop is a measured value; the other depths in the drawing are illustrative.</span>
-            <a id="aq-source" href="https://www.khaleejtimes.com/nation/abu-dhabi/groundwater-atlas-to-help-conservation-in-abu-dhabi">Source: EAD Groundwater Atlas, via Khaleej Times</a>
-          </figcaption>
-        </figure>
+        <div class="farm-out">
+          <div class="grove" id="grove" aria-hidden="true"></div>
+          <div class="tanks">
+            <div class="tank" aria-hidden="true">
+              <div class="tank-fill need" id="t-need"></div>
+              <div class="tank-fill pumped" id="t-pumped"></div>
+            </div>
+            <dl class="tank-legend">
+              <div><dt><i class="sw need"></i>Palms need today</dt><dd id="r-need">–</dd></div>
+              <div><dt><i class="sw pumped"></i>You pump</dt><dd id="r-pumped">–</dd></div>
+            </dl>
+          </div>
+          <div class="verdict">
+            <p class="verdict-line" id="r-verdict" aria-live="polite">–</p>
+            <p class="pump-time"><span>Run the pump</span><strong id="r-run">–</strong><span class="muted small">with a 15 m³/h pump</span></p>
+            <p class="muted small" id="r-salt"></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="problem-title">
-      <div class="wrap">
-        <h2 id="problem-title">The problem</h2>
-        <p class="section-intro">Farms in Al Dhafra pump from a shrinking, increasingly salty aquifer, and most have no way to check how much they pump against what the palms need.</p>
-        <ul class="facts" id="facts"></ul>
+    <!-- ============================== TRUST ============================== -->
+    <section id="trust" class="layer deep" aria-labelledby="trust-title">
+      <div class="section-head">
+        <h2 id="trust-title">The AI never makes up a number.</h2>
+        <p>An AI model writes the friendly wording. But it never sees the numbers: it writes blanks, and Saqi's tested calculation fills them in. Then a guard checks every number in the message. If the AI slipped in a number of its own, the message is thrown away and a fixed, checked message goes out instead.</p>
       </div>
-    </section>
 
-    <section class="band" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">How Saqi works</h2>
-        <p class="section-intro">One photo a day. The language model only reads the digits and writes the reply; every number in the reply comes from a tested calculation.</p>
-        <ol class="flow">
-          <li class="planned">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-camera"/></svg>
-            <h3>Photo</h3>
-            <p>The worker photographs the well meter and sends it on WhatsApp.</p>
-            <span class="status planned"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-circle-dashed"/></svg>Planned for the pilot</span>
-            <span class="who">WhatsApp connection</span>
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-scan-text"/></svg>
-            <h3>Reading</h3>
-            <p>A vision model reads the counter. Rules check it against yesterday, the pump and the meter's digit count.</p>
-            <span class="status built"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Built and tested</span>
-            <span class="who">Meter reader and validation</span>
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-droplets"/></svg>
-            <h3>Water need</h3>
-            <p>Today's crop need from FAO-56 and live weather, plus the extra water that flushes salt.</p>
-            <span class="status built"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Built and tested</span>
-            <span class="who">Water-need engine</span>
-          </li>
-          <li class="planned">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-message-square-text"/></svg>
-            <h3>Advice</h3>
-            <p>A reply in the worker's language with today's pump time, and a weekly summary for the owner.</p>
-            <span class="status planned"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-circle-dashed"/></svg>Planned for the pilot</span>
-            <span class="who">Advisor agent</span>
-          </li>
+      <div class="guard">
+        <div class="guard-toggle" role="group" aria-label="Choose what the AI writes">
+          <button class="pill" data-draft="honest" aria-pressed="true">An honest draft</button>
+          <button class="pill" data-draft="liar" aria-pressed="false">A draft that invents a number</button>
+        </div>
+        <ol class="guard-steps" id="guard">
+          <li><h3>The AI writes, with blanks</h3><p class="draft" id="g-draft"></p></li>
+          <li><h3>Saqi fills the blanks</h3><p class="draft" id="g-filled"></p></li>
+          <li><h3>The guard checks every number</h3><p class="draft" id="g-check"></p></li>
+          <li><h3>The farm worker gets</h3><p class="draft final" id="g-final"></p></li>
         </ol>
+        <button class="btn" id="g-run">Run the guard</button>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="proof-title">
-      <div class="wrap">
-        <h2 id="proof-title">Proof so far</h2>
-        <p class="section-intro">Measured, not promised. Each number below is read from the project's results files when this page loads, and links to its evidence.</p>
-        <ul class="readouts" id="readouts" aria-live="polite"></ul>
+    <!-- ============================== PROOF ============================== -->
+    <section id="proof" class="layer aquifer" aria-labelledby="proof-title">
+      <div class="section-head">
+        <h2 id="proof-title">Tested, not promised.</h2>
+        <p>Every number here comes from the project's own results files, and each one links to its evidence.</p>
+      </div>
+      <ul class="proof" id="proof-list"></ul>
+
+      <div class="status">
+        <div>
+          <h3>Working today</h3>
+          <ul class="ticks">
+            <li>A chat bot on Telegram and WhatsApp, in English, Arabic and Hindi</li>
+            <li>Meter photo reading, with checks and a confirm step</li>
+            <li>Gallon and litre meters converted to m³</li>
+            <li>Daily water need from live weather, with salt flushing</li>
+            <li>Salinity from a typed EC value or an EC meter photo</li>
+            <li>The number guard, in all three languages</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Next</h3>
+          <ul class="dashes">
+            <li>A pilot on 3 to 5 real farms in Al Dhafra</li>
+            <li>Voice replies, and Urdu, Bengali and Malayalam</li>
+            <li>A weekly summary for the farm owner</li>
+            <li>A salinity map built from farms' own EC readings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="more">
+        <a class="card-link" href="demo.html"><strong>Replay a farm's week</strong><span>Eight days of meter photos and replies</span></a>
+        <a class="card-link" href="calculator.html"><strong>Open the full calculator</strong><span>Every step of the water maths, shown</span></a>
+        <a class="card-link" href="results.html"><strong>Read the results</strong><span>Accuracy, failures and costs</span></a>
+        <a class="card-link" data-repo-root href="https://github.com/aman2712/saqi"><strong>Read the code</strong><span>Open source on GitHub, MIT licence</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <div>
-        <h2>About</h2>
-        <p>By Md Aman Khan, a solo entry in Tatweer Hackathon Edition 2, Track 1: Environment (Al Dhafra).</p>
-        <p><a data-repo-root href="https://github.com/aman2712/saqi">Source code on GitHub</a>, MIT licence.</p>
-      </div>
-      <div>
-        <h2>Data and licences</h2>
-        <p>Weather: Open-Meteo (CC BY 4.0). Satellite ET: FAO WaPOR v3 (CC BY-NC-SA 3.0 IGO). Liwa well locations: Bărbulescu et al. 2020 (CC BY 3.0). Well-survey results: aggregate metrics only, from EAD's 2017–18 baseline (CC BY-NC-ND 4.0). Meter photos: our own synthetic images. Icons: Lucide (ISC).</p>
-      </div>
-    </div>
+  <footer class="foot">
+    <p>Saqi is a solo entry by Md Aman Khan in Tatweer Hackathon Edition 2, Track 1: Environment (Al Dhafra).</p>
+    <p class="small">Weather: Open-Meteo (CC BY 4.0). Crop water use: FAO-56. Salt tolerance: FAO-29. Meter photos on this page: our own synthetic images. The AI tools used to build Saqi are declared in <a data-repo-path="AI_TOOLS.md" href="https://github.com/aman2712/saqi/blob/main/AI_TOOLS.md">AI_TOOLS.md</a>.</p>
   </footer>
 
-  <script type="module" src="js/home.js?v=5ea6c7e7e8"></script>
+  <script type="module" src="js/home.js?v=2"></script>
 </body>
 </html>
