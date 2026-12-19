@@ -64,12 +64,9 @@ def strip_to_png(data: bytes) -> bytes:
 
 
 @contextlib.contextmanager
-def downloaded_image(url: str, auth: tuple[str, str] | None, max_bytes: int,
-                     client: httpx.Client | None = None) -> Iterator[Path]:
+def temporary_png(data: bytes) -> Iterator[Path]:
     """Yield a temporary, metadata-free PNG of the photo; delete it when the block exits."""
-    data = fetch_bytes(url, auth, max_bytes, client=client)
     png = strip_to_png(data)
-    del data
     fd, name = tempfile.mkstemp(prefix="saqi_", suffix=".png")
     path = Path(name)
     try:
@@ -79,3 +76,11 @@ def downloaded_image(url: str, auth: tuple[str, str] | None, max_bytes: int,
     finally:
         with contextlib.suppress(FileNotFoundError):
             path.unlink()
+
+
+@contextlib.contextmanager
+def downloaded_image(url: str, auth: tuple[str, str] | None, max_bytes: int,
+                     client: httpx.Client | None = None) -> Iterator[Path]:
+    """Download a photo, then as `temporary_png`."""
+    with temporary_png(fetch_bytes(url, auth, max_bytes, client=client)) as path:
+        yield path

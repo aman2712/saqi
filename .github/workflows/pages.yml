@@ -36,6 +36,8 @@ jobs:
 
       - name: Rebuild site data from the repo
         run: uv run python scripts/build_site.py
+        env:
+          SAQI_CHAT_API: ${{ vars.SAQI_CHAT_API }} # live chat server, see docs/web_chat.md
         # GITHUB_REPOSITORY and GITHUB_REF_NAME set the "source" links automatically.
 
       - uses: actions/setup-node@v4

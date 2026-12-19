@@ -22,4 +22,6 @@ SOFTWARE.
 
 This licence covers the code in this repository only. Third-party datasets used in the
 evaluation (Toloka Water Meters, CC BY-NC-ND 4.0)
-keep their own licences and are not included here.
+keep their own licences and are not included here. The photo
+site/assets/demo/sample_meter.jpg is by Satirdan kahraman (Wikimedia Commons), cropped, and is
+licensed CC BY-SA 4.0.

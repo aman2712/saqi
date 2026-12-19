@@ -80,6 +80,7 @@ flowchart LR
 | Satellite water-use check | `eval/et_validation/wapor_cog.py` | Built and run, results below |
 | Constants and their sources | `docs/assumptions.md` | Every number has a source |
 | Chat bot (WhatsApp, Telegram) | `saqi/bot/` (channels, conversation, storage, grounding guard), `saqi/bot/strings/*.yaml` | Built; automated tests, and two Telegram sessions with people ([reports](docs/testing/TESTING.md)) |
+| Live chat on the website | `saqi/bot/web.py`, `site/live.html` | Built, tested locally; hosting steps in [docs/web_chat.md](docs/web_chat.md) |
 | EC meter reader | `saqi/ec_reader.py` | Built, unit-tested (not yet evaluated on real EC meter photos) |
 | Bot scripts | `scripts/run_bot.sh`, `scripts/fake_whatsapp.py`, `scripts/session_stats.py`, `scripts/export_transcripts.py`, `scripts/i18n_review.py` | Built |
 
@@ -492,6 +493,7 @@ Third-party datasets and generated images stay out of git (`.gitignore`), and se
 | Bărbulescu, Nazzal & Howari (2020), *Water* 12(10):2816, [doi:10.3390/w12102816](https://doi.org/10.3390/w12102816) | 41 Liwa well locations (Table 1) | CC BY 3.0 | Yes: `data_sources/liwa_wells/`, with `SOURCE.md` (attribution, flags) |
 | EAD Groundwater Quality Baseline Study 2017–18, via Batarseh et al. (2021), *Data in Brief*, [PMC8455979](https://pmc.ncbi.nlm.nih.gov/articles/PMC8455979/) | 145 wells with EC; salinity-map test | CC BY-NC-ND 4.0 | No. `data_sources/ead_baseline/ead_baseline.py` downloads it locally; only aggregate metrics are committed |
 | EAD GroundwaterSalinity2016, Abu Dhabi SDI open-data MapServer, layer 165 | Not used | "For use by Abu Dhabi government entities only" | No, and never queried |
+| [Izsu sayacı.jpg](https://commons.wikimedia.org/wiki/File:Izsu_sayac%C4%B1.jpg) by Satirdan kahraman, Wikimedia Commons | Sample meter photo in the live chat | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Yes, cropped and resized: `site/assets/demo/sample_meter.jpg` (same licence) |
 | Toloka Water Meters (Kaggle) | Meter-reader evaluation | CC BY-NC-ND 4.0 | No (download script) |
 | Open-Meteo forecast and archive APIs | ET0 for the engine and the satellite check | CC BY 4.0 | One saved test response (`tests/fixtures/`) |
 | FAO WaPOR v3, L2-AETI-D and L1-RET-D (public Cloud-Optimised GeoTIFFs) | Satellite water-use check | CC BY-NC-SA 3.0 IGO | No raw data. Aggregates in `eval/results/et_validation.*` carry the attribution and the same licence |

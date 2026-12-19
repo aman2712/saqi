@@ -1,0 +1,11 @@
+# The web chat needs only saqi/ and the dependency files (docs/web_chat.md)
+/.github
+/.cache
+/.venv
+/data
+/data_sources
+/docs
+/eval
+/scripts
+/site
+/tests

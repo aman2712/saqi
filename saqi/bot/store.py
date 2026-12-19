@@ -82,12 +82,13 @@ def normalize_phone(raw: str) -> str:
 def phone_hash(raw_phone: str, salt: str) -> str:
     """SHA-256 of salt + normalised sender, hex. The sender itself is never stored.
 
-    `raw_phone` is a phone number (WhatsApp) or "telegram:<user id>". The Telegram form keeps
-    its prefix so an id can never collide with a phone number.
+    `raw_phone` is a phone number (WhatsApp), "telegram:<user id>" or "web:<name>". The last two
+    keep their prefix so they can never collide with a phone number.
     """
     if not salt:
         raise ValueError("a salt is required to hash phone numbers")
-    sender = raw_phone if raw_phone.startswith("telegram:") else normalize_phone(raw_phone)
+    keep = raw_phone.startswith(("telegram:", "web:"))
+    sender = raw_phone if keep else normalize_phone(raw_phone)
     return hashlib.sha256((salt + sender).encode("utf-8")).hexdigest()
 
 
