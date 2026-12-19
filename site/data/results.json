@@ -506,19 +506,5 @@
    "12": 0.6819084573962622
   },
   "kc_mid_fao56": 0.95
- },
- "limitations": [
-  "The meter reader has been tested on household meters from Russia (Toloka) and on synthetic images, including synthetic farm bulk meters, but not on photos of real bulk meters on UAE farm wells.",
-  "The salinity map was tested on 2017–18 wells, not current readings, and its intervals are a bit too narrow (79–84 % coverage where 90 % is the target). Public well data can't predict one farm's salinity. The map only becomes useful once farm readings build up.",
-  "The crop-need estimate hasn't been checked against measured water use. WaPOR confirms the weather input but can't see Liwa's farms, so the crop factor still comes from FAO-56. The pilot's metered pumping will be the real test.",
-  "The digit-count rule only works once a farm has confirmed its first reading.",
-  "Real Al Dhafra farm meters will be tested during the pilot (13–19 Dec 2026).",
-  "Constants marked `verified: false` in `saqi/data/crops.yaml` still need checking, and so does the source of the drip leaching formula (see `docs/assumptions.md`).",
-  "The crop factors (Kc) come from FAO-56 Table 12, which assumes a sub-humid climate. I haven't adjusted them for Liwa's dry, windy conditions yet. The engine also assumes full ground cover, no rain and default irrigation efficiencies.",
-  "I made the synthetic images myself. Good scores on them show the pipeline works, not that it will work in the field.",
-  "The bot runs on a laptop and only answers while it is on. Voice notes get a \"please type\" reply. The EC-meter photo reader hasn't been evaluated on real EC meters, so every photo-read EC value is confirmed by the farm before it is used.",
-  "A farm that skips the pump-flow question gets no pump times and no pump-capacity check.",
-  "Meter units other than m³, litres and US gallons aren't supported. Unit conversion has been checked on one real gallon-meter photo, not across a set of meters.",
-  "The Arabic and Hindi strings haven't been checked by native speakers yet (`docs/i18n_review.md`)."
- ]
+ }
 }

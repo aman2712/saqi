@@ -4,7 +4,7 @@
 
 - site/data/crops.json, site/data/defaults.json, site/test-vectors.json
   (via scripts/export_engine_vectors.py)
-- site/data/results.json      from eval/results/*.json and the README's Limitations section
+- site/data/results.json      from eval/results/*.json
 - site/data/diagram.mmd       the Mermaid diagram, copied from README.md
 - site/data/site_config.json  repo URL for "source" links (GITHUB_REPOSITORY in Actions)
 - site/assets/demo/web/*.webp  light display copies of the demo photos
@@ -124,28 +124,6 @@ def et_results() -> dict | None:
     }
 
 
-def readme_section(title: str) -> str:
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## )", text, flags=re.S | re.M)
-    if not m:
-        raise SystemExit(f"README section '{title}' not found")
-    return m.group(1).strip()
-
-
-def limitations() -> list[str]:
-    items, cur = [], []
-    for line in readme_section("Limitations").splitlines():
-        if line.startswith("- "):
-            if cur:
-                items.append(" ".join(cur))
-            cur = [line[2:].strip()]
-        elif line.strip():
-            cur.append(line.strip())
-    if cur:
-        items.append(" ".join(cur))
-    return items
-
-
 def diagram() -> str:
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     m = re.search(r"```mermaid\n(.*?)```", text, flags=re.S)
@@ -203,7 +181,6 @@ def main(argv: list[str] | None = None) -> int:
                 "meter_reader": meter_results(),
                 "salinity_map": salinity_results(),
                 "et_validation": et_results(),
-                "limitations": limitations(),
             },
             indent=1,
             ensure_ascii=False,

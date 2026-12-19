@@ -248,11 +248,4 @@ if (et) {
 
 keepUnits(findingsBox);
 
-// Limitations, from the README
-const ul = document.getElementById("limits");
-for (const item of res.limitations) {
-  const li = el("li");
-  item.split(/`([^`]+)`/).forEach((part, i) => li.append(i % 2 ? el("code", {}, part) : part));
-  ul.append(li);
-}
 wireRepoLinks();
