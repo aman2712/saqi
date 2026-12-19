@@ -158,7 +158,8 @@ API responses are cached in `.cache/saqi/`, so running the same sample again cos
 ## The chat bot
 
 A farm worker talks to Saqi in a chat app. On WhatsApp, the bot runs on a laptop (FastAPI + uvicorn) behind a
-temporary public tunnel and uses the Twilio WhatsApp Sandbox.
+temporary public tunnel and uses the Twilio WhatsApp Sandbox. The same bot also answers in the
+chat on the [website](https://aman2712.github.io/saqi/live.html), hosted separately on Vercel.
 
 ```mermaid
 sequenceDiagram
@@ -452,8 +453,9 @@ says "For use by Abu Dhabi government entities only", so Saqi neither queries no
   no rain and default irrigation efficiencies.
 - I made the synthetic images myself. Good scores on them show the pipeline works, not that it
   will work in the field.
-- The bot runs on a laptop and only answers while it is on. Voice notes get a "please type"
-  reply. The EC-meter photo reader hasn't been evaluated on real EC meters, so every
+- The WhatsApp and Telegram bots run on a laptop and only answer while it is on. The chat on
+  the website runs on Vercel's free plan and is always available, within its usage limits
+  ([docs/web_chat.md](docs/web_chat.md)). Voice notes get a "please type" reply. The EC-meter photo reader hasn't been evaluated on real EC meters, so every
   photo-read EC value is confirmed by the farm before it is used.
 - A farm that skips the pump-flow question gets no pump times and no pump-capacity check.
 - Meter units other than m³, litres and US gallons aren't supported. Unit conversion has been
