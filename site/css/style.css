@@ -1,34 +1,32 @@
-/* Saqi: "a field instrument for desert farms". Tokens and rules are explained in DESIGN.md.
+/* Saqi's inner pages: calculator, week replay, results. They share the home page's world: the
+   heading sits in the desert sky, the content on sand, the footer in the aquifer (DESIGN.md).
    Colour carries meaning: palm = Saqi, water = water quantities, salt = salinity. */
 
-/* Metric-matched fallbacks, so the swap to IBM Plex does not shift the layout. */
-@font-face { font-family: "Plex Sans Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 104%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
-@font-face { font-family: "Plex Serif Fallback"; src: local("Georgia"), local("Times New Roman");
-  size-adjust: 104%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
-
 :root {
-  --paper: #F7F4EC;
-  --card: #FFFDF8;
-  --sand: #ECE3CF;
-  --sand-2: #E0D3B6;
-  --sand-3: #CFBD97;
-  --ink: #1C2620;
-  --ink-2: #4B524A;
+  --sky: #F4DDB2;
+  --sky-2: #F8E9CB;
+  --dune: #E3B676;
+  --aquifer: #072631;
+  --foam: #F1ECE2;
+  --paper: #FCF6E9;
+  --card: #FFFFFF;
+  --sand: #F4E4C4;
+  --ink: #1F150E;
+  --ink-2: #5B4838;
   --palm: #1E5B3A;
   --palm-dark: #154229;
-  --palm-tint: #E2EBDF;
-  --water: #17659F;
-  --water-tint: #DDEAF4;
-  --salt: #86560A;
-  --salt-tint: #F4E6CB;
-  --line: #D9CFB8;
-  --rule: #8C7F62;
+  --palm-tint: #E3EFE0;
+  --water: #0B6F86;
+  --water-tint: #D3EFF4;
+  --salt: #8E4F22;
+  --salt-tint: #F6E3CB;
+  --line: #E8D5B2;
+  --rule: #8F7148;
 
-  --serif: "IBM Plex Serif", "Plex Serif Fallback", Georgia, serif;
-  --sans: "IBM Plex Sans", "Plex Sans Fallback", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --arabic: "IBM Plex Sans Arabic", "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --serif: "Big Shoulders Display", "Arial Narrow", sans-serif-condensed, Impact, sans-serif; /* display */
+  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+  --arabic: "Noto Sans Arabic", "Geeza Pro", sans-serif;
   --deva: "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
 
   /* major third from 17px */
@@ -40,9 +38,9 @@
   --s4: 2.6rem;      /* 41.5px */
 
   --gap: 1.5rem;
-  --wrap: 1120px;
+  --wrap: 1180px;
   --measure: 68ch;
-  --radius: 6px;
+  --radius: 14px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +50,6 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 400 var(--s0)/1.6 var(--sans);
-  font-variant-numeric: tabular-nums;
 }
 img, svg { max-inline-size: 100%; block-size: auto; }
 a { color: var(--palm); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -69,7 +66,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 
 [lang="ar"] { font-family: var(--arabic); font-size: 1.1em; line-height: 1.9; }
 [lang="hi"] { font-family: var(--deva); line-height: 1.8; }
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num { white-space: nowrap; }
 .water { color: var(--water); }
 .salt { color: var(--salt); }
 
@@ -340,3 +337,64 @@ figure.plot { margin: 0; }
 .chain .val { white-space: nowrap; }
 /* reserve room for the results until the script has drawn them, so nothing below jumps */
 .note-layout:empty { min-block-size: 160vh; }
+
+/* ---------- the shared world: sky, dunes, sand, aquifer ---------- */
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: 0; }
+h1 { font-size: clamp(2.9rem, 6.4vw, 5.2rem); font-weight: 900; line-height: .92; letter-spacing: -0.01em; max-inline-size: 18ch; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+
+.site-head { border: 0; background: none; position: relative; z-index: 1; }
+.verdict .big, .chain .val, .headline { font-variant-numeric: tabular-nums; }
+.site-head .wrap { padding-block: 1.1rem 0; }
+.mark .word { font: 800 1.7rem/1 var(--serif); }
+.mark .word-ar { font: 700 1.15rem/1 "Noto Kufi Arabic", "Geeza Pro", sans-serif; color: var(--ink); opacity: .8; }
+.site-nav a { font-weight: 500; font-size: .95rem; }
+.site-nav a[aria-current="page"] { border-block-end-color: var(--ink); font-weight: 700; }
+.site-nav a:hover { border-block-end-color: currentColor; }
+
+.site-nav ul { align-items: center; }
+.site-nav .nav-chat { padding-inline: 1.1rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--sky-2); font-weight: 700; }
+
+.page-head { position: relative; isolation: isolate; padding-block: clamp(2rem, 5vw, 3.5rem) clamp(6.5rem, 11vw, 9.5rem); }
+.page-head::before, .page-head::after { content: ""; position: absolute; z-index: -1; inset-inline: calc(50% - 50vw); }
+.page-head::before { inset-block: -8rem 0; /* runs up behind the header */ background: radial-gradient(60vmax 30vmax at 82% 0%, rgba(255, 240, 200, .95), transparent 60%), linear-gradient(var(--sky-2), var(--sky)); }
+.page-head::after { inset-block-end: -1px; block-size: clamp(80px, 10vw, 140px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140' preserveAspectRatio='none'%3E%3Cpath d='M0 60C180 10 330 45 470 60S760 0 940 35s320 45 500-10v115H0Z' fill='%23E3B676'/%3E%3Cpath d='M0 100c240-45 420-5 640-15s360-50 560-12 180 22 240 8v59H0Z' fill='%23FCF6E9'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.page-head p { color: var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-inline-size: 58ch; }
+.page-head .note, .page-head .banner { background: rgba(255, 250, 238, .7); border: 2px solid var(--ink); border-radius: 18px; padding: .9rem 1.15rem; }
+.page-head .note p, .page-head .banner p { font-size: 1rem; }
+
+.btn { border-radius: 999px; }
+.inputs, .readout, .limits, .explain .now { border-radius: 22px; border-color: var(--line); padding: clamp(1.15rem, 2.4vw, 1.75rem); }
+.inputs legend, .limits h2, .verdict h2, .real h2, .explain h2 { font: 800 1.65rem/1 var(--serif); }
+.seg label:has(input:checked) { background: var(--ink); }
+select { appearance: none; padding-inline-end: 2.4rem;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231F150E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 1rem center / 12px 8px no-repeat; }
+.verdict .big { font: 900 clamp(2.6rem, 5vw, 4.2rem)/.95 var(--serif); color: var(--water); }
+.verdict.too-saline .big { color: var(--salt); }
+.chain .val { font: 800 1.6rem/1.1 var(--serif); }
+.finding .headline { font: 900 clamp(3.8rem, 6.4vw, 5.2rem)/.88 var(--serif); color: var(--water); letter-spacing: -0.01em; }
+.finding .headline .unit { font-size: .45em; font-weight: 800; color: var(--ink); }
+.finding h2 { font: 800 clamp(1.7rem, 3vw, 2.3rem)/1.02 var(--serif); }
+.finding { border-block-start-color: var(--line); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.finding:first-child { padding-block-start: 1rem; }
+.limits { border-block-start: 1px solid var(--line); }
+
+.stage .phone { padding: 0; border: 10px solid var(--ink); border-radius: 44px; background: #EFE6D6; }
+.phone-top { padding: 1rem 1.1rem .8rem; }
+.phone-top img { inline-size: 36px; block-size: 36px; padding: 5px; background: #fff; object-fit: contain; }
+.msg { border-radius: 14px; border-start-start-radius: 4px; background: #fff; box-shadow: 0 1px 1px rgba(31, 21, 14, .1); }
+.msg.farm { background: #D8F2C9; border-start-start-radius: 14px; border-start-end-radius: 4px; }
+.ctl { border-radius: 999px; }
+
+.site-foot { border: 0; background: var(--aquifer); color: rgba(241, 236, 226, .85); }
+.site-foot .wrap { padding-block: 3rem; }
+.site-foot h2 { font: 800 1.35rem/1 var(--serif); color: var(--foam); }
+.site-foot a, .site-foot a:hover { color: #B9F1FA; }
+.site-foot :focus-visible { outline-color: #39C2D7; box-shadow: none; }
+
+@media (max-width: 620px) {
+  .site-nav { inline-size: calc(100% + 2rem); margin-inline: -1rem; overflow-x: auto; scrollbar-width: none; }
+  .site-nav ul { flex-wrap: nowrap; padding-inline: 1rem; gap: 0 1.1rem; white-space: nowrap; }
+}

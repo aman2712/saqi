@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700&display=swap">
-  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/home.css?v=25a629b2bc">
 </head>
 <body>
   <a class="skip" href="#surface">Skip to content</a>
@@ -35,12 +35,15 @@
       <span class="brand-en">Saqi</span><span class="brand-ar" lang="ar" dir="rtl">ساقي</span>
     </a>
     <nav aria-label="Pages">
+      <a class="nav-chat" href="live.html">Live chat</a>
       <a href="demo.html">Week replay</a>
       <a href="calculator.html">Calculator</a>
       <a href="results.html">Results</a>
       <a data-repo-root href="https://github.com/aman2712/saqi">Code</a>
     </nav>
   </header>
+
+  <a class="chat-fab" id="chat-fab" href="live.html" hidden><svg aria-hidden="true"><use href="assets/icons.svg#i-message-square-text"/></svg>Chat with Saqi</a>
 
   <main>
     <!-- ============================== SURFACE ============================== -->
@@ -49,6 +52,11 @@
         <div class="hero-copy">
           <h1>Photograph the meter.<br>Know how long to run the pump.</h1>
           <p class="lede">Farms in the desert of Al Dhafra pump groundwater every day, and nobody checks how much the palms actually needed. Saqi is a chat assistant: a farm worker sends a photo of the well's water meter, and Saqi replies in their language with today's pump time.</p>
+
+          <div class="cta" id="hero-cta">
+            <a class="btn chat-btn" href="live.html"><svg aria-hidden="true"><use href="assets/icons.svg#i-message-square-text"/></svg>Chat with Saqi</a>
+            <p>The real bot, live in your browser. No sign‑up, and a sample photo is ready. <a href="#problem" style="white-space: nowrap">Why it matters</a></p>
+          </div>
 
           <div class="meter-card" aria-label="Example: a meter reading turned into advice">
             <div class="meter-face">
@@ -61,11 +69,6 @@
               <span class="meter-label">Saqi says</span>
               <strong id="hero-answer">Run the pump 4 h 41 min</strong>
             </div>
-          </div>
-
-          <div class="cta">
-            <a class="btn" href="#try">Try it yourself</a>
-            <a class="btn ghost" href="#problem">Why it matters</a>
           </div>
         </div>
 
@@ -190,6 +193,7 @@
           </div>
         </div>
       </div>
+      <p class="to-live"><a class="btn chat-btn" href="live.html"><svg aria-hidden="true"><use href="assets/icons.svg#i-message-square-text"/></svg>Now chat with the real bot</a><span>Send it your own meter photo.</span></p>
       <p class="note">This replays what the real meter reader returned for these photos. The photos are synthetic images we made; the farm is a demo farm (200 date palms at Mezaira'a, drip irrigation, pump 15 m³/h, well water 6 dS/m).</p>
     </section>
 
@@ -298,6 +302,7 @@
       </div>
 
       <div class="more">
+        <a class="card-link" href="live.html"><strong>Chat with the real bot</strong><span>Send a meter photo and get advice</span></a>
         <a class="card-link" href="demo.html"><strong>Replay a farm's week</strong><span>Eight days of meter photos and replies</span></a>
         <a class="card-link" href="calculator.html"><strong>Open the full calculator</strong><span>Every step of the water maths, shown</span></a>
         <a class="card-link" href="results.html"><strong>Read the results</strong><span>Accuracy, failures and costs</span></a>
@@ -311,6 +316,6 @@
     <p class="small">Weather: Open-Meteo (CC BY 4.0). Crop water use: FAO-56. Salt tolerance: FAO-29. Meter photos on this page: our own synthetic images. The AI tools used to build Saqi are declared in <a data-repo-path="AI_TOOLS.md" href="https://github.com/aman2712/saqi/blob/main/AI_TOOLS.md">AI_TOOLS.md</a>.</p>
   </footer>
 
-  <script type="module" src="js/home.js?v=2"></script>
+  <script type="module" src="js/home.js?v=62759f25b3"></script>
 </body>
 </html>

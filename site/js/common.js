@@ -100,6 +100,25 @@ export function keepUnits(root) {
   }
 }
 
+/** Meter wheels that roll into place. Returns a function that sets the digits ("?" = unread). */
+export function odometer(box, length) {
+  box.replaceChildren();
+  const wheels = [];
+  for (let i = 0; i < length; i++) {
+    const strip = el("div", { class: "strip" }, ...[..."0123456789"].map((d) => el("span", {}, d)));
+    const wheel = el("div", { class: "wheel" }, strip);
+    box.append(wheel);
+    wheels.push({ wheel, strip });
+  }
+  return (digits) => wheels.forEach(({ wheel, strip }, i) => {
+    const ch = digits[i] ?? "0";
+    wheel.classList.toggle("unknown", ch === "?");
+    const n = ch === "?" ? 0 : Number(ch);
+    strip.style.transitionDelay = reducedMotion() ? "0s" : `${i * 90}ms`;
+    strip.style.transform = `translateY(${-n * 10}%)`;
+  });
+}
+
 export const fmt = {
   num: (x, d = 1) => (x === null || x === undefined ? "–" : x.toLocaleString("en-US", {
     minimumFractionDigits: d, maximumFractionDigits: d })),

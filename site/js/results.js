@@ -9,7 +9,7 @@ const [res, cropsJson, defaults, vec, cfg] = await Promise.all([
 ]);
 const crops = indexCrops(cropsJson);
 const blob = (p) => `${cfg.blob_base}${p}`;
-const C = { palm: "#1E5B3A", water: "#17659F", salt: "#86560A", ink: "#1C2620", ink2: "#4B524A", line: "#D9CFB8", rule: "#8C7F62", tint: "#E2EBDF" };
+const C = { palm: "#1E5B3A", water: "#0B6F86", salt: "#8E4F22", ink: "#1F150E", ink2: "#5B4838", line: "#E8D5B2", rule: "#8F7148", tint: "#E3EFE0" };
 const pct1 = (x) => `${(x * 100).toFixed(1)}\u00a0%`;
 // Charts are drawn at their real width, so text stays about 13px on phones and desktops.
 const findingsBox = document.getElementById("findings");

@@ -1,6 +1,6 @@
 // Home page: a well you scroll down. Every number is computed in the browser by the same engine
 // as the bot (js/engine.js, checked against the Python engine), or read from the results files.
-import { el, keepUnits, loadJson, reducedMotion, siteConfig, wireRepoLinks } from "./common.js";
+import { el, keepUnits, loadJson, odometer, reducedMotion, siteConfig, wireRepoLinks } from "./common.js";
 import { EngineError, computeWaterNeed, indexCrops } from "./engine.js";
 
 const $ = (id) => document.getElementById(id);
@@ -22,25 +22,6 @@ const run = (et0, extra = {}) => computeWaterNeed({
   crop: crops[farm.crop], et0, irrigation: farm.irrigation, ecw: farm.ec_pen_value_dsm,
   palms: farm.palms, spacing: farm.spacing, pumpFlow: farm.pump_flow, ...extra }, defaults);
 
-// ---------------------------------------------------------------- odometer
-function odometer(box, length) {
-  box.replaceChildren();
-  const wheels = [];
-  for (let i = 0; i < length; i++) {
-    const strip = el("div", { class: "strip" }, ...[..."0123456789"].map((d) => el("span", {}, d)));
-    const wheel = el("div", { class: "wheel" }, strip);
-    box.append(wheel);
-    wheels.push({ wheel, strip });
-  }
-  return (digits) => wheels.forEach(({ wheel, strip }, i) => {
-    const ch = digits[i] ?? "0";
-    wheel.classList.toggle("unknown", ch === "?");
-    const n = ch === "?" ? 0 : Number(ch);
-    strip.style.transitionDelay = reducedMotion() ? "0s" : `${i * 90}ms`;
-    strip.style.transform = `translateY(${-n * 10}%)`;
-  });
-}
-
 // ---------------------------------------------------------------- hero
 const day1 = demo.photos.find((p) => p.day === 1);
 const todayEt0 = demo.et0.days[1].et0_mm;
@@ -49,6 +30,10 @@ $("hero-answer").textContent = `Run the pump ${hm(today.run_time_hours)}`;
 const heroOdo = odometer($("hero-odo"), day1.reader.raw_digits.length);
 heroOdo("0000000");
 requestAnimationFrame(() => setTimeout(() => heroOdo(day1.reader.raw_digits), 350));
+
+// keep the way into the chat on screen once the main button has scrolled away
+new IntersectionObserver(([e]) => { $("chat-fab").hidden = e.isIntersecting || e.boundingClientRect.top > 0; })
+  .observe($("hero-cta"));
 
 // ---------------------------------------------------------------- the problem
 const factList = $("facts");

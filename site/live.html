@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with Saqi, live</title>
+  <meta name="description" content="Talk to the real Saqi bot in your browser: send a water meter photo and find out how long to run the pump today.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/home.css?v=25a629b2bc">
+  <link rel="stylesheet" href="css/live.css?v=536b7b0963">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="well" id="well">
+    <!-- the cross-section: each step of the chat brings the water up -->
+    <div class="ground" aria-hidden="true">
+      <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 62 C 180 12, 330 44, 470 58 S 760 2, 940 36 S 1260 70, 1440 24 V120 H0Z" fill="#E3B676"/><path d="M0 92 C 240 48, 420 84, 640 76 S 1000 34, 1200 66 S 1380 84, 1440 72 V120 H0Z" fill="#B8743A"/></svg>
+      <div class="strata"></div>
+      <div class="water">
+        <svg class="wave back" viewBox="0 0 2880 40" preserveAspectRatio="none"><path d="M0 20 Q 180 0 360 20 T 720 20 T 1080 20 T 1440 20 T 1800 20 T 2160 20 T 2520 20 T 2880 20 V40 H0Z"/></svg>
+        <svg class="wave" viewBox="0 0 2880 40" preserveAspectRatio="none"><path d="M0 22 Q 120 6 240 22 T 480 22 T 720 22 T 960 22 T 1200 22 T 1440 22 T 1680 22 T 1920 22 T 2160 22 T 2400 22 T 2640 22 T 2880 22 V40 H0Z"/></svg>
+      </div>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="index.html" aria-label="Saqi, home">
+        <img src="assets/saqi-mark.svg" alt="" width="26" height="32">
+        <span class="brand-en">Saqi</span><span class="brand-ar" lang="ar" dir="rtl">ساقي</span>
+      </a>
+      <nav aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="live.html" aria-current="page">Live chat</a>
+        <a href="demo.html">Week replay</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="results.html">Results</a>
+        <a data-repo-root href="https://github.com/aman2712/saqi">Code</a>
+      </nav>
+    </header>
+
+    <main id="content" class="rig">
+      <div class="hello">
+        <h1>Ask the well.</h1>
+        <p>This is the real Saqi bot, the same one that runs on WhatsApp and Telegram. Send it a meter photo and it works out today's pump time from live weather.</p>
+      </div>
+
+      <section class="shaft" aria-label="Live chat with Saqi">
+        <div class="shaft-head" id="head">
+          <strong>Saqi</strong><span id="presence">Connecting…</span>
+          <button type="button" id="clear" disabled>Clear chat</button>
+        </div>
+        <div class="log" id="messages" role="log" aria-label="Messages" aria-live="polite" tabindex="0">
+          <div class="empty" id="empty">
+            <img src="assets/demo/sample_meter.jpg" alt="A brass water meter showing 00027 cubic metres" width="1200" height="900">
+            <div><h2>One photo is all it needs.</h2><p>No water meter nearby? Use this one.</p></div>
+          </div>
+        </div>
+        <p class="chat-status" id="status" role="status"></p>
+        <div class="chips" id="chips" role="group" aria-label="Quick replies"></div>
+        <form class="composer" id="composer">
+          <button type="button" id="attach" aria-label="Send a photo" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-camera"/></svg></button>
+          <input type="file" id="file" accept="image/*" hidden>
+          <input type="text" id="text" aria-label="Message" placeholder="Message Saqi" maxlength="500" autocomplete="off" dir="auto" disabled>
+          <button type="submit" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <noscript><p class="chat-status">The live chat needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="gauge-card" aria-labelledby="reading-title">
+        <h2 id="reading-title">Meter reading</h2>
+        <div class="face"><div class="odo" id="odo" role="img" aria-label="No reading yet"></div><span class="unit" id="odo-unit">m³</span></div>
+        <p id="reading-note">The wheels turn when Saqi reads your photo.</p>
+      </section>
+
+      <ol class="steps" id="steps">
+        <li>Pick a language</li>
+        <li>Choose a farm</li>
+        <li>Send a meter photo</li>
+        <li>Confirm the reading</li>
+        <li>Get the pump time</li>
+      </ol>
+
+      <section class="advice" id="advice" aria-labelledby="advice-title">
+        <div class="advice-copy">
+          <h2 id="advice-title">Run the pump today for</h2>
+          <strong id="run-time">–</strong>
+          <p id="advice-note">Saqi's answer appears here.</p>
+        </div>
+        <div class="pair" aria-hidden="true">
+          <div class="glass need"><i id="need-fill"></i></div>
+          <div class="glass pumped"><i id="pumped-fill"></i></div>
+          <span>Needed<b id="need">–</b></span>
+          <span>Pumped<b id="pumped">–</b></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot live-foot">
+    <div class="fine">
+      <div><h2>Your photos</h2><p>Photos and some messages go to Anthropic's Claude to be read. Location data is removed first. Please don't send photos of people or private documents.</p></div>
+      <div><h2>Your chat</h2><p>This web chat isn't saved in Saqi's database. It stays in this browser until you clear it. The bot's welcome message describes WhatsApp and Telegram, where messages are stored anonymously.</p></div>
+      <div><h2>The advice</h2><p>Saqi is a prototype. Check its advice before you rely on it for a real farm.</p></div>
+    </div>
+    <p class="small">Saqi is a solo entry by Md Aman Khan in Tatweer Hackathon Edition 2, Track 1: Environment (Al Dhafra). Weather: Open-Meteo (CC BY 4.0). Sample meter photo: <a href="https://commons.wikimedia.org/wiki/File:Izsu_sayac%C4%B1.jpg">Satirdan kahraman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped. Sample EC photo: our own synthetic image.</p>
+  </footer>
+
+  <script type="module" src="js/live.js?v=62759f25b3"></script>
+</body>
+</html>
